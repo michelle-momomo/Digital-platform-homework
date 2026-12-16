@@ -63,7 +63,17 @@ export type Level = {
   id: string;
   title: string;
   sticker: string;
-  learn?: { icon: string; points: string[]; source: string };
+  learn?: {
+    icon: string;
+    points: string[];
+    source: string;
+    /** A line from the guest speaker, shown above the cards. */
+    coach?: string;
+    /** Longer cards: a headline and two or three plain sentences. */
+    cards?: { title: string; body: string }[];
+    /** One sentence to remember, shown as the last card. */
+    remember?: string;
+  };
   limitMs: number;
   steps: Step[];
 };
@@ -84,6 +94,40 @@ export type Region = {
 };
 
 const note = "Class notes, 13 Nov";
+const note4 = "Class notes, 4 Dec";
+const pick = (prompt: string, opts: [string, string, string], right: 0 | 1 | 2, why: string): ChoiceStep => ({
+  kind: "choice",
+  prompt,
+  options: opts.map((label, i) => ({ id: "abc"[i], label })),
+  answer: "abc"[right],
+  why,
+  source: note4,
+});
+type Cards = [string, string][];
+const lvl = (
+  id: string,
+  title: string,
+  sticker: string,
+  icon: string,
+  coach: string,
+  cards: Cards,
+  remember: string,
+  steps: ChoiceStep[],
+): Level => ({
+  id,
+  title,
+  sticker,
+  limitMs: steps.length * 12000,
+  learn: {
+    icon,
+    points: cards.map((c) => c[0]),
+    source: note4,
+    coach,
+    cards: cards.map(([t, body]) => ({ title: t, body })),
+    remember,
+  },
+  steps,
+});
 
 export const regions: Region[] = [
   {
@@ -882,13 +926,226 @@ export const regions: Region[] = [
     ],
   },
   {
+    id: "tiktok",
+    title: "TikTok",
+    when: "4 Dec",
+    who: "Anna",
+    role: "Global Accounts, TikTok", // she introduced herself this way in class
+    color: "#FFB8D8",
+    x: 50,
+    y: 78,
+    landmark: "billboard",
+    flavor: (n) => `Videos posted ${n}/6`,
+    levels: [
+      lvl("funnel", "One seamless funnel", "Be seen, be loved, be bought.", "▶",
+        "Welcome to TikTok! Your mission: help a new snack brand launch. First, learn how we think about the whole funnel.",
+        [
+          ["One app, the whole funnel", "Brands used to use one platform to build the brand and another to sell. Anna says TikTok covers the top (be seen), the middle (be loved) and the bottom (be bought) in one flow."],
+          ["Why one flow helps", "Because it all happens in one place, the platform sees what people watch and buy. That helps it find similar people and show better content."],
+          ["The mission", "TikTok's mission is to inspire creativity and bring joy. It guides the features the team builds."],
+          ["Not only dancing", "Years ago it was music, dance and lip-sync. Now there are communities for parents, beauty, home cleaning, tech and finance. Even cleaning videos work, through satisfying results."],
+        ],
+        "TikTok can be seen, loved and bought, all in one app.",
+        [
+          pick("What can TikTok do across the funnel, she says?", ["Only build awareness at the top", "Build the brand, build brand love and drive sales", "Only drive sales at the bottom"], 1, "She described brand building, brand love and sales all in one seamless flow."),
+          pick("Which mission line did she share?", ["Inspire creativity and bring joy", "Sell the most ads in the world", "Connect every phone to a shop"], 0, "The mission is to inspire creativity and bring joy."),
+          pick("What was TikTok mostly known for years ago, she says?", ["News videos", "Online shopping", "Music, dance and lip-sync"], 2, "Early on it was music, dance, lip-sync and challenges. Now it has many more communities."),
+          pick("Why does one flow help the platform?", ["It can see what people watch and buy", "It makes every video shorter", "It removes all ads"], 0, "Seeing both watching and buying helps it find similar people and improve what it shows."),
+        ]),
+      lvl("mix", "The 70 / 30 mix", "About 70/30, either way round.", "%",
+        "Your snack brand needs videos. Who should make them, the brand or creators? Let's look at the mix.",
+        [
+          ["Two kinds of content", "Brand content is made by the brand: official, consistent and clear. Creator content is made by creators: real, relatable and close to the audience."],
+          ["The 70/30 rule of thumb", "Research with brands such as Unilever found about 70/30, and it can go either way round. If either kind drops below 30%, it may stop working as well. It is a rough guide, not a formula."],
+          ["More creator content", "Lean on creators when you want people to consider and try the product."],
+          ["More brand content", "Lean on brand content to introduce a product for the first time, or to use an established brand's credibility."],
+        ],
+        "About 70/30, and keep both kinds above 30%.",
+        [
+          pick("What mix of brand and creator content did she mention?", ["50/50, always", "About 70/30, either way round", "All creator content"], 1, "She said research found about 70/30, and it can flip depending on the goal."),
+          pick("When should a brand use more creator content?", ["To introduce a new product for the first time", "To cut the media budget", "To push consideration and trial"], 2, "More creator content helps when the goal is consideration and trial."),
+          pick("What can happen if either kind falls below 30%?", ["The ad is blocked", "It may not work as well", "Costs double"], 1, "She said it may no longer be as effective."),
+          pick("A brand launches a brand-new product. Which content should lead?", ["Creator content", "Brand content", "Neither"], 1, "To introduce a product for the first time, brand content can lead."),
+        ]),
+      lvl("creators", "Who does what", "Stars bring reach. Big creators act like brands.", "★",
+        "Time to pick your cast! Not every creator is the same. Let's see who fits which job.",
+        [
+          ["Celebrities", "They bring reach and mass appeal, a volume-driving mechanism. They need to match the language and community, and their reputation makes people expect careful endorsements."],
+          ["Big, established creators", "They act like small brands. They may help design packaging or flavours, and they dislike rigid briefs because they protect their own community."],
+          ["Smaller creators", "With a few thousand followers they may need a clearer brief: brand colours, required lines and a review."],
+          ["Why people trust creators", "Community creators feel like people like me. Fans watched them grow up, and want to know the creator really likes the product, not only the money."],
+        ],
+        "Stars give reach. Big creators co-create. Small creators need a clear brief.",
+        [
+          pick("What do celebrities mainly bring, she says?", ["Reach and mass appeal", "Deep product knowledge", "Cheap content"], 0, "She called celebrities a volume-driving mechanism: reach and mass appeal."),
+          pick("Which creators may need brand colours and required lines in the brief?", ["Big established creators", "Celebrities", "Smaller creators"], 2, "Smaller creators may need a more specific brief; big creators dislike rigid ones."),
+          pick("Which creators may help design packaging or flavours?", ["Smaller creators", "Big established creators", "Nobody"], 1, "Big creators act like small brands and can co-create products."),
+          pick("Why do fans trust community creators?", ["They are always famous", "They never get paid", "They feel like people like me"], 2, "Fans see them as people like them, and watched them grow."),
+        ]),
+      lvl("ads", "Ad products", "TopView is first. Pulse sits beside a topic.", "◎",
+        "The snack brand is ready to advertise. Let's open the toolbox of TikTok ad products.",
+        [
+          ["TopView", "The first ad you see when you open the app. It is costly per view, so it suits special moments."],
+          ["Top Feed", "The first ad you see after watching some natural videos."],
+          ["Pulse", "Your content sits beside chosen categories. Uber Eats picked football during the World Cup, so people watching at home would think of ordering food."],
+          ["Branded Mission", "The brand sends one brief to many creators, picks the best videos and pays to spread them."],
+          ["Branded Effect", "A fun, branded filter that people can play with."],
+        ],
+        "TopView is first. Pulse is beside a topic. Mission is many creators. Effect is a filter.",
+        [
+          pick("Which ad is the first one you see when you open the app?", ["Pulse", "TopView", "Branded Effect"], 1, "TopView is the first thing people see when they open the app."),
+          pick("Uber Eats chose football content during the World Cup. Which product?", ["Pulse", "TopView", "Branded Mission"], 0, "Pulse places your content beside the categories you choose."),
+          pick("Which product sends one brief to many creators?", ["Branded Effect", "Top Feed", "Branded Mission"], 2, "In a Mission, the brand sends one brief and picks the best videos."),
+          pick("Which one is a fun branded filter?", ["Branded Effect", "Pulse", "TopView"], 0, "Branded Effect is the interactive filter."),
+        ]),
+      lvl("shop", "TikTok Shop", "Buy in the same app. Back one hero product.", "$",
+        "People love your videos. Now let them buy! Here is how selling works on TikTok.",
+        [
+          ["Shop in the same app", "People watch, get interested and buy without leaving the app. That is less friction, and it gives the platform more signals to improve recommendations."],
+          ["Live selling", "LIVE shows with hot products and deals spark impulse buys and new customers. Even motorbikes are sold, and dealers show cars live from the showroom."],
+          ["The hero product", "Put your effort behind one star product. Hits usually last about 3 to 6 months, so keep new flavours and products coming. Then bundle and cross-sell."],
+          ["Mind the other shops", "A 48-pack of cola might sell, but delivery is costly and it can take sales from local shops. Better: exclusive items, new occasions and trending flavours."],
+        ],
+        "One hero product, and fresh news every few months.",
+        [
+          pick("Why is buying inside the app easy, she says?", ["Prices are always lower", "It is very frictionless in the same app", "Shipping is always free"], 1, "Buying in the same app is very frictionless compared with leaving for another site."),
+          pick("How long does a hit product usually last?", ["About 3 days", "More than 3 years", "About 3 to 6 months"], 2, "She said hits usually last three to six months, so brands need new products."),
+          pick("What is a brand's single star product called?", ["Halo", "Hero SKU", "Bundle"], 1, "Brands focus on a Hero SKU to build demand and shop traffic."),
+          pick("Why can a 48-pack of cola be a bad idea?", ["Delivery is costly and it can take sales from local shops", "People dislike cola", "Live shows are banned"], 0, "She warned about delivery costs and taking sales from mom-and-pop stores."),
+        ]),
+      lvl("ai", "AI on TikTok", "AI is a starting point, not the ending point.", "✦",
+        "Last stop: AI. It can speed up your snack campaign, but only if people stay in charge.",
+        [
+          ["More, better, faster", "Brands want more content, faster, but not careless AI slop that hurts the brand."],
+          ["A starting point", "AI can suggest trends, hooks, scripts and hashtags. Creators still add their own touch. AI is a starting point, not an ending point."],
+          ["Label AI", "She says content made with TikTok's own tools is watermarked, and creators are asked to label AI content too."],
+          ["Will AI content spread?", "A new video is first shown to a small sample, then spreads based on how people react. Low-effort AI content does badly, while fun, high-effort AI content can do well."],
+          ["Brand limits", "Some skincare brands would not generate AI skin, because it ties to trust. AI backgrounds and suitable product images can be fine."],
+        ],
+        "AI starts the work. People decide and check.",
+        [
+          pick("How should creators treat AI-suggested hooks and scripts?", ["Publish them as they are", "As a starting point, not an ending point", "Avoid them completely"], 1, "She called AI a starting point, not an ending point."),
+          pick("Which AI use would some skincare brands refuse?", ["AI backgrounds", "AI product ideas", "AI-generated skin"], 2, "Skin results tie directly to trust, so they would not generate AI skin."),
+          pick("How is a new video first shown?", ["To everyone at once", "To a small sample of people", "Only to followers"], 1, "It goes to a small sample first, then spreads by response."),
+          pick("Which kind of AI content does badly?", ["Low-effort AI content", "Fun, high-effort AI content", "Labelled content"], 0, "Low-effort AI content performs badly because people do not respond."),
+        ]),
+    ],
+  },
+  {
+    id: "mcsaatchi",
+    title: "M&C Saatchi Performance",
+    when: "4 Dec",
+    who: "Melissa and a colleague",
+    role: "M&C Saatchi Performance, Singapore",
+    color: "#B9F0D8",
+    x: 82,
+    y: 78,
+    landmark: "robot",
+    flavor: (n) => `Pitches won ${n}/6`,
+    levels: [
+      lvl("slop", "Avoid AI slop", "Different models, same answers.", "≈",
+        "Your agency has one week to win a pitch. Rule one: do not sound like everyone else.",
+        [
+          ["Same question, same answer", "In class, students asked different AI models for a number from 1 to 10, and many got 7. A shape gave a hexagon, a car brand gave Toyota, and the coffee joke came back the same. It was a class demo, not a lab test."],
+          ["AI convergence", "Even models that claim to be different can head in the same direction. Lots of AI content online starts to look alike."],
+          ["AI slop", "Mass-made, look-alike content with no original idea or real value. Not all AI content is slop."],
+          ["The toy experiment", "Researchers asked people to invent a toy, with and without ChatGPT. Without AI, 100 people gave 100 different ideas. With it, only about 6 stood out."],
+        ],
+        "Different models, same answers. Your job is to add something different.",
+        [
+          pick("In the class test, which number did most models pick between 1 and 10?", ["3", "7", "10"], 1, "Many models gave 7, which showed how alike their answers are."),
+          pick("What does AI convergence mean in her talk?", ["Models get cheaper", "Models stop working", "Models give similar answers"], 2, "Even different models can head in the same direction."),
+          pick("What is AI slop?", ["Look-alike content with no original idea", "Any content made with AI", "A slow internet"], 0, "AI slop is mass-made content without originality or real value."),
+          pick("In the toy story, what did AI do to ideas across the group?", ["Made them more varied", "Made them more alike", "Made them cheaper"], 1, "Only about 6 stood out, so the group's ideas became more alike."),
+        ]),
+      lvl("hire", "The hiring story", "Four of seven gave the same answer.", "◆",
+        "Here is a true story from Grab about why a different answer wins.",
+        [
+          ["The GrabMart test", "Grab was hiring a Strategy Manager in Jakarta. Candidates had to make a relaunch plan for GrabMart, its online grocery delivery."],
+          ["Seven finalists", "Four of the seven gave the same or similar answers. Two even used almost the same slide. She guessed ChatGPT, and one candidate just changed the colours to Grab green."],
+          ["Who got the job", "The person with a different, bold point of view, who was ready to take a risk."],
+          ["The lesson", "Do not use the first answer. Question it, improve it and make your own point of view. Do not be different just to be different."],
+        ],
+        "The first AI answer is everyone's answer.",
+        [
+          pick("How many of the 7 candidates gave the same or similar answers?", ["2", "4", "7"], 1, "Four of the seven gave the same or similar answers."),
+          pick("What helped the person who was hired?", ["The longest slide deck", "Using Grab's green colour", "A bold, different point of view"], 2, "That candidate was right, took a risk and gave a different view."),
+          pick("What should you do with the first AI answer?", ["Question it and improve it", "Copy it as it is", "Delete your own idea"], 0, "She said not to take the first answer, but to question and improve it."),
+          pick("What was the candidates' task?", ["Design a logo", "A relaunch plan for GrabMart", "Sell Grab cars"], 1, "They made a relaunch strategy for GrabMart."),
+        ]),
+      lvl("search", "Search is changing", "Search gets more intelligent, personal and agentic.", "⌕",
+        "Your client's customers now ask AI before they search. Let's see how search is changing.",
+        [
+          ["Search is spreading", "People now find and compare brands in Google Search, AI Overviews, AI Mode, Gemini and ChatGPT."],
+          ["Overviews and AI Mode", "AI Overviews are a summary above the normal results. AI Mode opens into a chat."],
+          ["Three shifts", "Search is becoming more intelligent, more personalized and more agentic, meaning it helps get tasks done."],
+          ["AI can add or drop brands", "AI can introduce a brand to someone, or make them drop it from their list after one answer."],
+          ["Rides and food", "Class point: for a ride, you open Uber and type where you go. For food, AI can help choose between burgers and sushi. Use AI where people have real choices."],
+        ],
+        "AI Overviews are a summary. AI Mode is a chat.",
+        [
+          pick("Which Google feature opens into a chat?", ["AI Overviews", "Shopping Ads", "AI Mode"], 2, "AI Mode is the chat-style search. Overviews sit above normal results."),
+          pick("Google Search is becoming more intelligent, more personalized and more...?", ["Social", "Agentic", "Local"], 1, "She named three shifts: intelligent, personalized and agentic."),
+          pick("Where would AI help most, in the class example?", ["Choosing what food to order", "Typing a ride destination", "Both the same"], 0, "Food has many choices, so AI helps. A ride is more functional."),
+          pick("What can an AI answer do to a brand?", ["Nothing", "Add it or drop it from a shopper's list", "Delete the brand"], 1, "AI can help people discover brands and also lead them to exclude one."),
+        ]),
+      lvl("geo", "Be found by AI", "Make the brand easy for AI to find.", "◉",
+        "Case time! A business school wants to be named by AI. What do you do?",
+        [
+          ["What is GEO?", "Generative Engine Optimization. You make your content easy for AI to find, so the AI mentions your brand."],
+          ["The business school case", "A business school CMO has $50,000 a month in paid media, on Google Search and Meta. How should they respond to AI search? One answer is GEO, through free (organic) content."],
+          ["GEO-first", "Plan content with GEO in mind from the start, not as an afterthought."],
+          ["Where to write", "Your own site, relevant industry sites, and LinkedIn blogs and captions, because AI can read text. Reddit is a top driver too: real community experiences, never fake reviews."],
+        ],
+        "Write for people and for AI: clear text, on the right sites.",
+        [
+          pick("What is the goal of GEO for a university?", ["More ads in search", "Be among the first schools AI names", "Fewer website pages"], 1, "GEO aims to make the school one of the first few that AI answers mention."),
+          pick("Which site did she call a top driver of AI visibility?", ["Reddit", "Wikipedia", "Pinterest"], 0, "She said Reddit is one of the top three drivers."),
+          pick("Why do text captions help GEO?", ["They look prettier", "AI can read text", "They are free to print"], 1, "Search systems can read text, so captions and blogs help."),
+          pick("What monthly paid media budget did the case give?", ["$5,000", "$500,000", "$50,000"], 2, "The case was a $50,000 monthly paid media budget."),
+        ]),
+      lvl("social", "Real or AI creators", "Real creators can out-engage AI ones.", "☺",
+        "Next test: your pitch needs influencers. Real people or AI? Let's see what Grab found.",
+        [
+          ["AI influencers", "Brands can use AI influencers to make content at scale. But scale does not solve trust."],
+          ["Real creators win", "She said real video creators can out-engage AI influencers by up to 15x. That is an upper limit, not an average."],
+          ["Grab's change", "Grab tried AI-led influencer projects in some Southeast Asian markets, then dropped them for a while and went back to real creators on Meta and TikTok."],
+          ["AI micro-dramas", "Grab also tried AI micro-dramas, placing the brand inside the story. People hooked on a storyline pay attention."],
+          ["The balance", "Real people make the original assets. AI helps spread them."],
+        ],
+        "Humans create. AI scales.",
+        [
+          pick("Real video creators can out-engage AI influencers by up to how much?", ["2x", "15x", "100x"], 1, "Her figure was up to 15 times, which is an upper limit, not an average."),
+          pick("What did the Grab team do about AI influencers?", ["Used only AI influencers", "Paid them the most", "Dropped them and went back to real creators"], 2, "They dropped AI influencers for a while and went back to real creators."),
+          pick("Who makes the original assets, she says?", ["Real people", "Nobody", "Only AI"], 0, "Real people make original assets, and AI helps scale them."),
+          pick("Where did Grab place the brand in its AI micro-dramas?", ["Only in a banner", "Inside relevant story scenes", "After the credits"], 1, "The brand was placed in relevant scenes, as contextual placement."),
+        ]),
+      lvl("creative", "Creative is the targeting", "Broad audience, many different ideas.", "✎",
+        "Final round! You will run the campaign. Today the creative does the targeting.",
+        [
+          ["Old way, new way", "Before: insight, then targeting, then creative. Now creative is the new targeting, because the platform matches your ad to people."],
+          ["Broad targeting", "Instead of hand-picking age, gender and city, platforms like Meta, TikTok and Google find the audience for you."],
+          ["You need many ideas", "One or two similar ads get tired. Use different themes, hooks and formats."],
+          ["Variation or new idea?", "Do not ask designers for a million sizes and colours, because AI can do that. Humans should create different core ideas."],
+          ["Humans stay in control", "People control the inputs and what gets published. Use AI in moderation and never just take the first answer."],
+        ],
+        "Humans make the ideas. AI makes the variations.",
+        [
+          pick("Which line did she use about creative?", ["Creative is only decoration", "Creative is the new targeting", "Creative is a cost to cut"], 1, "She said creative is the new targeting, because the platform matches creative to people."),
+          pick("With broad targeting, what do you need more of?", ["Different themes, hooks and formats", "One ad in many colours", "Only discount offers"], 0, "One or two similar ads are not enough."),
+          pick("Who should make a million sizes and colours?", ["Designers by hand", "AI", "The client"], 1, "That kind of variation suits AI."),
+          pick("What should humans create?", ["Different core ideas", "Resized copies", "Colour swaps"], 0, "Humans should develop different concepts, messages and themes."),
+        ]),
+    ],
+  },
+  {
     id: "soon-b",
     title: "Coming soon",
     when: "Later",
     who: "A future guest",
     color: "#D9D4DE",
-    x: 84,
-    y: 16,
+    x: 50,
+    y: 92,
     landmark: "mist",
     flavor: () => "Locked",
     levels: [],

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { defaultCharacter } from "./avatar";
 import type { Level, Region } from "./content";
 import { Icon, Pet, SourceTag } from "./pixel/Pixel";
-import { learnFor, toQuestions, whyFor, type Question } from "./quiz";
+import { learnCards, toQuestions, whyFor, type Question } from "./quiz";
 import { useGame } from "./store";
 import type { LevelResult } from "./storage";
 
@@ -52,7 +52,9 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
     () => toQuestions(level, region.id).map((q) => ({ ...q, options: q.options.length > 2 ? shuffle(q.options) : q.options })),
     [level, region.id],
   );
-  const points = useMemo(() => learnFor(level, questions), [level, questions]);
+  const cards = useMemo(() => learnCards(level, questions), [level, questions]);
+  const [card, setCard] = useState(0);
+  const onLastCard = card >= cards.length - 1;
   const total = questions.length;
   const [phase, setPhase] = useState<"learn" | "quiz" | "done">("learn");
   const [at, setAt] = useState(0);
@@ -173,20 +175,26 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
       <div className="qwrap">
         {phase === "learn" ? (
           <>
-            <div className="qcard">
-              <div className="ctx">
-                Learn first · {points.length} key {points.length === 1 ? "point" : "points"}
+            {level.learn?.coach && card === 0 && (
+              <div className="coach">
+                <Pet pet={pet} className="coach-pet" />
+                <p>
+                  <b>{region.who.split(" and ")[0]}:</b> {level.learn.coach}
+                </p>
               </div>
-              <h2>Read these. The quiz asks about them.</h2>
+            )}
+            <div className="ctx learn-ctx">
+              Learn first · card {card + 1} of {cards.length}
             </div>
-            <ol className="learn-list">
-              {points.map((point, i) => (
-                <li key={point.text} style={{ animationDelay: `${i * 60}ms` }}>
-                  <p>{point.text}</p>
-                  <SourceTag source={point.source} />
-                </li>
+            <div key={card} className={`lcard ${cards[card].remember ? "remember" : ""}`}>
+              <h2>{cards[card].title}</h2>
+              {cards[card].body && <p>{cards[card].body}</p>}
+            </div>
+            <div className="ldots" aria-hidden="true">
+              {cards.map((_, i) => (
+                <i key={i} className={i === card ? "on" : i < card ? "seen" : ""} />
               ))}
-            </ol>
+            </div>
           </>
         ) : (
           q && <QuestionView key={q.id} q={q} picked={picked} solved={solved} onPick={pick} onSkip={skipWait} />
@@ -196,11 +204,24 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
       {phase === "learn" && (
         <div className="cta-bar">
           <span className="cta-hint">
-            {total} {total === 1 ? "question" : "questions"} · {Math.round(limit / 1000)}s for the 3rd star
+            {onLastCard
+              ? `${total} ${total === 1 ? "question" : "questions"} · ${Math.round(limit / 1000)}s for the 3rd star`
+              : "Tap Next to read on"}
           </span>
-          <button type="button" className="btn primary" onClick={start}>
-            <Icon name="play" /> Start quiz
-          </button>
+          {card > 0 && (
+            <button type="button" className="btn" onClick={() => setCard(card - 1)}>
+              <Icon name="back" /> Back
+            </button>
+          )}
+          {onLastCard ? (
+            <button type="button" className="btn primary" onClick={start}>
+              <Icon name="play" /> Start quiz
+            </button>
+          ) : (
+            <button type="button" className="btn primary" onClick={() => setCard(card + 1)}>
+              Next <Icon name="next" />
+            </button>
+          )}
         </div>
       )}
 

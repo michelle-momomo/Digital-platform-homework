@@ -64,7 +64,7 @@ export function Pet({
 }
 
 /** Island art keys in the design. */
-export type IsleKey = "vibe" | "agentic" | "linkedin" | "isle4" | "isle5" | "soon";
+export type IsleKey = "vibe" | "agentic" | "linkedin" | "isle4" | "isle5" | "isle6" | "soon";
 
 export function Isle({ isle, className = "" }: { isle: IsleKey; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);

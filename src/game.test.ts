@@ -51,7 +51,7 @@ describe("pet", () => {
 describe("content", () => {
   it("has a path of 6 levels in each open region and no uncertain counts", () => {
     for (const region of playable) expect(region.levels).toHaveLength(6);
-    expect(playable).toHaveLength(4);
+    expect(playable).toHaveLength(6);
     expect(regions.filter((region) => region.locked)).toHaveLength(1);
     const blob = JSON.stringify(playable);
     expect(blob).not.toMatch(/210 million|59 million|every 90 minutes|5th market|5 million/i);

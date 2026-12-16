@@ -12,7 +12,7 @@ import { levelKey, type LogEntry } from "./storage";
 /** Island art for each region (design/assets/island-*.svg). Cape.io uses the Island 4 art. */
 export function isleKey(region: Region): IsleKey {
   if (region.locked) return "soon";
-  return ({ vibe: "vibe", agentic: "agentic", linkedin: "linkedin", capeio: "isle4" } as Record<string, IsleKey>)[region.id] ?? "isle5";
+  return ({ vibe: "vibe", agentic: "agentic", linkedin: "linkedin", capeio: "isle4", tiktok: "isle5", mcsaatchi: "isle6" } as Record<string, IsleKey>)[region.id] ?? "soon";
 }
 
 export function levelStars(region: Region, levels: Record<string, { stars: number }>) {
