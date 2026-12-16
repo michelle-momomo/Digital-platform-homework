@@ -42,13 +42,7 @@ function entry(
   return {
     timestamp: result.at,
     name: character.name,
-    studentId: character.studentId,
-    // The results sheet keeps its old columns; the pet fills them.
-    gender: character.gender,
-    hair: character.animal,
-    hairColor: character.fur,
-    skin: character.acc,
-    outfit: character.top,
+    pet: `${character.animal} · ${character.gender}`,
     region,
     level,
     stars: result.stars,
@@ -61,7 +55,12 @@ function entry(
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [save, setSave] = useState<Save>(readSave);
+  // Rewrite the save once on load, so fields dropped by parseSave (e.g. an old student ID) leave storage.
+  const [save, setSave] = useState<Save>(() => {
+    const loaded = readSave();
+    writeSave(loaded);
+    return loaded;
+  });
   const api = useMemo<Store>(() => {
     const commit = (next: Save) => {
       writeSave(next);

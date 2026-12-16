@@ -29,7 +29,9 @@ describe("pet", () => {
   });
   it("turns an old pixel kid into the default pet with the same name and ID", () => {
     const old = { name: "Mina", studentId: "B123", gender: "boy", hair: "spiky", hairColor: "#F4A4C4", skin: "#F6C8A4", outfit: "#F8C8DC" };
-    expect(sanitizeCharacter(old)).toEqual({ ...defaultCharacter(), name: "Mina", studentId: "B123" });
+    const pet = sanitizeCharacter(old);
+    expect(pet).toEqual({ ...defaultCharacter(), name: "Mina" });
+    expect(pet).not.toHaveProperty("studentId");
   });
   it("replaces unknown clothes with defaults and rejects a missing name", () => {
     expect(sanitizeCharacter({ name: "Zed", animal: "cat", top: "spacesuit" })?.top).toBe(defaultCharacter().top);
@@ -63,12 +65,7 @@ describe("results", () => {
       postResult({
         timestamp: "t",
         name: "Mina",
-        studentId: "",
-        gender: "girl",
-        hair: "bob",
-        hairColor: "#F4A4C4",
-        skin: "#F6C8A4",
-        outfit: "#F8C8DC",
+        pet: "cat · girl",
         region: "vibe",
         level: "pipeline",
         stars: 1,

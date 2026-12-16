@@ -68,6 +68,7 @@ function Shell() {
     return (
       <Cover
         character={game.save.character}
+        stars={game.stars}
         onStart={() => go("/new")}
         onContinue={() => go("/map")}
         onNew={() => go("/new")}
@@ -83,7 +84,6 @@ function Shell() {
         region={region}
         level={level}
         index={index}
-        muted={game.save.mute}
         onExit={() => go(`/region/${region.id}`)}
         onSave={(result) => {
           const wasClear = region.levels.every((item) => game.save.levels[levelKey(region.id, item.id)]);

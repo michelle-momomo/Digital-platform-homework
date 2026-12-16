@@ -12,12 +12,8 @@ export type LevelResult = {
 export type LogEntry = {
   timestamp: string;
   name: string;
-  studentId: string;
-  gender: string;
-  hair: string;
-  hairColor: string;
-  skin: string;
-  outfit: string;
+  /** e.g. "cat · girl" */
+  pet: string;
   region: string;
   level: string;
   stars: number;

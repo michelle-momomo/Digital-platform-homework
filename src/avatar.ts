@@ -5,7 +5,6 @@ export type Gender = "girl" | "boy";
 export type Animal = "cat" | "dog" | "bunny";
 export type Character = {
   name: string;
-  studentId: string;
   animal: Animal;
   gender: Gender;
   top: string;
@@ -17,7 +16,7 @@ export type Character = {
   acc: string;
   fur: string;
 };
-export type Look = Omit<Character, "name" | "studentId" | "animal" | "fur">;
+export type Look = Omit<Character, "name" | "animal" | "fur">;
 
 type Px = [number, number, string];
 type Dress = {
@@ -46,7 +45,6 @@ export const ANIMALS: Animal[] = ["cat", "dog", "bunny"];
 export function defaultCharacter(): Character {
   return {
     name: "",
-    studentId: "",
     animal: "cat",
     gender: "girl",
     top: "halter",
@@ -64,15 +62,15 @@ const isKey = (table: object, v: unknown): v is string => typeof v === "string" 
 
 /**
  * Read a saved character. A valid pet is kept as is. An old human pal (from before the
- * pets) cannot be converted: it becomes the default pet with the same name and student ID.
+ * pets) cannot be converted: it becomes the default pet with the same name.
+ * Any saved student ID is dropped.
  */
 export function sanitizeCharacter(value: unknown): Character | null {
   if (!value || typeof value !== "object") return null;
   const v = value as Record<string, unknown>;
   if (typeof v.name !== "string" || !v.name.trim() || v.name.trim().length > 20) return null;
   const name = v.name.trim();
-  const studentId = typeof v.studentId === "string" ? v.studentId.trim().slice(0, 24) : "";
-  const pet: Character = { ...defaultCharacter(), name, studentId };
+  const pet: Character = { ...defaultCharacter(), name };
   if (ANIMALS.includes(v.animal as Animal)) pet.animal = v.animal as Animal;
   else return pet; // old human pal
   if (v.gender === "girl" || v.gender === "boy") pet.gender = v.gender;

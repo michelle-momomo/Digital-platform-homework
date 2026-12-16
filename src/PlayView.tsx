@@ -3,8 +3,6 @@ import { defaultCharacter } from "./avatar";
 import type { Level, Region } from "./content";
 import { Icon, Pet, SourceTag } from "./pixel/Pixel";
 import { learnFor, toQuestions, whyFor, type Question } from "./quiz";
-import { SoundButton } from "./screens";
-import { sfx } from "./sfx";
 import { useGame } from "./store";
 import type { LevelResult } from "./storage";
 
@@ -12,7 +10,6 @@ type PlayProps = {
   region: Region;
   level: Level;
   index: number;
-  muted: boolean;
   /** Back to the island path. */
   onExit: () => void;
   /** Called once when the last question is answered. */
@@ -47,7 +44,7 @@ export function rateRun(first: number, total: number, ms: number, limitMs: numbe
  * A wrong pick stays red and says "Not quite."; a right pick shows the explanation and
  * moves on by itself. Only right-on-the-first-try answers count for stars.
  */
-export function PlayView({ region, level, index, muted, onExit, onSave, onNext }: PlayProps) {
+export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayProps) {
   const game = useGame();
   const pet = game.save.character ?? defaultCharacter();
   const questions = useMemo(
@@ -99,7 +96,6 @@ export function PlayView({ region, level, index, muted, onExit, onSave, onNext }
     setPhase("done");
     const okCount = nextResults.filter((r) => r === "ok").length;
     const rated = rateRun(okCount, total, ms, limit);
-    sfx("fanfare", muted);
     onSave({ stars: rated.stars, score: rated.score, correct: okCount, total, ms, at: new Date().toISOString() });
   }
 
@@ -107,7 +103,6 @@ export function PlayView({ region, level, index, muted, onExit, onSave, onNext }
     if (!q || solved || picked.includes(id) || phase !== "quiz") return;
     const ok = id === q.answer;
     setPicked((list) => [...list, id]);
-    sfx(ok ? "ok" : "bad", muted);
     if (!ok) return;
     const nextResults = [...results, picked.length === 0 ? ("ok" as const) : ("fixed" as const)];
     setResults(nextResults);
@@ -146,7 +141,6 @@ export function PlayView({ region, level, index, muted, onExit, onSave, onNext }
             </span>
           </div>
         )}
-        <SoundButton />
       </div>
 
       {phase !== "learn" && (
