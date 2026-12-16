@@ -113,8 +113,9 @@ canvas.px{image-rendering:pixelated;display:block}
 .path-hero canvas{width:220px;height:auto;aspect-ratio:48/32;margin:0 auto}
 .path-hero h1{margin:6px 0 2px;font:700 var(--fs-24)/1.1 var(--font-ui);color:var(--white);text-shadow:3px 3px 0 var(--ink)}
 .path-hero p{margin:0;font:400 var(--fs-11) var(--font-label);color:var(--ink)}
-.nodes{position:relative;display:flex;flex-direction:column;gap:18px;padding:10px 16px 30px;max-width:460px;margin:0 auto}
-.nodes::before{content:"";position:absolute;left:50%;top:20px;bottom:40px;width:8px;margin-left:-4px;background:repeating-linear-gradient(var(--white) 0 8px,transparent 8px 16px)}
+.nodes{position:relative;display:flex;flex-direction:column;gap:18px;padding:52px 16px 30px;max-width:460px;margin:0 auto}
+/* 52px top: room for the pet that stands 40px above the current node (+6px bob), so it is never clipped */
+.nodes::before{content:"";position:absolute;left:50%;top:62px;bottom:40px;width:8px;margin-left:-4px;background:repeating-linear-gradient(var(--white) 0 8px,transparent 8px 16px)}
 .node{position:relative;display:flex;align-items:center;gap:12px;width:82%;padding:10px 12px;border:var(--border);background:var(--white);box-shadow:var(--sh-tile);cursor:pointer;font:inherit;color:inherit;text-align:left}
 .node:nth-child(odd){align-self:flex-start}.node:nth-child(even){align-self:flex-end}
 .node .num{flex:none;width:40px;height:40px;display:grid;place-items:center;font:700 var(--fs-20) var(--font-ui);background:var(--pink-100);border:3px solid var(--ink)}
