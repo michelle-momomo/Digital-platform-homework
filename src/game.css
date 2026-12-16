@@ -475,3 +475,7 @@ body{-webkit-font-smoothing:antialiased}
   .node{width:100%;max-width:none}
 }
 .node{padding-right:50px}
+
+/* a card that is just one sentence: plain readable text, not the pixel face */
+.lcard.lone h2{font-family:var(--font-ui);font-size:var(--fs-24);line-height:1.4;font-weight:700;margin:0}
+@container (min-width: 720px) { .lcard.lone h2{font-size:30px} }
