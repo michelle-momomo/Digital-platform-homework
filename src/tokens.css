@@ -46,7 +46,8 @@
   /* ---------- type (Google Fonts only) ----------
      Pixelify Sans: everything people read (questions, answers, buttons, body).
      Silkscreen: short ALL-CAPS labels only (tags, section labels, page tags). Never for sentences. */
-  --font-ui:    "Pixelify Sans", ui-monospace, monospace;
+  --font-ui:    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;  /* all reading text */
+  --font-px:    "Pixelify Sans", ui-monospace, monospace;  /* big display titles only */
   --font-label: "Silkscreen", ui-monospace, monospace;
 
   --fs-11: 11px;  /* label: tiny tags (Silkscreen) */
