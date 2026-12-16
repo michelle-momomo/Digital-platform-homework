@@ -33,6 +33,8 @@ export type Save = {
 };
 
 export const SAVE_KEY = "dp-quest-v1";
+/** 2 = the six-island content import. Older level results used other level ids, so they are dropped. */
+export const SAVE_SCHEMA = 2;
 
 export const emptySave = (): Save => ({
   character: null,
@@ -52,7 +54,8 @@ export function parseSave(raw: string | null): Save {
     const data = JSON.parse(raw) as Partial<Save>;
     const character = sanitizeCharacter(data.character);
     const levels: Save["levels"] = {};
-    if (data.levels && typeof data.levels === "object") {
+    const schema = (data as { schema?: unknown }).schema;
+    if (schema === SAVE_SCHEMA && data.levels && typeof data.levels === "object") {
       for (const [key, value] of Object.entries(data.levels)) {
         if (!value || typeof value !== "object") continue;
         const v = value as Partial<LevelResult>;
@@ -94,7 +97,7 @@ export function readSave(): Save {
 
 export function writeSave(save: Save) {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ ...save, soundOn: !save.mute }));
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ ...save, soundOn: !save.mute, schema: SAVE_SCHEMA }));
   } catch {
     /* private mode or a full disk should not stop play */
   }

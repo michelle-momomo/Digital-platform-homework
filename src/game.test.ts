@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { D, compose, defaultCharacter, sanitizeCharacter } from "./avatar";
 import { playable, regions } from "./content";
+import { toQuestions } from "./quiz";
 import { orderHits, rate, voiceRank } from "./logic";
 import { postResult } from "./results";
 import { parseSave } from "./storage";
@@ -55,6 +56,64 @@ describe("content", () => {
     expect(regions.filter((region) => region.locked)).toHaveLength(1);
     const blob = JSON.stringify(playable);
     expect(blob).not.toMatch(/210 million|59 million|every 90 minutes|5th market|5 million/i);
+  });
+});
+
+describe("imported content", () => {
+  const cjk = /[\u3400-\u9fff]/;
+  it("gives every level 4-6 learn cards, 5-6 questions, one mini-game and a remember line", () => {
+    for (const region of playable) {
+      expect(region.intro, region.id).toBeTruthy();
+      expect(region.glossary?.length, region.id).toBeGreaterThanOrEqual(5);
+      for (const level of region.levels) {
+        const tag = `${region.id}/${level.id}`;
+        const cards = level.learn?.cards ?? [];
+        expect(cards.length, tag).toBeGreaterThanOrEqual(4);
+        expect(cards.length, tag).toBeLessThanOrEqual(6);
+        expect(level.learn?.remember, tag).toBeTruthy();
+        expect(level.learn?.coach, tag).toBeTruthy();
+        const choices = level.steps.filter((s) => s.kind === "choice");
+        expect(choices.length, tag).toBeGreaterThanOrEqual(5);
+        expect(choices.length, tag).toBeLessThanOrEqual(6);
+        expect(level.steps.length - choices.length, tag).toBe(1);
+        for (const card of cards) expect(card.source, `${tag} card ${card.title}`).toBeTruthy();
+        for (const step of choices) {
+          expect(step.options, `${tag} ${step.prompt}`).toHaveLength(3);
+          expect(step.options.map((o) => o.id)).toContain(step.answer);
+          expect(step.source, `${tag} ${step.prompt}`).toBeTruthy();
+          expect(step.why, `${tag} ${step.prompt}`).toBeTruthy();
+        }
+      }
+    }
+  });
+  it("shows only English and no all/none of the above", () => {
+    const blob = JSON.stringify(playable);
+    expect(blob).not.toMatch(cjk);
+    expect(blob).not.toMatch(/all of the above|none of the above/i);
+  });
+  it("gives every question a source and an explanation", () => {
+    for (const region of playable)
+      for (const level of region.levels)
+        for (const q of toQuestions(level, region.id)) {
+          expect(q.source, q.id).toBeTruthy();
+          expect(q.why, q.id).toBeTruthy();
+          expect(q.options.map((o) => o.id)).toContain(q.answer);
+        }
+  });
+  it("keeps the time limit at 12 s per question", () => {
+    for (const region of playable)
+      for (const level of region.levels) expect(level.limitMs).toBe(toQuestions(level, region.id).length * 12000);
+  });
+});
+
+describe("save schema", () => {
+  it("keeps the pet and name but drops level results saved under the old content", () => {
+    const old = JSON.stringify({ character: { ...defaultCharacter(), name: "Mina" }, levels: { "vibe:pipeline": { stars: 3, score: 3, correct: 3, total: 3, ms: 1, at: "x" } } });
+    const loaded = parseSave(old);
+    expect(loaded.character?.name).toBe("Mina");
+    expect(Object.keys(loaded.levels)).toHaveLength(0);
+    const fresh = parseSave(JSON.stringify({ schema: 2, levels: { "vibe:l1": { stars: 2, score: 2, correct: 2, total: 3, ms: 1, at: "x" } } }));
+    expect(Object.keys(fresh.levels)).toEqual(["vibe:l1"]);
   });
 });
 

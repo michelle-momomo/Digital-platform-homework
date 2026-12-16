@@ -357,6 +357,20 @@ export function RegionPath({
               {region.when} · {region.who} · {total} / {region.levels.length * 3} STARS
             </p>
             {region.role && <p className="role">{region.role}</p>}
+            {region.intro && <p className="intro">{region.intro}</p>}
+            {region.glossary && region.glossary.length > 0 && (
+              <details className="words">
+                <summary>Words ({region.glossary.length})</summary>
+                <dl>
+                  {region.glossary.map((g) => (
+                    <div key={g.term}>
+                      <dt>{g.term}</dt>
+                      <dd>{g.meaning}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            )}
           </div>
           <div className="nodes">
             {region.levels.map((lv, i) => {
