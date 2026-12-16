@@ -18,7 +18,8 @@ type PlayProps = {
   onNext: () => void;
 };
 
-const PAUSE_SINGLE = 1200; // --pause-single in tokens.css: reading time after a right answer
+/** Reading time after a right answer: longer explanations stay on screen longer (2 to 7 seconds). */
+const pauseFor = (why: string) => Math.min(7000, Math.max(2000, 1500 + why.length * 45));
 
 function shuffle<T>(items: T[]) {
   // Fisher-Yates
@@ -108,7 +109,7 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
     if (!ok) return;
     const nextResults = [...results, picked.length === 0 ? ("ok" as const) : ("fixed" as const)];
     setResults(nextResults);
-    timer.current = window.setTimeout(() => advance(nextResults), PAUSE_SINGLE);
+    timer.current = window.setTimeout(() => advance(nextResults), pauseFor(q.why));
   }
   function skipWait() {
     advance(results);
@@ -179,7 +180,7 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
               <div className="coach">
                 <Pet pet={pet} className="coach-pet" />
                 <p>
-                  <b>{region.who.split(" and ")[0]}:</b> {level.learn.coach}
+                  <b>{region.voice ?? region.who}:</b> {level.learn.coach}
                 </p>
               </div>
             )}
@@ -187,8 +188,10 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
               Learn first · card {card + 1} of {cards.length}
             </div>
             <div key={card} className={`lcard ${cards[card].remember ? "remember" : ""} ${cards[card].body ? "" : "lone"}`}>
+              {cards[card].tag && <span className={`ltag tag-${cards[card].tag!.toLowerCase().replace(/[^a-z]+/g, "-")}`}>{cards[card].tag}</span>}
               <h2>{cards[card].title}</h2>
               {cards[card].body && <p>{cards[card].body}</p>}
+              {cards[card].source && <small className="lsource">Source: {cards[card].source}</small>}
             </div>
             <div className="ldots" aria-hidden="true">
               {cards.map((_, i) => (
@@ -296,7 +299,7 @@ function QuestionView({
                 </div>
               )}
               {isRight && shown && (
-                <div className="why good" role="status">
+                <div className="why good" role="status" ref={(el) => el?.scrollIntoView({ block: "nearest", behavior: "smooth" })}>
                   <div className="head">
                     <Icon name="check" />
                     {picked.length === 1 ? "Right on the first try!" : "Fixed it."}
@@ -308,7 +311,7 @@ function QuestionView({
                       Next now
                     </button>
                   </div>
-                  <div className="autobar" style={{ ["--dur" as string]: `${PAUSE_SINGLE}ms` }}>
+                  <div className="autobar" style={{ ["--dur" as string]: `${pauseFor(shown.why)}ms` }}>
                     <i />
                   </div>
                 </div>
