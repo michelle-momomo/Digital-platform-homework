@@ -186,7 +186,7 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
             <div className="ctx learn-ctx">
               Learn first · card {card + 1} of {cards.length}
             </div>
-            <div key={card} className={`lcard ${cards[card].remember ? "remember" : ""}`}>
+            <div key={card} className={`lcard ${cards[card].remember ? "remember" : ""} ${cards[card].body ? "" : "lone"}`}>
               <h2>{cards[card].title}</h2>
               {cards[card].body && <p>{cards[card].body}</p>}
             </div>
