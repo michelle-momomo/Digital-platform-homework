@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Sprite } from "./AvatarView";
+import { defaultCharacter } from "./avatar";
 import type { Level, Region } from "./content";
-import { learnFor, starsFor, toQuestions, whyFor, type Question } from "./quiz";
+import { Icon, Pet, SourceTag } from "./pixel/Pixel";
+import { learnFor, toQuestions, whyFor, type Question } from "./quiz";
+import { SoundButton } from "./screens";
 import { sfx } from "./sfx";
 import { useGame } from "./store";
 import type { LevelResult } from "./storage";
@@ -11,9 +13,15 @@ type PlayProps = {
   level: Level;
   index: number;
   muted: boolean;
+  /** Back to the island path. */
   onExit: () => void;
-  onDone: (result: LevelResult) => void;
+  /** Called once when the last question is answered. */
+  onSave: (result: LevelResult) => void;
+  /** Next level, or the island card after the last level. */
+  onNext: () => void;
 };
+
+const PAUSE_SINGLE = 1200; // --pause-single in tokens.css: reading time after a right answer
 
 function shuffle<T>(items: T[]) {
   // Fisher-Yates
@@ -25,231 +33,368 @@ function shuffle<T>(items: T[]) {
   return copy;
 }
 
+/** Stars as in design/spec.md §4.6: 1 finish, 2 all or 60%+ right first try, 3 all right first try in time. */
+export function rateRun(first: number, total: number, ms: number, limitMs: number) {
+  const perfect = total > 0 && first === total;
+  const partial = total > 0 && first / total >= 0.6;
+  const fast = ms <= limitMs;
+  const stars = (perfect && fast ? 3 : perfect || partial ? 2 : 1) as 1 | 2 | 3;
+  return { stars, perfect, partial, fast, score: first * 100 + (perfect && fast ? 50 : 0) };
+}
+
 /**
- * Every level is one short quiz: one question at a time, tap an answer,
- * see right or wrong under the options, then go on. A wrong pick can be
- * retried; only the first try counts for stars.
+ * One level: a learn page with the key points, then one tap question at a time.
+ * A wrong pick stays red and says "Not quite."; a right pick shows the explanation and
+ * moves on by itself. Only right-on-the-first-try answers count for stars.
  */
-export function PlayView({ region, level, index, muted, onExit, onDone }: PlayProps) {
+export function PlayView({ region, level, index, muted, onExit, onSave, onNext }: PlayProps) {
   const game = useGame();
+  const pet = game.save.character ?? defaultCharacter();
   const questions = useMemo(
-    // Two-way choices (True/False, Hold/Fold, two groups) keep their order; the rest are shuffled.
+    // Two-way choices (True/False, two groups) keep their order; the rest are shuffled.
     () => toQuestions(level, region.id).map((q) => ({ ...q, options: q.options.length > 2 ? shuffle(q.options) : q.options })),
     [level, region.id],
   );
+  const points = useMemo(() => learnFor(level, questions), [level, questions]);
+  const total = questions.length;
+  const [phase, setPhase] = useState<"learn" | "quiz" | "done">("learn");
   const [at, setAt] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
-  const [firstTry, setFirstTry] = useState(0);
-  const [finished, setFinished] = useState(false);
-  const [learning, setLearning] = useState(true);
-  const points = useMemo(() => learnFor(level, questions), [level, questions]);
-  const started = useRef(Date.now());
-  const feedback = useRef<HTMLDivElement>(null);
+  const [results, setResults] = useState<("ok" | "fixed")[]>([]);
+  const [startedAt, setStartedAt] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  const timer = useRef<number | undefined>(undefined);
   const q = questions[at];
   const solved = !!q && picked.includes(q.answer);
-  const last = picked[picked.length - 1];
-  const total = questions.length;
-  const stars = starsFor(firstTry, total);
+  const first = results.filter((r) => r === "ok").length;
+  const limit = level.limitMs;
 
+  // the clock runs only during the quiz
   useEffect(() => {
-    if (last) feedback.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [last, at]);
+    if (phase !== "quiz") return;
+    const id = window.setInterval(() => setElapsed(Date.now() - startedAt), 250);
+    return () => window.clearInterval(id);
+  }, [phase, startedAt]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function pick(id: string) {
-    if (!q || solved || picked.includes(id)) return;
-    const ok = id === q.answer;
-    if (ok && picked.length === 0) setFirstTry((n) => n + 1);
-    setPicked((list) => [...list, id]);
-    sfx(ok ? "ok" : "bad", muted);
+  function start() {
+    window.clearTimeout(timer.current);
+    setPhase("quiz");
+    setAt(0);
+    setPicked([]);
+    setResults([]);
+    setStartedAt(Date.now());
+    setElapsed(0);
   }
-  function next() {
+
+  function advance(nextResults: ("ok" | "fixed")[]) {
+    window.clearTimeout(timer.current);
     if (at < total - 1) {
       setAt(at + 1);
       setPicked([]);
-      window.scrollTo(0, 0);
       return;
     }
-    setFinished(true);
-    window.scrollTo(0, 0);
-  }
-  function leave() {
+    const ms = Date.now() - startedAt;
+    setElapsed(ms);
+    setPhase("done");
+    const okCount = nextResults.filter((r) => r === "ok").length;
+    const rated = rateRun(okCount, total, ms, limit);
     sfx("fanfare", muted);
-    onDone({
-      stars,
-      score: firstTry * 100,
-      correct: firstTry,
-      total,
-      ms: Date.now() - started.current,
-      at: new Date().toISOString(),
-    });
+    onSave({ stars: rated.stars, score: rated.score, correct: okCount, total, ms, at: new Date().toISOString() });
   }
-  function replay() {
-    setAt(0);
-    setPicked([]);
-    setFirstTry(0);
-    setFinished(false);
-    setLearning(true);
+
+  function pick(id: string) {
+    if (!q || solved || picked.includes(id) || phase !== "quiz") return;
+    const ok = id === q.answer;
+    setPicked((list) => [...list, id]);
+    sfx(ok ? "ok" : "bad", muted);
+    if (!ok) return;
+    const nextResults = [...results, picked.length === 0 ? ("ok" as const) : ("fixed" as const)];
+    setResults(nextResults);
+    timer.current = window.setTimeout(() => advance(nextResults), PAUSE_SINGLE);
+  }
+  function skipWait() {
+    advance(results);
   }
 
   const lastLevel = index === region.levels.length - 1;
+  const leftSec = Math.ceil((limit - elapsed) / 1000);
+  const over = leftSec <= 0;
+  let streak = 0;
+  for (let i = results.length - 1; i >= 0 && results[i] === "ok"; i--) streak++;
 
   return (
-    <div className="quiz">
-      <header className="q-head">
-        <button type="button" className="btn btn-text q-back" onClick={onExit}>
-          ← {region.title}
+    <div className="screen play">
+      <div className="hdr">
+        <button type="button" className="btn icon" aria-label="Back to the island" onClick={onExit}>
+          <Icon name="back" />
         </button>
-        <div className="q-progress" aria-label={finished ? "Level done" : `Question ${at + 1} of ${total}`}>
-          <span className="q-count">{learning ? "Learn" : finished ? "Done" : `${at + 1} / ${total}`}</span>
-          <span className="q-bar">
-            <i style={{ width: `${learning ? 0 : ((finished ? total : at + (solved ? 1 : 0)) / total) * 100}%` }} />
+        <div className="where">
+          <small>
+            {region.title} · {index + 1}/{region.levels.length}
+          </small>
+          <b>{level.title}</b>
+        </div>
+        {phase !== "learn" && (
+          <div className={`timer ${over ? "over" : ""}`} role="timer" aria-label={over ? "Time's up" : `${leftSec} seconds left`}>
+            <span>
+              <Icon name="clock" />
+              {over ? "Time's up" : `${leftSec}s`}
+            </span>
+            <span className="bar">
+              <i style={{ width: `${Math.max(0, (1 - elapsed / limit) * 100)}%` }} />
+            </span>
+          </div>
+        )}
+        <SoundButton />
+      </div>
+
+      {phase !== "learn" && (
+        <div className="trail" aria-label={`${results.length} of ${total} done`}>
+          {questions.map((item, i) => {
+            const cls = results[i] === "ok" ? "ok" : results[i] === "fixed" ? "fixed" : i === results.length ? "now" : "";
+            const here = i === Math.min(phase === "done" ? total - 1 : at, total - 1);
+            return (
+              <span key={item.id} className={`stone ${cls}`}>
+                <i />
+                {here && (
+                  <>
+                    <Pet key={`pet-${i}`} pet={pet} className="pet" />
+                    {streak >= 3 && phase === "quiz" && (
+                      <span key={`combo-${streak}`} className="combo">
+                        {streak} IN A ROW!
+                      </span>
+                    )}
+                  </>
+                )}
+              </span>
+            );
+          })}
+          <span className="goal">
+            <Icon name="flag" />
           </span>
         </div>
-        <button
-          type="button"
-          className={`q-sound ${game.save.mute ? "off" : ""}`}
-          aria-label={game.save.mute ? "Sound off. Turn on" : "Sound on. Turn off"}
-          aria-pressed={!game.save.mute}
-          onClick={() => game.setMute(!game.save.mute)}
-        >
-          {game.save.mute ? "Sound off" : "Sound on"}
-        </button>
-      </header>
+      )}
 
-      <main className="q-main">
-        <p className="eyebrow">
-          {region.title} · Level {index + 1} · {level.title}
-        </p>
-
-        {learning ? (
-          <section className="q-learn">
-            <h1 className="q-title">{level.title}</h1>
-            <p className="q-context">Read this first. The quiz asks about these points.</p>
-            <ol className="q-points">
-              {points.map((point) => (
-                <li key={point.text}>
+      <div className="qwrap">
+        {phase === "learn" ? (
+          <>
+            <div className="qcard">
+              <div className="ctx">
+                Learn first · {points.length} key {points.length === 1 ? "point" : "points"}
+              </div>
+              <h2>Read these. The quiz asks about them.</h2>
+            </div>
+            <ol className="learn-list">
+              {points.map((point, i) => (
+                <li key={point.text} style={{ animationDelay: `${i * 60}ms` }}>
                   <p>{point.text}</p>
-                  <span className="tag">{point.source}</span>
+                  <SourceTag source={point.source} />
                 </li>
               ))}
             </ol>
-            <button
-              type="button"
-              className="btn btn-primary q-start"
-              onClick={() => {
-                setLearning(false);
-                started.current = Date.now();
-                window.scrollTo(0, 0);
-              }}
-            >
-              Start quiz · {total} {total === 1 ? "question" : "questions"} →
-            </button>
-          </section>
-        ) : finished ? (
-          <section className="q-end" aria-live="polite">
-            {game.save.character && <Sprite character={game.save.character} className="q-pal hop" label="" />}
-            <p className="q-stars" aria-label={`${stars} of 3 stars`}>
-              {[1, 2, 3].map((n) => (
-                <span key={n} className={n <= stars ? "on" : ""}>
-                  ★
-                </span>
-              ))}
-            </p>
-            <h1 className="q-title">
-              {firstTry === total ? "Perfect run!" : firstTry / total >= 0.6 ? "Level cleared" : "Level done"}
-            </h1>
-            <p className="q-score">
-              {firstTry} of {total} right on the first try
-            </p>
-            <p className="q-rule">3★ all right first try · 2★ at least 60% · 1★ finished</p>
-            <div className="q-actions">
-              <button type="button" className="btn btn-text" onClick={replay}>
-                Learn and play again
-              </button>
-              <button type="button" className="btn btn-primary" onClick={leave}>
-                {lastLevel ? "Finish the island →" : "Next level →"}
-              </button>
-            </div>
-          </section>
+          </>
         ) : (
-          q && (
-            <QuestionCard
-              key={q.id}
-              q={q}
-              picked={picked}
-              solved={solved}
-              last={last}
-              isLast={at === total - 1}
-              feedbackRef={feedback}
-              onPick={pick}
-              onNext={next}
-            />
-          )
+          q && <QuestionView key={q.id} q={q} picked={picked} solved={solved} onPick={pick} onSkip={skipWait} />
         )}
+      </div>
 
-      </main>
+      {phase === "learn" && (
+        <div className="cta-bar">
+          <span className="cta-hint">
+            {total} {total === 1 ? "question" : "questions"} · {Math.round(limit / 1000)}s for the 3rd star
+          </span>
+          <button type="button" className="btn primary" onClick={start}>
+            <Icon name="play" /> Start quiz
+          </button>
+        </div>
+      )}
+
+      {phase === "done" && (
+        <ResultSheet
+          region={region}
+          index={index}
+          first={first}
+          total={total}
+          ms={elapsed}
+          limitMs={limit}
+          lastLevel={lastLevel}
+          onNext={onNext}
+          onReplay={start}
+          onIsland={onExit}
+        />
+      )}
     </div>
   );
 }
 
-function QuestionCard({
+function QuestionView({
   q,
   picked,
   solved,
-  last,
-  isLast,
-  feedbackRef,
   onPick,
-  onNext,
+  onSkip,
 }: {
   q: Question;
   picked: string[];
   solved: boolean;
-  last: string | undefined;
-  isLast: boolean;
-  feedbackRef: React.RefObject<HTMLDivElement | null>;
   onPick: (id: string) => void;
-  onNext: () => void;
+  onSkip: () => void;
 }) {
-  const shown = last ? whyFor(q, last) : null;
-  const ok = last === q.answer;
+  const last = picked[picked.length - 1];
+  const shown = solved ? whyFor(q, q.answer) : null;
   return (
-    <section className="q-card">
-      {q.context && <p className="q-context">{q.context}</p>}
-      <h1 className="q-title">{q.prompt}</h1>
-      <div className="q-options">
+    <>
+      <div className="qcard">
+        <div className="ctx">{q.context ?? "Pick one"}</div>
+        <h2>{q.prompt}</h2>
+      </div>
+      <div className="opts">
         {q.options.map((option, i) => {
-          const state = option.id === q.answer && solved ? "good" : picked.includes(option.id) ? "bad" : solved ? "dim" : "";
+          const isRight = solved && option.id === q.answer;
+          const isWrong = picked.includes(option.id) && option.id !== q.answer;
+          const isLastWrong = isWrong && option.id === last && !solved;
+          const cls = isRight ? "right" : isWrong ? (isLastWrong ? "wrong" : "wrong used") : solved ? "dim" : "";
           return (
-            <button
-              type="button"
-              key={option.id}
-              className={`opt ${state}`}
-              disabled={solved || picked.includes(option.id)}
-              onClick={() => onPick(option.id)}
-            >
-              <span className="key" aria-hidden="true">
-                {String.fromCharCode(65 + i)}
-              </span>
-              {option.label}
-            </button>
+            <div key={option.id} style={{ display: "contents" }}>
+              <button
+                type="button"
+                className={`opt ${cls}`}
+                disabled={isRight || isWrong || solved}
+                aria-label={`${option.label}${isRight ? ", right" : isWrong ? ", wrong" : ""}`}
+                onClick={() => onPick(option.id)}
+              >
+                <span className="key">{"ABCDEF"[i]}</span>
+                {option.label}
+                {isRight && <Icon name="check" className="mark" />}
+                {isWrong && <Icon name="cross" className="mark" />}
+              </button>
+              {isLastWrong && (
+                <div className="why bad" role="status">
+                  <div className="head">
+                    <Icon name="cross" />
+                    Not quite.
+                  </div>
+                  <div className="row">
+                    <span className="fix">Pick another answer.</span>
+                  </div>
+                </div>
+              )}
+              {isRight && shown && (
+                <div className="why good" role="status">
+                  <div className="head">
+                    <Icon name="check" />
+                    {picked.length === 1 ? "Right on the first try!" : "Fixed it."}
+                  </div>
+                  <p>{shown.why}</p>
+                  <div className="row">
+                    <SourceTag source={shown.source} />
+                    <button type="button" className="skip" onClick={onSkip}>
+                      Next now
+                    </button>
+                  </div>
+                  <div className="autobar" style={{ ["--dur" as string]: `${PAUSE_SINGLE}ms` }}>
+                    <i />
+                  </div>
+                </div>
+              )}
+            </div>
           );
         })}
       </div>
-      <div ref={feedbackRef} className="q-feedback-slot" aria-live="polite">
-        {last && (
-          <div className={`q-feedback ${ok ? "good" : "bad"}`} key={last}>
-            <strong>{ok ? "Correct!" : "Not quite. Try another answer."}</strong>
-            {shown && <p>{shown.why}</p>}
-            {shown && <span className="tag">{shown.source}</span>}
-            {ok && (
-              <button type="button" className="btn btn-primary q-next" onClick={onNext}>
-                {isLast ? "See result" : "Next question →"}
-              </button>
-            )}
+    </>
+  );
+}
+
+function ResultSheet({
+  region,
+  index,
+  first,
+  total,
+  ms,
+  limitMs,
+  lastLevel,
+  onNext,
+  onReplay,
+  onIsland,
+}: {
+  region: Region;
+  index: number;
+  first: number;
+  total: number;
+  ms: number;
+  limitMs: number;
+  lastLevel: boolean;
+  onNext: () => void;
+  onReplay: () => void;
+  onIsland: () => void;
+}) {
+  const s = rateRun(first, total, ms, limitMs);
+  const head = ["", "LEVEL CLEARED", "NICE WORK", "PERFECT RUN"][s.stars];
+  const sub =
+    total === 1
+      ? first
+        ? "Right on the first try"
+        : "Fixed after a wrong try"
+      : first === total
+        ? `All ${total} right on the first try`
+        : `${first} of ${total} right on the first try`;
+  const lines: [string, boolean][] = [
+    ["Finish the level", true],
+    ["60%+ right first try", s.perfect || s.partial],
+    ["All right first try, in time", s.stars === 3],
+  ];
+  return (
+    <>
+      <div className="scrim" />
+      <div className="sheet" role="dialog" aria-label="Level result">
+        <span className="badge">
+          {region.title} · LEVEL {index + 1}
+        </span>
+        <h2>{head}</h2>
+        <p className="sub">{sub}</p>
+        <div className="bigstars">
+          {lines.map(([text, on], i) => (
+            <div key={text} className={on ? "on" : "off"} style={{ ["--i" as string]: i }}>
+              <Icon name="star" />
+              <small>{text}</small>
+            </div>
+          ))}
+        </div>
+        <div className="stats">
+          <div>
+            <small>First try</small>
+            <b>
+              {first} / {total}
+            </b>
           </div>
-        )}
+          <div>
+            <small>Time</small>
+            <b>
+              {Math.round(ms / 1000)}s <span style={{ fontSize: 15, color: "var(--ink-soft)" }}>/ {Math.round(limitMs / 1000)}s</span>
+            </b>
+          </div>
+        </div>
+        <div className="acts">
+          <button type="button" className="btn primary" onClick={onNext}>
+            {lastLevel ? (
+              <>
+                <Icon name="star" /> Island cleared!
+              </>
+            ) : (
+              <>
+                Next level <Icon name="next" />
+              </>
+            )}
+          </button>
+          <button type="button" className="btn" onClick={onReplay}>
+            <Icon name="replay" /> Replay
+          </button>
+          <button type="button" className="btn" onClick={onIsland}>
+            <Icon name="map" /> Island
+          </button>
+        </div>
       </div>
-    </section>
+    </>
   );
 }

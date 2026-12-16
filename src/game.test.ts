@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { hairsFor, sanitizeCharacter } from "./avatar";
+import { D, compose, defaultCharacter, sanitizeCharacter } from "./avatar";
 import { playable, regions } from "./content";
 import { orderHits, rate, voiceRank } from "./logic";
 import { postResult } from "./results";
@@ -22,34 +22,27 @@ describe("scoring", () => {
   });
 });
 
-describe("avatar", () => {
-  it("offers different hair for each body", () => {
-    expect(hairsFor("girl").map((hair) => hair.id)).toEqual([
-      "bob",
-      "pigtails",
-      "bun",
-      "long",
-      "puffs",
-    ]);
-    expect(hairsFor("boy").map((hair) => hair.id)).toEqual([
-      "spiky",
-      "side",
-      "curly",
-      "buzz",
-    ]);
+describe("pet", () => {
+  it("keeps a valid pet as it is", () => {
+    const pet = { ...defaultCharacter(), name: "Mia", animal: "bunny", fur: "lilac", top: "jersey" };
+    expect(sanitizeCharacter(pet)).toEqual(pet);
   });
-  it("rejects a girl hair on a boy", () => {
-    expect(
-      sanitizeCharacter({
-        name: "Mina",
-        studentId: "",
-        gender: "boy",
-        hair: "pigtails",
-        hairColor: "#F4A4C4",
-        skin: "#F6C8A4",
-        outfit: "#F8C8DC",
-      }),
-    ).toBeNull();
+  it("turns an old pixel kid into the default pet with the same name and ID", () => {
+    const old = { name: "Mina", studentId: "B123", gender: "boy", hair: "spiky", hairColor: "#F4A4C4", skin: "#F6C8A4", outfit: "#F8C8DC" };
+    expect(sanitizeCharacter(old)).toEqual({ ...defaultCharacter(), name: "Mina", studentId: "B123" });
+  });
+  it("replaces unknown clothes with defaults and rejects a missing name", () => {
+    expect(sanitizeCharacter({ name: "Zed", animal: "cat", top: "spacesuit" })?.top).toBe(defaultCharacter().top);
+    expect(sanitizeCharacter({ name: "  ", animal: "cat" })).toBeNull();
+  });
+  it("draws every animal with every ready outfit inside the grid", () => {
+    for (const animal of ["cat", "dog", "bunny"] as const) {
+      for (const { name, ...look } of D.looks) {
+        const g = compose({ ...defaultCharacter(), ...look, animal, name });
+        expect(g.length).toBe(D.H);
+        expect(g.flat().filter(Boolean).length).toBeGreaterThan(200);
+      }
+    }
   });
 });
 
