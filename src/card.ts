@@ -31,13 +31,28 @@ export function downloadCard(pet: Character, region: Region, stars: number[]) {
   x.font = "700 13px Silkscreen, monospace";
   x.fillText("GUEST SESSIONS QUEST", 140, 60);
   x.font = "700 30px 'Pixelify Sans', monospace";
-  x.fillText(pet.name, 140, 100);
+  x.fillText(pet.name, 140, 96);
   x.font = "700 15px 'Pixelify Sans', monospace";
-  x.fillText(`${region.title} · ${region.when}`, 140, 126);
-  x.fillText(region.who, 140, 146);
+  x.fillText(`${region.title} · ${region.when}`, 140, 118);
+  x.fillText(region.who, 140, 136, 200);
+  if (region.role) {
+    // up to two lines of 200px under the speaker's name
+    x.font = "600 11px 'Pixelify Sans', monospace";
+    const lines: string[] = [];
+    let line = "";
+    for (const word of region.role.split(" ")) {
+      const next = line ? `${line} ${word}` : word;
+      if (x.measureText(next).width > 200 && line) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    lines.push(line);
+    lines.slice(0, 2).forEach((text, i) => x.fillText(text, 140, 150 + i * 12, 200));
+  }
   x.fillStyle = "#FF2E93";
-  x.font = "700 20px 'Pixelify Sans', monospace";
-  x.fillText("ISLAND CLEARED!", 140, 176);
+  x.font = "700 16px 'Pixelify Sans', monospace";
+  x.fillText("ISLAND CLEARED!", 140, 182);
   region.levels.forEach((lv, i) => {
     const y = 222 + i * 42;
     x.fillStyle = "#6B1D4F";

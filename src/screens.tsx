@@ -356,6 +356,7 @@ export function RegionPath({
             <p>
               {region.when} · {region.who} · {total} / {region.levels.length * 3} STARS
             </p>
+            {region.role && <p className="role">{region.role}</p>}
           </div>
           <div className="nodes">
             {region.levels.map((lv, i) => {
@@ -452,6 +453,7 @@ export function IslandClear({ region, party, onMap }: { region: Region; party: b
               <small>
                 {region.title} · {region.when} · {region.who}
               </small>
+              {region.role && <small className="role">{region.role}</small>}
             </div>
           </div>
           <ol>

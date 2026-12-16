@@ -72,6 +72,8 @@ export type Region = {
   title: string;
   when: string;
   who: string;
+  /** Speaker names and job titles as printed in the session decks. */
+  role?: string;
   color: string;
   x: number;
   y: number;
@@ -89,6 +91,7 @@ export const regions: Region[] = [
     title: "Vibe Coding",
     when: "9 Oct",
     who: "LaunchLab",
+    role: "Yibo, Nirvan and Rishabh", // lecture deck p. 31 (first names only in the deck)
     color: "#B7E4C7",
     x: 20,
     y: 64,
@@ -294,6 +297,7 @@ export const regions: Region[] = [
     title: "Agentic AI",
     when: "30 Oct",
     who: "Nick Goh",
+    role: "CMO, Yellow Pages Singapore", // Nick Goh deck p. 2
     color: "#D9C7F0",
     x: 50,
     y: 30,
@@ -444,6 +448,7 @@ export const regions: Region[] = [
     title: "LinkedIn",
     when: "13 Nov",
     who: "Cindy Leong",
+    role: "Head of Scaled Agency Development, APAC, LinkedIn", // Session 5 deck p. 28
     color: "#C5E4F7",
     x: 80,
     y: 64,
@@ -597,6 +602,7 @@ export const regions: Region[] = [
     title: "Cape.io",
     when: "20 Nov",
     who: "Vitaliy Nechaev",
+    role: "Head of ASEAN, Cape.io", // Cape.io deck p. 1
     color: "#FFCDB2",
     x: 18,
     y: 14,
