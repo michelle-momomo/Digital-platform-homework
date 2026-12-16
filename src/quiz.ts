@@ -162,6 +162,18 @@ export function starsFor(firstTry: number, total: number): 1 | 2 | 3 {
 }
 
 export type LearnPoint = { text: string; source: string };
+export type LearnCard = { title: string; body?: string; remember?: boolean };
+
+/** The cards shown one at a time before the quiz. */
+export function learnCards(level: Level, questions: Question[]): LearnCard[] {
+  const l = level.learn;
+  if (l?.cards?.length) {
+    const cards: LearnCard[] = l.cards.map((c) => ({ title: c.title, body: c.body }));
+    if (l.remember) cards.push({ title: "Remember this", body: l.remember, remember: true });
+    return cards;
+  }
+  return learnFor(level, questions).map((p) => ({ title: p.text }));
+}
 
 /**
  * What to read before the quiz. Levels with a written learn card use it;
