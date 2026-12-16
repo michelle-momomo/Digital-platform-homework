@@ -1,91 +1,72 @@
-import { spriteGrid, type Character } from "./avatar";
+import { paintPet, type Character } from "./avatar";
+import type { Region } from "./content";
 
-export function drawResultCard(
-  canvas: HTMLCanvasElement,
-  opts: {
-    character: Character;
-    region: string;
-    stars: number;
-    maxStars: number;
-    score: number;
-    cleared: number;
-    total: number;
-  },
-) {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  canvas.width = 900;
-  canvas.height = 520;
-  ctx.fillStyle = "#FFF8F1";
-  ctx.fillRect(0, 0, 900, 520);
-  round(ctx, 36, 36, 828, 448, 36, "#FFFFFF");
-  ctx.fillStyle = "#F8C8DC";
-  ctx.beginPath();
-  ctx.arc(140, 120, 18, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#FFF3B0";
-  ctx.beginPath();
-  ctx.arc(760, 90, 12, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#C5E4F7";
-  ctx.beginPath();
-  ctx.arc(790, 150, 8, 0, Math.PI * 2);
-  ctx.fill();
-  const grid = spriteGrid(opts.character);
-  const size = 6;
-  const ox = 70;
-  const oy = 130;
-  grid.forEach((row, y) =>
-    row.forEach((color, x) => {
-      if (!color) return;
-      ctx.fillStyle = color;
-      ctx.fillRect(ox + x * size, oy + y * size, size, size);
-    }),
-  );
-  ctx.fillStyle = "#4A3F55";
-  ctx.font = "700 28px Nunito, sans-serif";
-  ctx.fillText("Digital Platforms", 360, 120);
-  ctx.font = "800 42px Nunito, sans-serif";
-  ctx.fillText(opts.character.name, 360, 180);
-  ctx.font = "700 24px Nunito, sans-serif";
-  ctx.fillStyle = "#7A6B86";
-  ctx.fillText(opts.region, 360, 220);
-  ctx.fillStyle = "#4A3F55";
-  ctx.font = "800 36px Nunito, sans-serif";
-  ctx.fillText(`${opts.stars} / ${opts.maxStars} stars`, 360, 290);
-  ctx.font = "700 24px Nunito, sans-serif";
-  ctx.fillText(`Score ${opts.score}`, 360, 340);
-  ctx.fillText(`${opts.cleared} / ${opts.total} levels cleared`, 360, 380);
-  if (opts.character.studentId) {
-    ctx.fillStyle = "#9A8AA3";
-    ctx.font = "600 18px Nunito, sans-serif";
-    ctx.fillText(opts.character.studentId, 360, 430);
-  }
+/** Island score card as a 720×1120 PNG (360×560 at 2×). Port of downloadCard() in design/prototype.html. */
+export function downloadCard(pet: Character, region: Region, stars: number[]) {
+  const W = 360;
+  const H = 560;
+  const s = 2;
+  const c = document.createElement("canvas");
+  c.width = W * s;
+  c.height = H * s;
+  const x = c.getContext("2d");
+  if (!x) return;
+  x.scale(s, s);
+  x.imageSmoothingEnabled = false;
+  const total = stars.reduce((a, b) => a + b, 0);
+  x.fillStyle = "#FFC9E3";
+  x.fillRect(0, 0, W, H);
+  x.fillStyle = "#D41775";
+  x.fillRect(20, 20, W - 32, H - 32);
+  x.fillStyle = "#6B1D4F";
+  x.fillRect(12, 12, W - 32, H - 32);
+  x.fillStyle = "#FFFFFF";
+  x.fillRect(16, 16, W - 40, H - 40);
+  x.fillStyle = "#FFF4FA";
+  x.fillRect(16, 16, W - 40, 170);
+  const pc = document.createElement("canvas");
+  paintPet(pc, pet);
+  x.drawImage(pc, 32, 34, 96, 156);
+  x.fillStyle = "#6B1D4F";
+  x.font = "700 13px Silkscreen, monospace";
+  x.fillText("GUEST SESSIONS QUEST", 140, 60);
+  x.font = "700 30px 'Pixelify Sans', monospace";
+  x.fillText(pet.name, 140, 100);
+  x.font = "700 15px 'Pixelify Sans', monospace";
+  x.fillText(`${region.title} · ${region.when}`, 140, 126);
+  x.fillText(region.who, 140, 146);
+  x.fillStyle = "#FF2E93";
+  x.font = "700 20px 'Pixelify Sans', monospace";
+  x.fillText("ISLAND CLEARED!", 140, 176);
+  region.levels.forEach((lv, i) => {
+    const y = 222 + i * 42;
+    x.fillStyle = "#6B1D4F";
+    x.font = "600 16px 'Pixelify Sans', monospace";
+    x.fillText(`${i + 1}. ${lv.title}`, 32, y, 210);
+    for (let k = 0; k < 3; k++) {
+      x.fillStyle = k < (stars[i] ?? 0) ? "#FFD24A" : "#FFE3F0";
+      x.fillRect(250 + k * 22, y - 14, 16, 16);
+      x.strokeStyle = "#6B1D4F";
+      x.lineWidth = 2;
+      x.strokeRect(250 + k * 22, y - 14, 16, 16);
+    }
+    x.fillStyle = "#FFB3D7";
+    for (let d = 32; d < 320; d += 8) x.fillRect(d, y + 12, 4, 2);
+  });
+  x.fillStyle = "#FFF3C2";
+  x.fillRect(16, H - 84, W - 40, 60);
+  x.fillStyle = "#6B1D4F";
+  x.fillRect(16, H - 88, W - 40, 4);
+  x.font = "700 13px Silkscreen, monospace";
+  x.fillText(todayLabel(), 32, H - 48);
+  x.font = "700 26px 'Pixelify Sans', monospace";
+  x.fillText(`★ ${total} / ${region.levels.length * 3}`, 210, H - 44);
+  const a = document.createElement("a");
+  a.download = `${pet.name}-${region.title.replace(/\s+/g, "-")}-card.png`;
+  a.href = c.toDataURL("image/png");
+  a.click();
 }
 
-function round(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-  fill: string,
-) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-  ctx.fillStyle = fill;
-  ctx.fill();
-}
-
-export function downloadCard(canvas: HTMLCanvasElement, name: string) {
-  const link = document.createElement("a");
-  link.href = canvas.toDataURL("image/png");
-  link.download = `${name.replace(/\s+/g, "-").toLowerCase()}-result.png`;
-  link.click();
+export function todayLabel() {
+  return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }).toUpperCase();
 }

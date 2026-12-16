@@ -75,7 +75,7 @@ export type Region = {
   color: string;
   x: number;
   y: number;
-  landmark: "rocket" | "robot" | "tower" | "mist";
+  landmark: "rocket" | "robot" | "tower" | "billboard" | "mist";
   flavor: (cleared: number) => string;
   levels: Level[];
   locked?: boolean;
@@ -90,8 +90,8 @@ export const regions: Region[] = [
     when: "9 Oct",
     who: "LaunchLab",
     color: "#B7E4C7",
-    x: 22,
-    y: 58,
+    x: 20,
+    y: 64,
     landmark: "rocket",
     flavor: (n) => `Launch pad ${n}/6`,
     levels: [
@@ -296,7 +296,7 @@ export const regions: Region[] = [
     who: "Nick Goh",
     color: "#D9C7F0",
     x: 50,
-    y: 22,
+    y: 30,
     landmark: "robot",
     flavor: (n) => `Chain ${n}/6`,
     levels: [
@@ -340,7 +340,7 @@ export const regions: Region[] = [
             pairs: [
               { id: "fresh", left: "Brief Validator", right: "A fresh chat", why: "The validator is a new chat with fresh eyes.", source: "Nick Goh deck pp. 4, 6" },
               { id: "checks", left: "The checklist", right: "Objective, audience, message, metric", why: "That checklist is the validator’s job.", source: "Nick Goh deck p. 4" },
-              { id: "analyst", left: "The Analyst", right: "Not on this chain", why: "That checklist is the validator’s job.", source: "Nick Goh deck p. 4" },
+              { id: "analyst", left: "The Analyst", right: "Not on this chain", why: "The Analyst is not on this chain.", source: "Nick Goh deck pp. 4, 6" },
             ],
           },
         ],
@@ -445,8 +445,8 @@ export const regions: Region[] = [
     when: "13 Nov",
     who: "Cindy Leong",
     color: "#C5E4F7",
-    x: 78,
-    y: 58,
+    x: 80,
+    y: 64,
     landmark: "tower",
     flavor: (n) =>
       n >= 6 ? "Top Voice" : n >= 3 ? "Industry Expert" : n >= 1 ? "Active" : "Newbie",
@@ -494,7 +494,6 @@ export const regions: Region[] = [
               { id: "named", text: "LinkedIn launched a new advertising solution", basket: "left", why: "Name the company and the tool.", source: note },
               { id: "vague", text: "Our company", basket: "right", why: "Name the company and the tool.", source: note },
               { id: "hype", text: "We just changed everything", basket: "right", why: "Name the company and the tool.", source: note },
-              { id: "rule", text: "Name the company and the tool", basket: "left", why: "She cited that in 75% of the cited pieces.", source: note },
             ],
           },
         ],
@@ -532,13 +531,16 @@ export const regions: Region[] = [
         limitMs: 25000,
         steps: [
           {
-            kind: "match",
-            how: "Tap one on the left, then its match.",
-            pairs: [
-              { id: "plan", left: "Her plan", right: "2–3 educational posts a week", why: "She suggested 2–3 educational posts a week.", source: note },
-              { id: "viral", left: "Not her plan", right: "One viral slogan, then quiet", why: "You do not need a viral post.", source: note },
-              { id: "logo", left: "Also not her plan", right: "Only a logo post", why: "She suggested 2–3 educational posts a week.", source: note },
+            kind: "choice",
+            prompt: "Which one is her plan for posting?",
+            options: [
+              { id: "plan", label: "2–3 educational posts a week" },
+              { id: "viral", label: "One viral slogan, then quiet" },
+              { id: "logo", label: "Only a logo post" },
             ],
+            answer: "plan",
+            why: "She suggested 2–3 educational posts a week. You do not need a viral post.",
+            source: note,
           },
         ],
       },
@@ -591,17 +593,287 @@ export const regions: Region[] = [
     ],
   },
   {
-    id: "soon-a",
-    title: "Coming soon",
-    when: "Later",
-    who: "A future guest",
-    color: "#D9D4DE",
-    x: 16,
-    y: 18,
-    landmark: "mist",
-    flavor: () => "Locked",
-    levels: [],
-    locked: true,
+    id: "capeio",
+    title: "Cape.io",
+    when: "20 Nov",
+    who: "Vitaliy Nechaev",
+    color: "#FFCDB2",
+    x: 18,
+    y: 14,
+    landmark: "billboard",
+    flavor: (n) => `Campaigns shipped ${n}/6`,
+    levels: [
+      {
+        id: "rules",
+        title: "New rules every ten years",
+        sticker: "Markets change their rules about every ten years.",
+        limitMs: 30000,
+        learn: {
+          icon: "⟳",
+          source: "Cape.io deck pp. 6, 13",
+          points: ["New market rules every 10 years", "5 years = 5 jobs = 5x salary"],
+        },
+        steps: [
+          {
+            kind: "choice",
+            prompt: "How often does he say the market rules change?",
+            options: [
+              { id: "ten", label: "About every 10 years" },
+              { id: "one", label: "Every year" },
+              { id: "never", label: "They never really change" },
+            ],
+            answer: "ten",
+            why: "His slide says: New Market Rules Every 10 Years.",
+            source: "Cape.io deck p. 13",
+          },
+          {
+            kind: "choice",
+            prompt: "On his slide, 5 years and 5 jobs led to what?",
+            options: [
+              { id: "salary", label: "5x the salary" },
+              { id: "titles", label: "5 promotions in one company" },
+              { id: "cities", label: "5 new countries" },
+            ],
+            answer: "salary",
+            why: "The slide reads: 5 years = 5 jobs = 5x times salary.",
+            source: "Cape.io deck pp. 6, 13",
+          },
+        ],
+      },
+      {
+        id: "asia",
+        title: "Young? Be in Asia",
+        sticker: "When you are young, be in Asia.",
+        limitMs: 30000,
+        learn: {
+          icon: "✈",
+          source: "Cape.io deck pp. 14-16",
+          points: ["When you are young, you need to be in Asia", "Staying in Singapore depends on salary: 7,010-11,014 SGD a month at 25"],
+        },
+        steps: [
+          {
+            kind: "choice",
+            prompt: "Where does he say young people need to be?",
+            options: [
+              { id: "asia", label: "In Asia" },
+              { id: "home", label: "In their home country" },
+              { id: "hq", label: "At a head office in Europe" },
+            ],
+            answer: "asia",
+            why: "His slide: When you are Young, you Need to be in Asia.",
+            source: "Cape.io deck pp. 15, 16",
+          },
+          {
+            kind: "choice",
+            prompt: "His Singapore slide gives what monthly salary range for a 25-year-old?",
+            options: [
+              { id: "right", label: "7,010-11,014 SGD" },
+              { id: "low", label: "3,000-4,500 SGD" },
+              { id: "high", label: "20,000-25,000 SGD" },
+            ],
+            answer: "right",
+            why: "The table's age-25 row: 7,010 SGD for 10 points and 11,014 SGD for 20 points.",
+            source: "Cape.io deck p. 14",
+          },
+        ],
+      },
+      {
+        id: "cash",
+        title: "Cash takes a year",
+        sticker: "First contact to cash: about 12 months.",
+        limitMs: 30000,
+        learn: {
+          icon: "$",
+          source: "Cape.io deck p. 17",
+          points: ["First contact: June 2027", "PO for 100,000$: January 2028", "Invoice: March 2028", "Cash in: June 2028"],
+        },
+        steps: [
+          {
+            kind: "choice",
+            prompt: "In his own-business timeline, how long from first contact to cash in the bank?",
+            options: [
+              { id: "year", label: "About 12 months" },
+              { id: "month", label: "About 1 month" },
+              { id: "three", label: "About 3 months" },
+            ],
+            answer: "year",
+            why: "First contact in June 2027, and the 100,000$ arrives in June 2028.",
+            source: "Cape.io deck p. 17",
+          },
+          {
+            kind: "choice",
+            prompt: "And from sending the invoice to getting paid?",
+            options: [
+              { id: "three", label: "About 3 months" },
+              { id: "now", label: "The same week" },
+              { id: "year", label: "About a year" },
+            ],
+            answer: "three",
+            why: "Invoice in March 2028, cash in June 2028.",
+            source: "Cape.io deck p. 17",
+          },
+        ],
+      },
+      {
+        id: "thin",
+        title: "Go where it is thin",
+        sticker: "Your network follows you from job to job.",
+        limitMs: 40000,
+        learn: {
+          icon: "◎",
+          source: "Cape.io deck pp. 10, 18, 19",
+          points: ["Go where competition is thin, not where the crowd already is", "Your network is the only asset that follows you from job to job", "AI memes sit above the water; data sits below"],
+        },
+        steps: [
+          {
+            kind: "choice",
+            prompt: "Where does he tell you to go?",
+            options: [
+              { id: "thin", label: "Where competition is thin" },
+              { id: "crowd", label: "Where the crowd already is" },
+              { id: "big", label: "Wherever the biggest brands are" },
+            ],
+            answer: "thin",
+            why: "His slide: Go Where Competition is Thin, Not Where the Crowd Already Is.",
+            source: "Cape.io deck p. 18",
+          },
+          {
+            kind: "choice",
+            prompt: "Which asset follows you from job to job?",
+            options: [
+              { id: "network", label: "Your network" },
+              { id: "title", label: "Your job title" },
+              { id: "tools", label: "Your company's tools" },
+            ],
+            answer: "network",
+            why: "His slide: Your Network is the only Asset That Follows you from job to Job.",
+            source: "Cape.io deck p. 19",
+          },
+          {
+            kind: "choice",
+            prompt: "On his iceberg, what sits under the water?",
+            options: [
+              { id: "data", label: "Data" },
+              { id: "memes", label: "AI memes" },
+              { id: "ads", label: "Ad budgets" },
+            ],
+            answer: "data",
+            why: "AI memes are the visible tip; data is the bigger part under the water.",
+            source: "Cape.io deck p. 10",
+          },
+        ],
+      },
+      {
+        id: "iceberg",
+        title: "More than the key visual",
+        sticker: "The key visual is only the tip of the iceberg.",
+        limitMs: 40000,
+        learn: {
+          icon: "▲",
+          source: "Cape.io deck pp. 22, 23",
+          points: ["Above the water: the key visual", "Below: plan, template, personalise, publish, monitor", "Vendor claim: -70% manual work, +30% ad effectiveness"],
+        },
+        steps: [
+          {
+            kind: "choice",
+            prompt: "On the Cape.io iceberg, what is the only part above the water?",
+            options: [
+              { id: "kv", label: "The key visual" },
+              { id: "publish", label: "Publishing to every platform" },
+              { id: "monitor", label: "Monitoring the metrics" },
+            ],
+            answer: "kv",
+            why: "The key visual is the tip. Planning, templates, personalised offers, publishing and monitoring sit below.",
+            source: "Cape.io deck p. 22",
+          },
+          {
+            kind: "choice",
+            prompt: "The deck claims automation cuts what by 70%?",
+            options: [
+              { id: "manual", label: "Manual work in ad production" },
+              { id: "spend", label: "Media spend" },
+              { id: "team", label: "The size of the design team" },
+            ],
+            answer: "manual",
+            why: "-70% manual work in ad production. It is Cape.io's own claim; the deck gives no source.",
+            source: "Cape.io deck p. 23",
+          },
+          {
+            kind: "choice",
+            prompt: "And what goes up by 30%?",
+            options: [
+              { id: "effect", label: "Ad effectiveness" },
+              { id: "budget", label: "Ad budget" },
+              { id: "formats", label: "Number of ad formats" },
+            ],
+            answer: "effect",
+            why: "+30% ad effectiveness, from a stronger creative focus. Also Cape.io's own claim.",
+            source: "Cape.io deck p. 23",
+          },
+        ],
+      },
+      {
+        id: "feed",
+        title: "Ads that update themselves",
+        sticker: "Feed-powered ads stay current on their own.",
+        limitMs: 50000,
+        learn: {
+          icon: "↻",
+          source: "Cape.io deck pp. 26, 27, 30",
+          points: ["Live price, stock and location data feed the ads", "Versions: offer, product, brand theme, localisation", "Internship 2027: send a one-slide ASEAN GTM"],
+        },
+        steps: [
+          {
+            kind: "choice",
+            prompt: "Day 4: the price drops from €149 to €119. What happens to the ad?",
+            options: [
+              { id: "auto", label: "It updates by itself" },
+              { id: "wait", label: "It waits for a designer" },
+              { id: "stop", label: "It stops running" },
+            ],
+            answer: "auto",
+            why: "With feed-powered creative, the ad picks up the new price on its own.",
+            source: "Cape.io deck p. 26",
+          },
+          {
+            kind: "choice",
+            prompt: "Day 12: stock falls to the set floor. What happens?",
+            options: [
+              { id: "pause", label: "The ad pauses, then comes back after restock" },
+              { id: "keep", label: "The ad keeps running" },
+              { id: "delete", label: "The campaign is deleted" },
+            ],
+            answer: "pause",
+            why: "When stock reaches the preset minimum the ad pauses, and it resumes once stock is back.",
+            source: "Cape.io deck p. 26",
+          },
+          {
+            kind: "choice",
+            prompt: "Changing the language and local store details is which kind of version?",
+            options: [
+              { id: "local", label: "Localisation" },
+              { id: "theme", label: "Brand theme" },
+              { id: "offer", label: "Offer update" },
+            ],
+            answer: "local",
+            why: "Localisation covers language, local promotions and franchise or store details.",
+            source: "Cape.io deck p. 27",
+          },
+          {
+            kind: "choice",
+            prompt: "For the Cape.io Internship 2027, what does he ask you to send?",
+            options: [
+              { id: "gtm", label: "A one-slide ASEAN go-to-market plan" },
+              { id: "cv", label: "A ten-page CV" },
+              { id: "video", label: "A video pitch" },
+            ],
+            answer: "gtm",
+            why: "His last slide: Drop me your GTM vision. One slide ASEAN GTM.",
+            source: "Cape.io deck p. 30",
+          },
+        ],
+      },
+    ],
   },
   {
     id: "soon-b",
@@ -610,7 +882,7 @@ export const regions: Region[] = [
     who: "A future guest",
     color: "#D9D4DE",
     x: 84,
-    y: 18,
+    y: 16,
     landmark: "mist",
     flavor: () => "Locked",
     levels: [],

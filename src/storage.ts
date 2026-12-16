@@ -40,7 +40,7 @@ export const SAVE_KEY = "dp-quest-v1";
 
 export const emptySave = (): Save => ({
   character: null,
-  mute: false,
+  mute: true,
   here: "vibe",
   levels: {},
   logs: [],
@@ -77,7 +77,8 @@ export function parseSave(raw: string | null): Save {
       : [];
     return {
       character,
-      mute: data.mute === true,
+      // Sound is off unless the player switched it on after this change (soundOn is new).
+      mute: (data as { soundOn?: unknown }).soundOn !== true,
       here: typeof data.here === "string" ? data.here : "vibe",
       levels,
       logs: logs as LogEntry[],
@@ -97,7 +98,7 @@ export function readSave(): Save {
 
 export function writeSave(save: Save) {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ ...save, soundOn: !save.mute }));
   } catch {
     /* private mode or a full disk should not stop play */
   }

@@ -1,14 +1,29 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { MiniLevel } from "./mini";
-import type { AssignStep, ChoiceStep, Level, OrderStep, PokerStep, Region } from "./content";
-import { gradedCount } from "./content";
-import { LevelShell, leaveLabel, type FootAction, type Verdict } from "./LevelShell";
-import { rate, starLines } from "./logic";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { defaultCharacter } from "./avatar";
+import type { Level, Region } from "./content";
+import { Icon, Pet, SourceTag } from "./pixel/Pixel";
+import { learnFor, toQuestions, whyFor, type Question } from "./quiz";
+import { SoundButton } from "./screens";
 import { sfx } from "./sfx";
+import { useGame } from "./store";
 import type { LevelResult } from "./storage";
-import { ToolIcon } from "./toolIcons";
 
-export function shuffle<T>(items: T[]) {
+type PlayProps = {
+  region: Region;
+  level: Level;
+  index: number;
+  muted: boolean;
+  /** Back to the island path. */
+  onExit: () => void;
+  /** Called once when the last question is answered. */
+  onSave: (result: LevelResult) => void;
+  /** Next level, or the island card after the last level. */
+  onNext: () => void;
+};
+
+const PAUSE_SINGLE = 1200; // --pause-single in tokens.css: reading time after a right answer
+
+function shuffle<T>(items: T[]) {
   // Fisher-Yates
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -18,672 +33,368 @@ export function shuffle<T>(items: T[]) {
   return copy;
 }
 
-function dealOrder(step: OrderStep) {
-  const ids = step.items.map((item) => item.id);
-  let order = shuffle(ids);
-  if (order.every((id, i) => id === ids[i])) order = [...order.slice(1), order[0]];
-  return order;
+/** Stars as in design/spec.md §4.6: 1 finish, 2 all or 60%+ right first try, 3 all right first try in time. */
+export function rateRun(first: number, total: number, ms: number, limitMs: number) {
+  const perfect = total > 0 && first === total;
+  const partial = total > 0 && first / total >= 0.6;
+  const fast = ms <= limitMs;
+  const stars = (perfect && fast ? 3 : perfect || partial ? 2 : 1) as 1 | 2 | 3;
+  return { stars, perfect, partial, fast, score: first * 100 + (perfect && fast ? 50 : 0) };
 }
 
-type PlayProps = {
-  region: Region;
-  level: Level;
-  index: number;
-  muted: boolean;
-  onExit: () => void;
-  onDone: (result: LevelResult) => void;
-};
+/**
+ * One level: a learn page with the key points, then one tap question at a time.
+ * A wrong pick stays red and says "Not quite."; a right pick shows the explanation and
+ * moves on by itself. Only right-on-the-first-try answers count for stars.
+ */
+export function PlayView({ region, level, index, muted, onExit, onSave, onNext }: PlayProps) {
+  const game = useGame();
+  const pet = game.save.character ?? defaultCharacter();
+  const questions = useMemo(
+    // Two-way choices (True/False, two groups) keep their order; the rest are shuffled.
+    () => toQuestions(level, region.id).map((q) => ({ ...q, options: q.options.length > 2 ? shuffle(q.options) : q.options })),
+    [level, region.id],
+  );
+  const points = useMemo(() => learnFor(level, questions), [level, questions]);
+  const total = questions.length;
+  const [phase, setPhase] = useState<"learn" | "quiz" | "done">("learn");
+  const [at, setAt] = useState(0);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [results, setResults] = useState<("ok" | "fixed")[]>([]);
+  const [startedAt, setStartedAt] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  const timer = useRef<number | undefined>(undefined);
+  const q = questions[at];
+  const solved = !!q && picked.includes(q.answer);
+  const first = results.filter((r) => r === "ok").length;
+  const limit = level.limitMs;
 
-/** What an answer component hands the shell: the submit button for the idle bar. */
-type Bind = (action: FootAction | undefined) => void;
+  // the clock runs only during the quiz
+  useEffect(() => {
+    if (phase !== "quiz") return;
+    const id = window.setInterval(() => setElapsed(Date.now() - startedAt), 250);
+    return () => window.clearInterval(id);
+  }, [phase, startedAt]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-const HINTS = {
-  choice: "Tap an answer. Wrong picks cost the bonus star.",
-  order: "Drag the cards or use the arrows, then check the order.",
-  assign: "Tap a job, then tap its tool. Or drag the job onto the tool.",
-  poker: "Hold or fold every card, then show the hand.",
-};
+  function start() {
+    window.clearTimeout(timer.current);
+    setPhase("quiz");
+    setAt(0);
+    setPicked([]);
+    setResults([]);
+    setStartedAt(Date.now());
+    setElapsed(0);
+  }
 
-export function PlayView(props: PlayProps) {
-  if (props.region.id === "vibe" && props.level.id === "pipeline") return <SimpleLevel {...props} />;
-  if (props.region.id === "agentic" || props.region.id === "linkedin") return <MiniLevel {...props} />;
-  return <StepLevel {...props} />;
-}
-
-/** Vibe Coding level 1: one tap question, scored on the first try. */
-function SimpleLevel({ region, level, index, muted, onExit, onDone }: PlayProps) {
-  const step = level.steps[0];
-  const choice = step?.kind === "choice" ? step : null;
-  const [wrongId, setWrongId] = useState("");
-  const [ok, setOk] = useState(false);
-  const missed = useRef(false);
-  const started = useRef(Date.now());
-  const [options] = useState(() => (choice ? shuffle(choice.options) : []));
-
-  if (!choice) return null;
-  const total = gradedCount(level);
-  const correct = missed.current ? 0 : 1;
-  const stars = rate(correct, total, Date.now() - started.current, level.limitMs, correct).stars;
-
-  function pick(id: string) {
-    if (ok || !choice) return;
-    if (id === choice.answer) {
-      setOk(true);
-      setWrongId("");
-      sfx("ok", muted);
+  function advance(nextResults: ("ok" | "fixed")[]) {
+    window.clearTimeout(timer.current);
+    if (at < total - 1) {
+      setAt(at + 1);
+      setPicked([]);
       return;
     }
-    missed.current = true;
-    setWrongId(id);
-    sfx("bad", muted);
-  }
-
-  function finish() {
-    if (!choice) return;
-    const ms = Date.now() - started.current;
-    const rated = rate(correct, total, ms, level.limitMs, correct);
+    const ms = Date.now() - startedAt;
+    setElapsed(ms);
+    setPhase("done");
+    const okCount = nextResults.filter((r) => r === "ok").length;
+    const rated = rateRun(okCount, total, ms, limit);
     sfx("fanfare", muted);
-    onDone({ ...rated, correct, total, ms, at: new Date().toISOString() });
+    onSave({ stars: rated.stars, score: rated.score, correct: okCount, total, ms, at: new Date().toISOString() });
   }
 
-  const verdict: Verdict = ok
-    ? {
-        kind: "good",
-        title: `Correct! +${stars}★`,
-        text: choice.why,
-        tag: choice.source,
-        lines: starLines(correct, total, Date.now() - started.current, level.limitMs),
-        action: { label: leaveLabel(region, index), onClick: finish },
-      }
-    : wrongId
-      ? { kind: "bad", text: choice.why, tag: choice.source, action: { label: "Try again", onClick: () => setWrongId("") } }
-      : { kind: "idle", hint: HINTS.choice };
+  function pick(id: string) {
+    if (!q || solved || picked.includes(id) || phase !== "quiz") return;
+    const ok = id === q.answer;
+    setPicked((list) => [...list, id]);
+    sfx(ok ? "ok" : "bad", muted);
+    if (!ok) return;
+    const nextResults = [...results, picked.length === 0 ? ("ok" as const) : ("fixed" as const)];
+    setResults(nextResults);
+    timer.current = window.setTimeout(() => advance(nextResults), PAUSE_SINGLE);
+  }
+  function skipWait() {
+    advance(results);
+  }
+
+  const lastLevel = index === region.levels.length - 1;
+  const leftSec = Math.ceil((limit - elapsed) / 1000);
+  const over = leftSec <= 0;
+  let streak = 0;
+  for (let i = results.length - 1; i >= 0 && results[i] === "ok"; i--) streak++;
 
   return (
-    <LevelShell
-      region={region}
-      level={level}
-      index={index}
-      started={started.current}
-      stars={ok ? stars : 0}
-      combo={ok ? 1 : 0}
-      prompt={choice.prompt}
-      onExit={onExit}
-      verdict={verdict}
-    >
-      <Options
-        options={options}
-        answer={choice.answer}
-        wrongId={wrongId}
-        solved={ok}
-        onPick={pick}
-      />
-    </LevelShell>
-  );
-}
-
-/** A/B/C option list from the reference: neutral until graded. */
-function Options({
-  options,
-  answer,
-  wrongId,
-  solved,
-  onPick,
-}: {
-  options: { id: string; label: string }[];
-  answer: string;
-  wrongId: string;
-  solved: boolean;
-  onPick: (id: string) => void;
-}) {
-  return (
-    <div className={`opts ${solved ? "locked" : ""}`}>
-      {options.map((option, i) => {
-        const state = solved ? (option.id === answer ? "good" : "dim") : option.id === wrongId ? "bad" : "";
-        return (
-          <button
-            type="button"
-            key={option.id}
-            className={`opt ${state}`}
-            disabled={solved}
-            onClick={() => onPick(option.id)}
-          >
-            <span className="key" aria-hidden="true">
-              {String.fromCharCode(65 + i)}
+    <div className="screen play">
+      <div className="hdr">
+        <button type="button" className="btn icon" aria-label="Back to the island" onClick={onExit}>
+          <Icon name="back" />
+        </button>
+        <div className="where">
+          <small>
+            {region.title} · {index + 1}/{region.levels.length}
+          </small>
+          <b>{level.title}</b>
+        </div>
+        {phase !== "learn" && (
+          <div className={`timer ${over ? "over" : ""}`} role="timer" aria-label={over ? "Time's up" : `${leftSec} seconds left`}>
+            <span>
+              <Icon name="clock" />
+              {over ? "Time's up" : `${leftSec}s`}
             </span>
-            {option.label}
+            <span className="bar">
+              <i style={{ width: `${Math.max(0, (1 - elapsed / limit) * 100)}%` }} />
+            </span>
+          </div>
+        )}
+        <SoundButton />
+      </div>
+
+      {phase !== "learn" && (
+        <div className="trail" aria-label={`${results.length} of ${total} done`}>
+          {questions.map((item, i) => {
+            const cls = results[i] === "ok" ? "ok" : results[i] === "fixed" ? "fixed" : i === results.length ? "now" : "";
+            const here = i === Math.min(phase === "done" ? total - 1 : at, total - 1);
+            return (
+              <span key={item.id} className={`stone ${cls}`}>
+                <i />
+                {here && (
+                  <>
+                    <Pet key={`pet-${i}`} pet={pet} className="pet" />
+                    {streak >= 3 && phase === "quiz" && (
+                      <span key={`combo-${streak}`} className="combo">
+                        {streak} IN A ROW!
+                      </span>
+                    )}
+                  </>
+                )}
+              </span>
+            );
+          })}
+          <span className="goal">
+            <Icon name="flag" />
+          </span>
+        </div>
+      )}
+
+      <div className="qwrap">
+        {phase === "learn" ? (
+          <>
+            <div className="qcard">
+              <div className="ctx">
+                Learn first · {points.length} key {points.length === 1 ? "point" : "points"}
+              </div>
+              <h2>Read these. The quiz asks about them.</h2>
+            </div>
+            <ol className="learn-list">
+              {points.map((point, i) => (
+                <li key={point.text} style={{ animationDelay: `${i * 60}ms` }}>
+                  <p>{point.text}</p>
+                  <SourceTag source={point.source} />
+                </li>
+              ))}
+            </ol>
+          </>
+        ) : (
+          q && <QuestionView key={q.id} q={q} picked={picked} solved={solved} onPick={pick} onSkip={skipWait} />
+        )}
+      </div>
+
+      {phase === "learn" && (
+        <div className="cta-bar">
+          <span className="cta-hint">
+            {total} {total === 1 ? "question" : "questions"} · {Math.round(limit / 1000)}s for the 3rd star
+          </span>
+          <button type="button" className="btn primary" onClick={start}>
+            <Icon name="play" /> Start quiz
           </button>
-        );
-      })}
+        </div>
+      )}
+
+      {phase === "done" && (
+        <ResultSheet
+          region={region}
+          index={index}
+          first={first}
+          total={total}
+          ms={elapsed}
+          limitMs={limit}
+          lastLevel={lastLevel}
+          onNext={onNext}
+          onReplay={start}
+          onIsland={onExit}
+        />
+      )}
     </div>
   );
 }
 
-/** Vibe Coding levels 2-6: one or more steps (choice, order, assign). */
-function StepLevel({ region, level, index, muted, onExit, onDone }: PlayProps) {
-  const [stepIndex, setStepIndex] = useState(0);
-  const [why, setWhy] = useState("");
-  const [source, setSource] = useState("");
-  const [ready, setReady] = useState(false);
-  const [retry, setRetry] = useState(0);
-  const [, setTick] = useState(0);
-  const [submit, setSubmit] = useState<FootAction | undefined>(undefined);
-  const seen = useRef(new Map<string, boolean>());
-  const correct = useRef(0);
-  const combo = useRef(0);
-  const bestCombo = useRef(0);
-  const started = useRef(Date.now());
-  const step = level.steps[stepIndex];
-  const total = gradedCount(level);
-  const lastStep = stepIndex === level.steps.length - 1;
-
-  function mark(key: string, ok: boolean) {
-    seen.current.set(key, ok);
-    correct.current = [...seen.current.values()].filter(Boolean).length;
-    setTick((value) => value + 1);
-  }
-  function grade(ok: boolean) {
-    if (ok) {
-      combo.current += 1;
-      bestCombo.current = Math.max(bestCombo.current, combo.current);
-      sfx("ok", muted);
-    } else {
-      combo.current = 0;
-      sfx("bad", muted);
-    }
-  }
-  function reveal(line: string, src: string, done: boolean) {
-    setWhy(line);
-    setSource(src);
-    setReady(done);
-    grade(done);
-  }
-  function finish() {
-    const ms = Date.now() - started.current;
-    const rated = rate(correct.current, total, ms, level.limitMs, bestCombo.current);
-    sfx("fanfare", muted);
-    onDone({ ...rated, correct: correct.current, total, ms, at: new Date().toISOString() });
-  }
-  function next() {
-    if (!lastStep) {
-      setStepIndex((value) => value + 1);
-      setReady(false);
-      setWhy("");
-      setSubmit(undefined);
-      window.scrollTo(0, 0);
-      return;
-    }
-    finish();
-  }
-  function tryAgain() {
-    setWhy("");
-    setRetry((value) => value + 1);
-  }
-
-  if (step.kind !== "order" && step.kind !== "choice" && step.kind !== "assign" && step.kind !== "poker") return null;
-
-  const elapsed = Date.now() - started.current;
-  const shown = rate(correct.current, total, elapsed, level.limitMs, bestCombo.current);
-  const verdict: Verdict = ready
-    ? lastStep
-      ? {
-          kind: "good",
-          title: `Correct! +${shown.stars}★`,
-          text: why,
-          tag: source,
-          lines: starLines(correct.current, total, elapsed, level.limitMs),
-          action: { label: leaveLabel(region, index), onClick: next },
-        }
-      : { kind: "good", title: "Correct!", text: why, tag: source, action: { label: "Next question →", onClick: next } }
-    : why
-      ? { kind: "bad", text: why, tag: source, action: { label: "Try again", onClick: tryAgain } }
-      : { kind: "idle", hint: HINTS[step.kind], action: submit };
-
-  const common = {
-    retry,
-    bind: setSubmit as Bind,
-    onReveal: reveal,
-  };
-
+function QuestionView({
+  q,
+  picked,
+  solved,
+  onPick,
+  onSkip,
+}: {
+  q: Question;
+  picked: string[];
+  solved: boolean;
+  onPick: (id: string) => void;
+  onSkip: () => void;
+}) {
+  const last = picked[picked.length - 1];
+  const shown = solved ? whyFor(q, q.answer) : null;
   return (
-    <LevelShell
-      region={region}
-      level={level}
-      index={index}
-      started={started.current}
-      stars={correct.current > 0 ? shown.stars : 0}
-      combo={combo.current}
-      prompt={step.prompt}
-      onExit={onExit}
-      verdict={verdict}
-    >
-      {level.steps.length > 1 && (
-        <p className="step-count">
-          Question {stepIndex + 1} of {level.steps.length}
-        </p>
-      )}
-      {step.kind === "order" && (
-        <OrderPlay key={stepIndex} {...common} step={step} onMark={(id, ok) => mark(`${stepIndex}:${id}`, ok)} />
-      )}
-      {step.kind === "choice" && (
-        <ChoicePlay key={stepIndex} {...common} step={step} onMark={(ok) => mark(`${stepIndex}:choice`, ok)} />
-      )}
-      {step.kind === "assign" && (
-        <AssignPlay key={stepIndex} {...common} step={step} onMark={(id, ok) => mark(`${stepIndex}:${id}`, ok)} />
-      )}
-      {step.kind === "poker" && (
-        <PokerPlay key={stepIndex} {...common} step={step} onMark={(id, ok) => mark(`${stepIndex}:${id}`, ok)} />
-      )}
-    </LevelShell>
-  );
-}
-
-type ChildProps = {
-  retry: number;
-  bind: Bind;
-  onReveal: (why: string, source: string, done: boolean) => void;
-};
-
-function ChoicePlay({
-  step,
-  retry,
-  onMark,
-  onReveal,
-}: ChildProps & { step: ChoiceStep; onMark: (ok: boolean) => void }) {
-  const [options] = useState(() => shuffle(step.options));
-  const [picked, setPicked] = useState("");
-  useEffect(() => {
-    if (retry) setPicked("");
-  }, [retry]);
-  const solved = picked === step.answer;
-  return (
-    <Options
-      options={options}
-      answer={step.answer}
-      wrongId={solved ? "" : picked}
-      solved={solved}
-      onPick={(id) => {
-        const ok = id === step.answer;
-        setPicked(id);
-        onMark(ok);
-        onReveal(step.why, step.source, ok);
-      }}
-    />
-  );
-}
-
-function OrderPlay({
-  step,
-  retry,
-  bind,
-  onMark,
-  onReveal,
-}: ChildProps & { step: OrderStep; onMark: (id: string, ok: boolean) => void }) {
-  const [order, setOrder] = useState(() => dealOrder(step));
-  const [drag, setDrag] = useState<number | null>(null);
-  const [marks, setMarks] = useState<Record<string, boolean> | null>(null);
-  const list = useRef<HTMLOListElement>(null);
-  const dragRef = useRef<number | null>(null);
-  const correct = step.items.map((item) => item.id);
-  const solved = !!marks && order.every((id, index) => id === correct[index]);
-
-  useEffect(() => {
-    if (retry) setMarks(null);
-  }, [retry]);
-
-  function move(from: number, to: number) {
-    setMarks(null);
-    setOrder((current) => {
-      if (from === to || to < 0 || to >= current.length) return current;
-      const next = [...current];
-      const [item] = next.splice(from, 1);
-      next.splice(to, 0, item);
-      return next;
-    });
-  }
-  function check() {
-    const next: Record<string, boolean> = {};
-    order.forEach((id, index) => {
-      next[id] = id === correct[index];
-      onMark(id, next[id]);
-    });
-    setMarks(next);
-    onReveal(step.why, step.source, order.every((id, index) => id === correct[index]));
-  }
-  const checkRef = useRef(check);
-  checkRef.current = check;
-  useLayoutEffect(() => {
-    bind(solved ? undefined : { label: "Check order", onClick: () => checkRef.current() });
-  }, [bind, solved]);
-
-  function placeAt(clientY: number) {
-    const rows = [...(list.current?.querySelectorAll("li") ?? [])];
-    let to = 0;
-    rows.forEach((row, index) => {
-      const box = row.getBoundingClientRect();
-      if (clientY > box.top + box.height / 2) to = index;
-    });
-    return to;
-  }
-  return (
-    <ol className={`order ${solved ? "locked" : ""}`} ref={list}>
-      {order.map((id, index) => {
-        const item = step.items.find((entry) => entry.id === id)!;
-        const state = marks ? (marks[id] ? "good" : "bad") : "";
-        return (
-          <li
-            key={id}
-            className={`opt order-row ${drag === index ? "lift" : ""} ${state}`}
-            onPointerDown={(event) => {
-              if (solved || (event.target as HTMLElement).closest("button")) return;
-              dragRef.current = index;
-              setDrag(index);
-              event.currentTarget.setPointerCapture(event.pointerId);
-            }}
-            onPointerMove={(event) => {
-              const from = dragRef.current;
-              if (from === null || from !== index) return;
-              const to = placeAt(event.clientY);
-              if (to !== from) {
-                move(from, to);
-                dragRef.current = to;
-                setDrag(to);
-              }
-            }}
-            onPointerUp={() => {
-              dragRef.current = null;
-              setDrag(null);
-            }}
-            onPointerCancel={() => {
-              dragRef.current = null;
-              setDrag(null);
-            }}
-          >
-            <span className="key" aria-hidden="true">
-              {index + 1}
-            </span>
-            <span className="order-label">{item.label}</span>
-            <span className="order-moves">
-              <button
-                type="button"
-                className="btn btn-text"
-                aria-label={`Move ${item.label} up`}
-                disabled={solved || index === 0}
-                onClick={() => move(index, index - 1)}
-              >
-                ▲
-              </button>
-              <button
-                type="button"
-                className="btn btn-text"
-                aria-label={`Move ${item.label} down`}
-                disabled={solved || index === order.length - 1}
-                onClick={() => move(index, index + 1)}
-              >
-                ▼
-              </button>
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-function AssignPlay({
-  step,
-  retry,
-  bind,
-  onMark,
-  onReveal,
-}: ChildProps & { step: AssignStep; onMark: (id: string, ok: boolean) => void }) {
-  const [tasks] = useState(() => shuffle(step.tasks));
-  const [placed, setPlaced] = useState<Record<string, string>>({});
-  const [selected, setSelected] = useState("");
-  const [cursor, setCursor] = useState(-1);
-  const [jam, setJam] = useState("");
-  const [cleared, setCleared] = useState(false);
-  const [running, setRunning] = useState(false);
-  const [ghost, setGhost] = useState<{ id: string; x: number; y: number } | null>(null);
-  const [dragId, setDragId] = useState("");
-  const touch = useRef<{ id: string; x: number; y: number; moved: boolean } | null>(null);
-  const suppressClick = useRef(false);
-
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setSelected("");
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  // "Try again" lifts every job that sits on the wrong tool.
-  useEffect(() => {
-    if (!retry) return;
-    setPlaced((prev) => {
-      const next: Record<string, string> = {};
-      for (const [taskId, agentId] of Object.entries(prev)) {
-        if (step.tasks.find((task) => task.id === taskId)?.agent === agentId) next[taskId] = agentId;
-      }
-      return next;
-    });
-    setJam("");
-    setCursor(-1);
-  }, [retry, step.tasks]);
-
-  function lift(taskId: string) {
-    if (cleared || running) return;
-    setPlaced((prev) => {
-      const next = { ...prev };
-      delete next[taskId];
-      return next;
-    });
-    setJam("");
-  }
-  function drop(agentId: string, taskId = selected) {
-    if (!taskId || placed[taskId] || cleared || running) return;
-    const task = step.tasks.find((item) => item.id === taskId)!;
-    setPlaced((prev) => ({ ...prev, [taskId]: agentId }));
-    onMark(taskId, agentId === task.agent);
-    setSelected("");
-    if (agentId !== task.agent) {
-      setJam(taskId);
-      onReveal(task.why, task.source, false);
-    }
-  }
-  async function run() {
-    if (Object.keys(placed).length < step.tasks.length) return;
-    setRunning(true);
-    for (let i = 0; i < step.tasks.length; i++) {
-      const task = step.tasks[i];
-      setCursor(i);
-      setJam("");
-      await wait(380);
-      if (placed[task.id] !== task.agent) {
-        setJam(task.id);
-        setRunning(false);
-        onReveal(task.why, task.source, false);
-        return;
-      }
-    }
-    setRunning(false);
-    setCleared(true);
-    onReveal("The chain ran clean.", step.tasks[0].source, true);
-  }
-  const runRef = useRef(run);
-  runRef.current = run;
-  const full = Object.keys(placed).length === step.tasks.length;
-  useLayoutEffect(() => {
-    bind(cleared ? undefined : { label: "Run", disabled: !full || running, onClick: () => void runRef.current() });
-  }, [bind, cleared, full, running]);
-
-  const ready = !!(selected || dragId);
-  return (
-    <div className="assign">
-      <div className="slots">
-        {step.agents.map((agent) => {
-          const here = step.tasks.filter((task) => placed[task.id] === agent.id);
+    <>
+      <div className="qcard">
+        <div className="ctx">{q.context ?? "Pick one"}</div>
+        <h2>{q.prompt}</h2>
+      </div>
+      <div className="opts">
+        {q.options.map((option, i) => {
+          const isRight = solved && option.id === q.answer;
+          const isWrong = picked.includes(option.id) && option.id !== q.answer;
+          const isLastWrong = isWrong && option.id === last && !solved;
+          const cls = isRight ? "right" : isWrong ? (isLastWrong ? "wrong" : "wrong used") : solved ? "dim" : "";
           return (
-            <div
-              key={agent.id}
-              role="button"
-              tabIndex={0}
-              data-agent={agent.id}
-              aria-label={`Tool ${agent.label}`}
-              className={`slot ${ready ? "ready" : ""} ${jam && placed[jam] === agent.id ? "shake" : ""} ${cursor >= 0 && step.tasks[cursor]?.agent === agent.id ? "lit" : ""}`}
-              onClick={() => drop(agent.id)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  drop(agent.id);
-                }
-              }}
-            >
-              <div className="nm">
-                <ToolIcon id={agent.id} size={20} />
-                <span>{agent.label}</span>
-              </div>
-              <div className="drop">
-                {here.length === 0 && <span>Drop here</span>}
-                {here.map((task) => (
-                  <button
-                    type="button"
-                    key={task.id}
-                    className={`chip ${jam === task.id ? "bad" : ""} ${cleared ? "good" : ""}`}
-                    aria-label={`${task.label}. Tap to take it back.`}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      lift(task.id);
-                    }}
-                  >
-                    {task.label}
-                  </button>
-                ))}
-              </div>
+            <div key={option.id} style={{ display: "contents" }}>
+              <button
+                type="button"
+                className={`opt ${cls}`}
+                disabled={isRight || isWrong || solved}
+                aria-label={`${option.label}${isRight ? ", right" : isWrong ? ", wrong" : ""}`}
+                onClick={() => onPick(option.id)}
+              >
+                <span className="key">{"ABCDEF"[i]}</span>
+                {option.label}
+                {isRight && <Icon name="check" className="mark" />}
+                {isWrong && <Icon name="cross" className="mark" />}
+              </button>
+              {isLastWrong && (
+                <div className="why bad" role="status">
+                  <div className="head">
+                    <Icon name="cross" />
+                    Not quite.
+                  </div>
+                  <div className="row">
+                    <span className="fix">Pick another answer.</span>
+                  </div>
+                </div>
+              )}
+              {isRight && shown && (
+                <div className="why good" role="status">
+                  <div className="head">
+                    <Icon name="check" />
+                    {picked.length === 1 ? "Right on the first try!" : "Fixed it."}
+                  </div>
+                  <p>{shown.why}</p>
+                  <div className="row">
+                    <SourceTag source={shown.source} />
+                    <button type="button" className="skip" onClick={onSkip}>
+                      Next now
+                    </button>
+                  </div>
+                  <div className="autobar" style={{ ["--dur" as string]: `${PAUSE_SINGLE}ms` }}>
+                    <i />
+                  </div>
+                </div>
+              )}
             </div>
           );
         })}
       </div>
-      {tasks.some((task) => !placed[task.id]) && (
-        <div className="jobs">
-          {tasks
-            .filter((task) => !placed[task.id])
-            .map((task) => (
-              <button
-                type="button"
-                key={task.id}
-                aria-pressed={selected === task.id}
-                className={`job ${selected === task.id ? "picked" : ""} ${dragId === task.id ? "dragging" : ""}`}
-                onPointerDown={(event) => {
-                  // One pointer-based drag for mouse, touch and pen. Nothing is selected here,
-                  // so a plain tap still reaches onClick; a drag starts only after 10px of movement.
-                  if (event.button !== 0) return;
-                  touch.current = { id: task.id, x: event.clientX, y: event.clientY, moved: false };
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                }}
-                onPointerMove={(event) => {
-                  const t = touch.current;
-                  if (!t || t.id !== task.id) return;
-                  if (!t.moved && Math.hypot(event.clientX - t.x, event.clientY - t.y) < 10) return;
-                  if (!t.moved) {
-                    t.moved = true;
-                    setDragId(task.id);
-                  }
-                  setGhost({ id: task.id, x: event.clientX, y: event.clientY });
-                }}
-                onPointerUp={(event) => {
-                  const t = touch.current;
-                  touch.current = null;
-                  if (!t || !t.moved) return;
-                  suppressClick.current = true;
-                  const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-agent]");
-                  const agentId = hit?.getAttribute("data-agent");
-                  if (agentId) drop(agentId, task.id);
-                  setDragId("");
-                  setGhost(null);
-                }}
-                onPointerCancel={() => {
-                  touch.current = null;
-                  setDragId("");
-                  setGhost(null);
-                }}
-                onClick={() => {
-                  if (suppressClick.current) {
-                    suppressClick.current = false;
-                    return;
-                  }
-                  setSelected((current) => (current === task.id ? "" : task.id));
-                }}
-              >
-                {task.label}
-              </button>
-            ))}
-        </div>
-      )}
-      {ghost && (
-        <div className="ghost-chip" style={{ left: ghost.x, top: ghost.y }}>
-          {tasks.find((task) => task.id === ghost.id)?.label}
-        </div>
-      )}
-    </div>
+    </>
   );
 }
 
-function PokerPlay({
-  step,
-  bind,
-  onMark,
-  onReveal,
-}: ChildProps & { step: PokerStep; onMark: (id: string, ok: boolean) => void }) {
-  const [cards] = useState(() => shuffle(step.cards));
-  const [calls, setCalls] = useState<Record<string, boolean | undefined>>({});
-  function show() {
-    if (cards.some((card) => calls[card.id] === undefined)) return;
-    cards.forEach((card) => onMark(card.id, calls[card.id] === card.hold));
-    const miss = cards.find((card) => calls[card.id] !== card.hold);
-    if (miss) {
-      onReveal(miss.why, miss.source, false);
-      return;
-    }
-    onReveal("That hand matches what she said.", cards[0].source, true);
-  }
-  const showRef = useRef(show);
-  showRef.current = show;
-  const all = cards.every((card) => calls[card.id] !== undefined);
-  useLayoutEffect(() => {
-    bind({ label: "Show the hand", disabled: !all, onClick: () => showRef.current() });
-  }, [bind, all]);
+function ResultSheet({
+  region,
+  index,
+  first,
+  total,
+  ms,
+  limitMs,
+  lastLevel,
+  onNext,
+  onReplay,
+  onIsland,
+}: {
+  region: Region;
+  index: number;
+  first: number;
+  total: number;
+  ms: number;
+  limitMs: number;
+  lastLevel: boolean;
+  onNext: () => void;
+  onReplay: () => void;
+  onIsland: () => void;
+}) {
+  const s = rateRun(first, total, ms, limitMs);
+  const head = ["", "LEVEL CLEARED", "NICE WORK", "PERFECT RUN"][s.stars];
+  const sub =
+    total === 1
+      ? first
+        ? "Right on the first try"
+        : "Fixed after a wrong try"
+      : first === total
+        ? `All ${total} right on the first try`
+        : `${first} of ${total} right on the first try`;
+  const lines: [string, boolean][] = [
+    ["Finish the level", true],
+    ["60%+ right first try", s.perfect || s.partial],
+    ["All right first try, in time", s.stars === 3],
+  ];
   return (
-    <div className="opts">
-      {cards.map((card) => (
-        <div key={card.id} className="opt poker-row">
-          <span className="order-label">{card.text}</span>
-          <span className="order-moves">
-            <button
-              type="button"
-              className={`btn btn-secondary ${calls[card.id] === true ? "on" : ""}`}
-              aria-pressed={calls[card.id] === true}
-              aria-label={`Hold. ${card.text}`}
-              onClick={() => setCalls((prev) => ({ ...prev, [card.id]: true }))}
-            >
-              Hold
-            </button>
-            <button
-              type="button"
-              className={`btn btn-secondary ${calls[card.id] === false ? "on" : ""}`}
-              aria-pressed={calls[card.id] === false}
-              aria-label={`Fold. ${card.text}`}
-              onClick={() => setCalls((prev) => ({ ...prev, [card.id]: false }))}
-            >
-              Fold
-            </button>
-          </span>
+    <>
+      <div className="scrim" />
+      <div className="sheet" role="dialog" aria-label="Level result">
+        <span className="badge">
+          {region.title} · LEVEL {index + 1}
+        </span>
+        <h2>{head}</h2>
+        <p className="sub">{sub}</p>
+        <div className="bigstars">
+          {lines.map(([text, on], i) => (
+            <div key={text} className={on ? "on" : "off"} style={{ ["--i" as string]: i }}>
+              <Icon name="star" />
+              <small>{text}</small>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+        <div className="stats">
+          <div>
+            <small>First try</small>
+            <b>
+              {first} / {total}
+            </b>
+          </div>
+          <div>
+            <small>Time</small>
+            <b>
+              {Math.round(ms / 1000)}s <span style={{ fontSize: 15, color: "var(--ink-soft)" }}>/ {Math.round(limitMs / 1000)}s</span>
+            </b>
+          </div>
+        </div>
+        <div className="acts">
+          <button type="button" className="btn primary" onClick={onNext}>
+            {lastLevel ? (
+              <>
+                <Icon name="star" /> Island cleared!
+              </>
+            ) : (
+              <>
+                Next level <Icon name="next" />
+              </>
+            )}
+          </button>
+          <button type="button" className="btn" onClick={onReplay}>
+            <Icon name="replay" /> Replay
+          </button>
+          <button type="button" className="btn" onClick={onIsland}>
+            <Icon name="map" /> Island
+          </button>
+        </div>
+      </div>
+    </>
   );
-}
-
-function wait(ms: number) {
-  return new Promise((resolve) => window.setTimeout(resolve, ms));
 }

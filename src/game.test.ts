@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { hairsFor, sanitizeCharacter } from "./avatar";
+import { D, compose, defaultCharacter, sanitizeCharacter } from "./avatar";
 import { playable, regions } from "./content";
 import { orderHits, rate, voiceRank } from "./logic";
 import { postResult } from "./results";
@@ -22,41 +22,35 @@ describe("scoring", () => {
   });
 });
 
-describe("avatar", () => {
-  it("offers different hair for each body", () => {
-    expect(hairsFor("girl").map((hair) => hair.id)).toEqual([
-      "bob",
-      "pigtails",
-      "bun",
-      "long",
-      "puffs",
-    ]);
-    expect(hairsFor("boy").map((hair) => hair.id)).toEqual([
-      "spiky",
-      "side",
-      "curly",
-      "buzz",
-    ]);
+describe("pet", () => {
+  it("keeps a valid pet as it is", () => {
+    const pet = { ...defaultCharacter(), name: "Mia", animal: "bunny", fur: "lilac", top: "jersey" };
+    expect(sanitizeCharacter(pet)).toEqual(pet);
   });
-  it("rejects a girl hair on a boy", () => {
-    expect(
-      sanitizeCharacter({
-        name: "Mina",
-        studentId: "",
-        gender: "boy",
-        hair: "pigtails",
-        hairColor: "#F4A4C4",
-        skin: "#F6C8A4",
-        outfit: "#F8C8DC",
-      }),
-    ).toBeNull();
+  it("turns an old pixel kid into the default pet with the same name and ID", () => {
+    const old = { name: "Mina", studentId: "B123", gender: "boy", hair: "spiky", hairColor: "#F4A4C4", skin: "#F6C8A4", outfit: "#F8C8DC" };
+    expect(sanitizeCharacter(old)).toEqual({ ...defaultCharacter(), name: "Mina", studentId: "B123" });
+  });
+  it("replaces unknown clothes with defaults and rejects a missing name", () => {
+    expect(sanitizeCharacter({ name: "Zed", animal: "cat", top: "spacesuit" })?.top).toBe(defaultCharacter().top);
+    expect(sanitizeCharacter({ name: "  ", animal: "cat" })).toBeNull();
+  });
+  it("draws every animal with every ready outfit inside the grid", () => {
+    for (const animal of ["cat", "dog", "bunny"] as const) {
+      for (const { name, ...look } of D.looks) {
+        const g = compose({ ...defaultCharacter(), ...look, animal, name });
+        expect(g.length).toBe(D.H);
+        expect(g.flat().filter(Boolean).length).toBeGreaterThan(200);
+      }
+    }
   });
 });
 
 describe("content", () => {
   it("has a path of 6 levels in each open region and no uncertain counts", () => {
     for (const region of playable) expect(region.levels).toHaveLength(6);
-    expect(regions.filter((region) => region.locked)).toHaveLength(2);
+    expect(playable).toHaveLength(4);
+    expect(regions.filter((region) => region.locked)).toHaveLength(1);
     const blob = JSON.stringify(playable);
     expect(blob).not.toMatch(/210 million|59 million|every 90 minutes|5th market|5 million/i);
   });
@@ -89,5 +83,22 @@ describe("results", () => {
   });
   it("drops a broken save", () => {
     expect(parseSave("{").character).toBeNull();
+  });
+});
+
+describe("quiz", () => {
+  it("turns every level into questions whose answer is one of the options", async () => {
+    const { toQuestions } = await import("./quiz");
+    for (const region of playable) {
+      for (const level of region.levels) {
+        const questions = toQuestions(level, region.id);
+        expect(questions.length).toBeGreaterThan(0);
+        for (const q of questions) {
+          expect(q.options.map((o) => o.id)).toContain(q.answer);
+          expect(new Set(q.options.map((o) => o.id)).size).toBe(q.options.length);
+          expect(q.source.length).toBeGreaterThan(0);
+        }
+      }
+    }
   });
 });
