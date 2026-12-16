@@ -91,6 +91,10 @@ describe("imported content", () => {
     expect(blob).not.toMatch(cjk);
     expect(blob).not.toMatch(/all of the above|none of the above/i);
   });
+  it("never assigns a gender to a speaker (no he/she/his/her)", () => {
+    const blob = JSON.stringify(playable.map((r) => ({ intro: r.intro, levels: r.levels })));
+    expect(blob).not.toMatch(/\b(he|she|his|her|him|hers)\b/i);
+  });
   it("gives every question a source and an explanation", () => {
     for (const region of playable)
       for (const level of region.levels)

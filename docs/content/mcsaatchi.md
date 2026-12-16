@@ -8,16 +8,16 @@ Coach line: Your agency has one week to win a pitch. Rule one: do not sound like
 Different AI models were asked for a number from 1 to 10, and many got 7. A shape gave a hexagon, a car brand gave Toyota, and a joke about coffee came back the same. It was a quick demo, not a lab test.
 Source: Class notes, 4 Dec
 ### [Word] AI convergence
-Even models that claim to be different can head in the same direction, she said, because they learn from the same existing data and human preferences. Lots of AI content online starts to look alike.
+Even models that claim to be different can head in the same direction, the speaker said, because they learn from the same existing data and human preferences. Lots of AI content online starts to look alike.
 Source: Class notes, 4 Dec
 ### [Word] AI slop
 Mass-made, look-alike content with no original idea or real value. Similar is not always low quality, and not all AI content is slop.
 Source: Class notes, 4 Dec
 ### [Story] The toy experiment
-She described a study where people invented a toy, with and without ChatGPT. Without AI, 100 people came up with 100 different ideas; with ChatGPT, only about six stood out. She gave no source for the study, so treat the numbers as her claim. The worry is less about each person and more about the whole group thinking alike.
+The speaker described a study where people invented a toy, with and without ChatGPT. Without AI, 100 people came up with 100 different ideas; with ChatGPT, only about six stood out. The speaker gave no source for the study, so treat the numbers as the speaker's claim. The worry is less about each person and more about the whole group thinking alike.
 Source: Class notes, 4 Dec
 ### [Idea] From doing to thinking
-Execution used to take nights; she recalled setting up campaigns until 4 AM. Now much of it is automated, so the team's time should move to insight, brainstorming and original concepts, with AI bringing those ideas to life.
+Execution used to take nights; the speaker recalled setting up campaigns until 4 AM. Now much of it is automated, so the team's time should move to insight, brainstorming and original concepts, with AI bringing those ideas to life.
 Source: Class notes, 4 Dec
 Remember: Different models, same answers. Your job is to add something different.
 Questions:
@@ -26,7 +26,7 @@ Questions:
    Answer: A
    Why: Many models gave 7, which showed how alike their answers are.
    Source: Class notes, 4 Dec
-2. What is "AI convergence", the idea behind her demo?
+2. What is "AI convergence", the idea behind the speaker's demo?
    A) Models getting cheaper and faster B) Models copying each other's outputs C) Models giving similar answers
    Answer: C
    Why: Even different models can head in the same direction.
@@ -36,20 +36,20 @@ Questions:
    Answer: B
    Why: AI slop is mass-made content without originality or real value.
    Source: Class notes, 4 Dec
-4. In the toy story, how did the two groups compare, as she told it?
+4. In the toy story, how did the two groups compare, as the speaker told it?
    A) About the same number of distinct ideas in both groups B) About 100 ideas without AI, only about six with ChatGPT C) More distinct ideas with ChatGPT than without
    Answer: B
-   Why: She said 100 people gave 100 different ideas without AI, while the ChatGPT group had only about six that stood out. She gave no source, so these are her numbers.
+   Why: The speaker said 100 people gave 100 different ideas without AI, while the ChatGPT group had only about six that stood out. The speaker gave no source, so these are the speaker's numbers.
    Source: Class notes, 4 Dec
 5. Now that setting up campaigns is automated, where should a team spend the time saved?
    A) On insight, brainstorming and original concepts B) On more detailed manual reporting C) On launching more campaigns per month
    Answer: A
-   Why: She said time should shift to insight and ideas, with AI used to bring them to life.
+   Why: The speaker said time should shift to insight and ideas, with AI used to bring them to life.
    Source: Class notes, 4 Dec
-6. Why might different AI models give the same answer, in her view?
+6. Why might different AI models give the same answer, in the speaker's view?
    A) They copy each other's answers in real time B) They are all built by the same company C) They learn from the same existing data and human preferences
    Answer: C
-   Why: She linked convergence to existing internet data and the human preferences the models learn from.
+   Why: The speaker linked convergence to existing internet data and the human preferences the models learn from.
    Source: Class notes, 4 Dec
 Mini-game: true-false
 Prompt: True or false?
@@ -61,7 +61,7 @@ Prompt: True or false?
 ## Level 2: The hiring story
 Coach line: A true hiring story shows why a different answer wins.
 ### [Story] The GrabMart test
-Her team was hiring a Strategy Manager in Jakarta. The case task: a relaunch plan for GrabMart, Grab's online grocery delivery.
+The speaker's team was hiring a Strategy Manager in Jakarta. The case task: a relaunch plan for GrabMart, Grab's online grocery delivery.
 Source: Class notes, 4 Dec
 ### [Number] Four of seven
 Of the seven finalists, four gave the same or similar answers, and two used almost the same pitch.
@@ -90,14 +90,14 @@ Questions:
 3. What should you do with the first AI answer?
    A) Copy it as it is B) Question it and improve it C) Delete your own idea
    Answer: B
-   Why: She said not to take the first answer, but to question and improve it.
+   Why: The speaker said not to take the first answer, but to question and improve it.
    Source: Class notes, 4 Dec
 4. What was the candidates' task?
    A) A new Grab brand campaign B) A relaunch plan for GrabMart C) A hiring plan for Jakarta
    Answer: B
    Why: They made a relaunch strategy for GrabMart, Grab's grocery delivery.
    Source: Class notes, 4 Dec
-5. Your team is preparing an agency pitch with ChatGPT. What risk did she warn about?
+5. Your team is preparing an agency pitch with ChatGPT. What risk did the speaker warn about?
    A) Rivals may get the same answer from the same tool B) ChatGPT may refuse to help with pitch work C) Clients may reject any pitch made with AI
    Answer: A
    Why: Like the job candidates, pitch teams using the same tool can end up alike.
@@ -105,10 +105,10 @@ Questions:
 6. Is being different always the goal?
    A) Yes, being different is what wins B) No, the safe answer usually wins C) No, it must be a reasoned point of view
    Answer: C
-   Why: She warned against being different just to be different; it must be a reasoned point of view.
+   Why: The speaker warned against being different just to be different; it must be a reasoned point of view.
    Source: Class notes, 4 Dec
 Mini-game: order
-Prompt: Use AI the way she suggested.
+Prompt: Use AI the way the speaker suggested.
 Order: Brainstorm your own ideas > Ask the AI > Question the first answer > Build your own point of view
 Why: Start with your thinking, then use AI and improve its output instead of copying it.
 Source: Class notes, 4 Dec
@@ -128,7 +128,7 @@ Source: Class notes, 4 Dec
 Key point: for a ride, you open Uber and type where you are going; there is little to decide. For food, AI can help choose between burgers and sushi. Use AI where people face real choices, like food, beauty or fashion.
 Source: Class notes, 4 Dec
 ### [Idea] Ads that read intent
-She described ChatGPT ads as reaching people based on the conversation and what they want right now, and TikTok search ads as helping people discover products.
+The speaker described ChatGPT ads as reaching people based on the conversation and what they want right now, and TikTok search ads as helping people discover products.
 Source: Class notes, 4 Dec
 Remember: AI Overviews are a summary. AI Mode is a chat. Use AI where people have real choices.
 Questions:
@@ -140,9 +140,9 @@ Questions:
 2. Google Search is becoming more intelligent, more personalized and more...?
    A) Social B) Local C) Agentic
    Answer: C
-   Why: She named three shifts: intelligent, personalized and agentic.
+   Why: The speaker named three shifts: intelligent, personalized and agentic.
    Source: Class notes, 4 Dec
-3. Where would AI help most, in her example?
+3. Where would AI help most, in the speaker's example?
    A) Typing a ride destination B) Choosing what food to order C) Paying for the ride
    Answer: B
    Why: Food has many choices, so AI helps. A ride is more functional.
@@ -152,15 +152,15 @@ Questions:
    Answer: B
    Why: AI can help people discover brands and also lead them to exclude one.
    Source: Class notes, 4 Dec
-5. A beauty brand and a taxi app both ask whether to invest in AI search. Based on her talk, which benefits more?
+5. A beauty brand and a taxi app both ask whether to invest in AI search. Based on the speaker's talk, which benefits more?
    A) The beauty brand, where shoppers compare many options B) The taxi app, which has more daily users C) Both the same, since AI search is everywhere
    Answer: A
    Why: AI helps most where people face many choices, as with food, beauty or fashion.
    Source: Class notes, 4 Dec
-6. How did she describe ChatGPT ads?
+6. How did the speaker describe ChatGPT ads?
    A) Shown by age and gender, like banner ads B) Shown at random to spread reach C) Contextual, based on the conversation
    Answer: C
-   Why: She described them as reaching people through the context of the chat and their current intent.
+   Why: The speaker described them as reaching people through the context of the chat and their current intent.
    Source: Class notes, 4 Dec
 Mini-game: sort
 Prompt: Would AI help this shopper decide?
@@ -182,10 +182,10 @@ Source: Class notes, 4 Dec
 Plan content with GEO in mind from the start, not as an afterthought. Cover your own site and relevant industry sites.
 Source: Class notes, 4 Dec
 ### [Idea] Where to write
-LinkedIn blogs and text captions matter because AI can read text. Beyond the school's own site and relevant industry sites, she called Reddit one of the top three drivers of GEO visibility and said to have relevant content there. No ranking data was shown.
+LinkedIn blogs and text captions matter because AI can read text. Beyond the school's own site and relevant industry sites, the speaker called Reddit one of the top three drivers of GEO visibility and said to have relevant content there. No ranking data was shown.
 Source: Class notes, 4 Dec
 ### [Myth vs fact] "GEO is just more ad spend"
-The case gave a paid media budget, but she steered it to organic GEO: content and website work, not more ad spend.
+The case gave a paid media budget, but the speaker steered it to organic GEO: content and website work, not more ad spend.
 Source: Class notes, 4 Dec
 Remember: Write for people and for AI: clear text, on the right sites, from the start.
 Questions:
@@ -194,10 +194,10 @@ Questions:
    Answer: A
    Why: GEO aims to make the school one of the first few that AI answers mention.
    Source: Class notes, 4 Dec
-2. Which community site did she recommend for a school's GEO?
+2. Which community site did the speaker recommend for a school's GEO?
    A) Wikipedia B) Pinterest C) Reddit
    Answer: C
-   Why: She pointed to Reddit as an important place for a school to have relevant content.
+   Why: The speaker pointed to Reddit as an important place for a school to have relevant content.
    Source: Class notes, 4 Dec
 3. Why do text captions help GEO?
    A) They look prettier B) AI can read text C) They are free to print
@@ -212,19 +212,19 @@ Questions:
 5. What does "GEO-first" mean?
    A) Plan content for AI visibility from the start B) Run GEO only after a campaign ends C) Spend the whole budget on GEO ads
    Answer: A
-   Why: She urged a GEO-first content strategy rather than an afterthought.
+   Why: The speaker urged a GEO-first content strategy rather than an afterthought.
    Source: Class notes, 4 Dec
-6. Besides Reddit, where did she say a school should build relevant content for GEO?
+6. Besides Reddit, where did the speaker say a school should build relevant content for GEO?
    A) Only in paid search and social ads B) In TV and radio spots for reach C) On its own site and relevant industry sites
    Answer: C
-   Why: She named the brand's own site and highly relevant industry sites, plus Reddit.
+   Why: The speaker named the brand's own site and highly relevant industry sites, plus Reddit.
    Source: Class notes, 4 Dec
 Mini-game: true-false
 Prompt: True or false?
 - GEO is mostly about buying more search ads. | False | Much of GEO is organic content and website work. | Class notes, 4 Dec
 - LinkedIn blogs and text captions can help AI find you. | True | AI can read text. | Class notes, 4 Dec
-- Reddit was recommended as a place to build GEO visibility. | True | She called Reddit one of the top three drivers of GEO visibility, so it is worth having relevant content there. No ranking data was shown. | Class notes, 4 Dec
-- GEO should be added only after content is published. | False | She urged a GEO-first strategy from the start. | Class notes, 4 Dec
+- Reddit was recommended as a place to build GEO visibility. | True | The speaker called Reddit one of the top three drivers of GEO visibility, so it is worth having relevant content there. No ranking data was shown. | Class notes, 4 Dec
+- GEO should be added only after content is published. | False | The speaker urged a GEO-first strategy from the start. | Class notes, 4 Dec
 
 ## Level 5: Real or AI creators
 Coach line: Your pitch needs influencers. Real people or AI? Let's see what Grab found.
@@ -235,13 +235,13 @@ Source: Class notes, 4 Dec
 The agency tried AI-led influencer projects for Grab in some Southeast Asian markets, then dropped them for a while and went back to real creators on Meta and TikTok.
 Source: Class notes, 4 Dec
 ### [Story] AI micro-dramas
-Grab also tried AI micro-dramas, placing the brand inside relevant story scenes. She said people hooked on a storyline pay attention, and that Southeast Asian marketers under-invest in this format.
+Grab also tried AI micro-dramas, placing the brand inside relevant story scenes. The speaker said people hooked on a storyline pay attention, and that Southeast Asian marketers under-invest in this format.
 Source: Class notes, 4 Dec
 ### [Story] The Grab Mall case
-In an exercise, you run influencer marketing for Grab Mall, launched about three months earlier inside the Grab app against Shopee and Lazada, with a $50,000 influencer budget. One asset was a flat 20% discount; the other explained what Grab Mall is. Students argued which creators fit which asset, and she said there is no single right answer: match it to the objective with a clear point of view.
+In an exercise, you run influencer marketing for Grab Mall, launched about three months earlier inside the Grab app against Shopee and Lazada, with a $50,000 influencer budget. One asset was a flat 20% discount; the other explained what Grab Mall is. Students argued which creators fit which asset, and the speaker said there is no single right answer: match it to the objective with a clear point of view.
 Source: Class notes, 4 Dec
 ### [Number] Humans vs AI influencers
-She said real video creators can out-engage AI influencers by up to 15 times. That is a best-case figure she quoted, not an average, and no definition of engagement was given.
+The speaker said real video creators can out-engage AI influencers by up to 15 times. That is a best-case figure the speaker quoted, not an average, and no definition of engagement was given.
 Source: Class notes, 4 Dec
 ### [Idea] The balance
 Real people make the original assets. AI helps spread them.
@@ -253,7 +253,7 @@ Questions:
    Answer: A
    Why: They dropped AI influencers for a while and went back to real creators.
    Source: Class notes, 4 Dec
-2. Who makes the original assets, she says?
+2. Who makes the original assets, the speaker says?
    A) The platform's own AI tools B) AI, with people only checking C) Real people
    Answer: C
    Why: Real people make original assets, and AI helps scale them.
@@ -271,12 +271,12 @@ Questions:
 5. In the Grab Mall case, which creator mix was "correct"?
    A) No single right answer; match the objective B) Macro influencers for reach, always C) Micro influencers for trust, always
    Answer: A
-   Why: She said there is no one right answer; what matters is a reasoned point of view that fits the goal.
+   Why: The speaker said there is no one right answer; what matters is a reasoned point of view that fits the goal.
    Source: Class notes, 4 Dec
-6. What did she say about real creators and AI influencers on engagement?
+6. What did the speaker say about real creators and AI influencers on engagement?
    A) They perform about the same on every measure B) AI influencers win by about five times C) Real creators win by up to 15 times
    Answer: C
-   Why: She quoted a best-case figure of up to 15 times for real video creators. It is not an average.
+   Why: The speaker quoted a best-case figure of up to 15 times for real video creators. It is not an average.
    Source: Class notes, 4 Dec
 Mini-game: match
 Prompt: Match each idea to the Grab lesson.
@@ -291,7 +291,7 @@ Coach line: Final round. You will run the campaign, and today the creative does 
 Before: insight, then targeting, then creative. Now creative is the new targeting, because the platform matches your ad to people. Behind every CPM there is still a creative that has to convince someone.
 Source: Class notes, 4 Dec
 ### [Idea] Broad targeting
-Instead of hand-picking age, gender and city, platforms like Meta, TikTok and Google find the audience for you. She noted platform AI is not new: Google had Universal App Campaigns in 2015, and Meta Advantage+ arrived around 2022.
+Instead of hand-picking age, gender and city, platforms like Meta, TikTok and Google find the audience for you. The speaker noted platform AI is not new: Google had Universal App Campaigns in 2015, and Meta Advantage+ arrived around 2022.
 Source: Class notes, 4 Dec
 ### [How to] Variation or new idea?
 One or two similar ads get tired fast. Do not ask designers for a million sizes and colours, because AI can do that. Humans should create different core ideas, themes, hooks and formats.
@@ -304,10 +304,10 @@ People control the inputs and what gets published. Use AI in moderation, move fa
 Source: Class notes, 4 Dec
 Remember: Humans make the ideas. AI makes the variations.
 Questions:
-1. Which line did she use about creative?
+1. Which line did the speaker use about creative?
    A) Creative is the new targeting B) Creative is only decoration C) Creative is a cost to cut
    Answer: A
-   Why: She said creative is the new targeting, because the platform matches creative to people.
+   Why: The speaker said creative is the new targeting, because the platform matches creative to people.
    Source: Class notes, 4 Dec
 2. With broad targeting, what do you need more of?
    A) One ad in many sizes and colours B) More discount offers C) Different themes, hooks and formats
@@ -329,10 +329,10 @@ Questions:
    Answer: A
    Why: Grab set its own bar at the first 6 seconds, which puts the pressure on the creative.
    Source: Class notes, 4 Dec
-6. Is AI in ad platforms brand new, according to her?
+6. Is AI in ad platforms brand new, according to the speaker?
    A) Yes, it started with generative AI B) Yes, it started this year C) No, Google had Universal App Campaigns in 2015
    Answer: C
-   Why: She pointed out platform AI predates the generative AI hype, citing UAC in 2015.
+   Why: The speaker pointed out platform AI predates the generative AI hype, citing UAC in 2015.
    Source: Class notes, 4 Dec
 Mini-game: sort
 Prompt: Who should make it?

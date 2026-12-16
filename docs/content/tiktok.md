@@ -17,7 +17,7 @@ Source: Class notes, 4 Dec
 When your feed gets too similar, Yinren said, the system tries to burst the bubble and show what similar people enjoy. Yinren's line: make your world bigger and bigger, rather than more and more narrow.
 Source: Class notes, 4 Dec
 ### [Number] Why feelings matter
-Yinren cited a figure that 82% of consumers say emotional connection is a driver of brand loyalty. The sample and country were not given, so treat it as his quoted number, not a study you can reuse.
+Yinren cited a figure that 82% of consumers say emotional connection is a driver of brand loyalty. The sample and country were not given, so treat it as Yinren's quoted number, not a study you can reuse.
 Source: Class notes, 4 Dec
 ### [Myth vs fact] "TikTok is only for Gen Z"
 Some managers still think of a Gen Z dance app. Yinren said young adults and older people use it too, often with real buying power, and older viewers watch things like AI tips, sport and explainers.
@@ -27,7 +27,7 @@ Questions:
 1. What can TikTok do across the funnel, Yinren says?
    A) Build the brand, build brand love and drive sales B) Build awareness only, then hand over to search C) Drive quick sales with discounts, not brand
    Answer: A
-   Why: She described brand building, brand love and sales all in one seamless flow.
+   Why: Yinren described brand building, brand love and sales all in one seamless flow.
    Source: Class notes, 4 Dec
 2. Which mission line did Yinren share?
    A) Sell the most ads in the world B) Connect every phone to a shop C) Inspire creativity and bring joy
@@ -42,7 +42,7 @@ Questions:
 4. A cleaning brand thinks it is "too boring for TikTok". What did Yinren's example suggest?
    A) Stay off TikTok and use search ads instead B) Use ASMR, satisfying results and life hacks C) Pay a famous face to make it exciting
    Answer: B
-   Why: She said cleaning works through ASMR, the satisfying finish and tips.
+   Why: Yinren said cleaning works through ASMR, the satisfying finish and tips.
    Source: Class notes, 4 Dec
 5. What happens when your feed becomes too similar, in Yinren's description?
    A) It bursts the bubble with what similar people like B) It keeps showing more of the same creator C) It shows only ads until you search again
@@ -52,14 +52,14 @@ Questions:
 6. A manager says TikTok only reaches teenagers. How would Yinren respond?
    A) True, so brands for older buyers should skip it B) True, but parents can be reached through their kids C) Young adults and older people use it too, some with strong buying power
    Answer: C
-   Why: She said the platform is not only young people; older users watch AI tips, sport and explainers.
+   Why: Yinren said the platform is not only young people; older users watch AI tips, sport and explainers.
    Source: Class notes, 4 Dec
 Mini-game: true-false
 Prompt: True or false?
 - TikTok covers being seen, loved and bought in one app. | True | That is the full funnel Yinren described. | Class notes, 4 Dec
 - Years ago TikTok was mostly music, dance and lip-sync. | True | Communities have grown far beyond that since. | Class notes, 4 Dec
 - Cleaning products cannot work on TikTok. | False | ASMR and satisfying results make cleaning content work. | Class notes, 4 Dec
-- Yinren quoted 82% of consumers saying emotional connection drives brand loyalty. | True | It was his number; no sample or country was given. | Class notes, 4 Dec
+- Yinren quoted 82% of consumers saying emotional connection drives brand loyalty. | True | It was Yinren's number; no sample or country was given. | Class notes, 4 Dec
 - The system aims to keep your feed as narrow as possible. | False | Yinren's line was to make your world bigger, not narrower. | Class notes, 4 Dec
 
 ## Level 2: The 70 / 30 mix
@@ -84,7 +84,7 @@ Questions:
 1. What mix of brand and creator content did Yinren mention?
    A) About 70/30, either way round B) Always 50/50, so neither side wins C) All creator content, since ads are skipped
    Answer: A
-   Why: She said research found about 70/30, and it can flip depending on the goal.
+   Why: Yinren said research found about 70/30, and it can flip depending on the goal.
    Source: Class notes, 4 Dec
 2. When should a brand use more creator content?
    A) To introduce a new product for the first time B) To cut the media budget C) To push consideration and trial
@@ -94,7 +94,7 @@ Questions:
 3. What can happen if either kind falls below 30%?
    A) The platform stops showing it B) It may not work as well C) The cost per view doubles
    Answer: B
-   Why: She said it may no longer be as effective.
+   Why: Yinren said it may no longer be as effective.
    Source: Class notes, 4 Dec
 4. A brand launches a brand-new product. Which content should lead?
    A) Creator content B) Brand content C) Affiliate content
@@ -138,7 +138,7 @@ Questions:
 1. What do celebrities mainly bring, Yinren says?
    A) Reach and mass appeal B) Deep product knowledge C) Cheap content
    Answer: A
-   Why: She called celebrities a volume-driving mechanism: reach and mass appeal.
+   Why: Yinren called celebrities a volume-driving mechanism: reach and mass appeal.
    Source: Class notes, 4 Dec
 2. Which creators may need brand colours and required lines in the brief?
    A) Big established creators B) Celebrities C) Smaller creators
@@ -163,7 +163,7 @@ Questions:
 6. How does a viewer get from a creator's video to the shop?
    A) By searching the brand on Google B) Through a link in the creator's bio C) Through the yellow basket under the video
    Answer: C
-   Why: She described the yellow basket at the bottom of the video leading straight to the shop.
+   Why: Yinren described the yellow basket at the bottom of the video leading straight to the shop.
    Source: Class notes, 4 Dec
 Mini-game: match
 Prompt: Match the creator to the job.
@@ -256,7 +256,7 @@ Questions:
 2. How long does a hit product usually last?
    A) About 3 days B) More than 3 years C) About 3 to 6 months
    Answer: C
-   Why: She said hits usually last three to six months, so brands need new products.
+   Why: Yinren said hits usually last three to six months, so brands need new products.
    Source: Class notes, 4 Dec
 3. What is a brand's single star product called?
    A) Halo B) Hero SKU C) Bundle
@@ -266,7 +266,7 @@ Questions:
 4. Why can a 48-pack of cola be a bad idea?
    A) Big packs sell badly in online shops B) Delivery is costly and it hurts local shops C) Live sellers cannot show large packs
    Answer: B
-   Why: She warned about delivery costs and taking sales from mom-and-pop stores.
+   Why: Yinren warned about delivery costs and taking sales from mom-and-pop stores.
    Source: Class notes, 4 Dec
 5. A new flavour flops after a big sale day. What did Yinren suggest?
    A) Delist it quickly and try something new B) Keep pushing it until the next sale day C) Cut the price to clear the stock
@@ -309,7 +309,7 @@ Questions:
 1. How should creators treat AI-suggested hooks and scripts?
    A) As a starting point, not an ending point B) As ready to post, since they are data-based C) As something to avoid, since fans can tell
    Answer: A
-   Why: She called AI a starting point, not an ending point.
+   Why: Yinren called AI a starting point, not an ending point.
    Source: Class notes, 4 Dec
 2. Which AI use would some skincare brands refuse?
    A) AI backgrounds B) AI product ideas C) AI-generated skin
@@ -334,7 +334,7 @@ Questions:
 6. Does TikTok know in advance which video will go viral?
    A) Yes, the algorithm predicts most hits B) Only for paid ads it boosts C) No, "we don't know what goes viral"
    Answer: C
-   Why: She said mostly the algorithm decides, with some manual promotion for big partnerships.
+   Why: Yinren said mostly the algorithm decides, with some manual promotion for big partnerships.
    Source: Class notes, 4 Dec
 Mini-game: sort
 Prompt: Would a careful skincare brand accept this?

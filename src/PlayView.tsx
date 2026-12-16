@@ -180,7 +180,7 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
               <div className="coach">
                 <Pet pet={pet} className="coach-pet" />
                 <p>
-                  <b>{region.who.split(" and ")[0]}:</b> {level.learn.coach}
+                  <b>{region.voice ?? region.who}:</b> {level.learn.coach}
                 </p>
               </div>
             )}

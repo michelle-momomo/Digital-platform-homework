@@ -85,8 +85,10 @@ export type Region = {
   title: string;
   when: string;
   who: string;
-  /** Speaker names and job titles as printed in the session decks. */
+  /** Job titles as printed in the session decks, same format for every island: "Title, Company". */
   role?: string;
+  /** Name shown on the coach line when the talk had a team or two speakers. */
+  voice?: string;
   color: string;
   x: number;
   y: number;
@@ -109,8 +111,9 @@ export const regions: Region[] = [
     id: "vibe",
     title: "Vibe Coding",
     when: "9 Oct",
-    who: "LaunchLab",
-    role: "Yibo, Nirvan and Rishabh", // lecture deck p. 31 (first names only in the deck)
+    who: "Yibo, Nirvan and Rishabh",
+    role: "Workshop team, LaunchLab", // the deck gives first names only, no job titles
+    voice: "LaunchLab",
     color: "#B7E4C7",
     x: 20,
     y: 64,
@@ -140,7 +143,7 @@ export const regions: Region[] = [
     title: "LinkedIn",
     when: "13 Nov",
     who: "Cindy Leong",
-    role: "Head of Scaled Agency Development, APAC, LinkedIn", // Session 5 deck p. 28
+    role: "Head of Scaled Agency Growth, APAC, LinkedIn", // Session 5 deck p. 2
     color: "#C5E4F7",
     x: 80,
     y: 64,
@@ -170,8 +173,8 @@ export const regions: Region[] = [
     id: "tiktok",
     title: "TikTok",
     when: "4 Dec",
-    who: "Anna",
-    role: "Global Accounts, TikTok", // she introduced herself this way in class
+    who: "Yinren Peh",
+    role: "Global Accounts, TikTok",
     color: "#FFB8D8",
     x: 50,
     y: 78,
@@ -185,8 +188,9 @@ export const regions: Region[] = [
     id: "mcsaatchi",
     title: "M&C Saatchi Performance",
     when: "4 Dec",
-    who: "Melissa and a colleague",
-    role: "M&C Saatchi Performance, Singapore",
+    who: "Melissa Yik and Shiva Grover",
+    role: "Country Director and Strategy, M&C Saatchi Performance",
+    voice: "M&C Saatchi",
     color: "#B9F0D8",
     x: 82,
     y: 78,

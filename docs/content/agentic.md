@@ -1,23 +1,23 @@
 # Agentic AI (30 Oct) - Nick Goh, CEO, INSPIRO Consulting; CMO, Yellow Pages Singapore
-Intro: Nick Goh runs INSPIRO Consulting and is CMO of Yellow Pages Singapore, after agency leadership at Lowe & Partners and Euro RSCG (now Havas). His session, "Building an AI Marketing Team: a lite agentic workflow with Claude", showed how one marketer can set up six "seats" that hand work down a chain, from a raw email brief to scored key visuals. The big idea: AI can draft, research and produce at every step, but a person approves the brief before production and judges the final work. His live demo used a fictional luxury handbag called Terra, invented for teaching.
+Intro: Nick Goh runs INSPIRO Consulting and is CMO of Yellow Pages Singapore, after agency leadership at Lowe & Partners and Euro RSCG (now Havas). Nick's session, "Building an AI Marketing Team: a lite agentic workflow with Claude", showed how one marketer can set up six "seats" that hand work down a chain, from a raw email brief to scored key visuals. The big idea: AI can draft, research and produce at every step, but a person approves the brief before production and judges the final work. Nick's live demo used a fictional luxury handbag called Terra, invented for teaching.
 Glossary: AI agent - an AI set up to do one specific task, with its own tools, context and instructions; Agentic workflow - several AI steps chained so one step's output becomes the next step's input; Brief - the document that states a campaign's goal, audience, budget and timing; Skill - a saved set of steps that tells the AI how to do a task, called up with a slash; Project knowledge base - the shared files every conversation in a Claude Project can read; Big Idea - the single creative stance that all messages and visuals follow; Messaging hierarchy - the order of messages from Big Idea to core promise to supporting messages to platform copy; Human-in-the-loop - a person checks and approves at key points instead of letting AI run alone
 
 ## Level 1: Hire the Brief Writer
 Coach line: Every campaign starts with a brief. Your first hire is the AI that turns a messy email into a clean draft.
 ### [Story] Why this matters now
-Nick opened with news headlines he had collected: companies cutting jobs as investment shifts toward AI, and WPP planning to fold Ogilvy, VML and AKQA into a single creative banner. He said agencies are changing their workforce because of AI.
+Nick opened with news headlines Nick had collected: companies cutting jobs as investment shifts toward AI, and WPP planning to fold Ogilvy, VML and AKQA into a single creative banner. Nick said agencies are changing their workforce because of AI.
 Source: Nick Goh deck p. 3; Class notes, 30 Oct
 ### [Idea] Six seats, one chain
-His team has two halves. The planning team is the Brief Writer, the Brief Validator and the Strategist. The production team is the Designer or Art Director, the Copywriter and the Reviewer. Seat one is the Brief Writer. On his handoff chain, You approve at step four and the Designer and Copywriter share one step. The media buyer is not one of his seats.
+Nick's team has two halves. The planning team is the Brief Writer, the Brief Validator and the Strategist. The production team is the Designer or Art Director, the Copywriter and the Reviewer. Seat one is the Brief Writer. On Nick's handoff chain, You approve at step four and the Designer and Copywriter share one step. The media buyer is not one of Nick's seats.
 Source: Nick Goh deck pp. 4, 5, 6; Class notes, 30 Oct
 ### [How to] What the Brief Writer does
 It drafts the brief from the Project's context. It needs the goal, the audience, the budget and the timing. Its output is a draft brief, not a final one.
 Source: Nick Goh deck p. 4
 ### [Story] The 6:48 PM email trigger
-Nick scheduled his Marketing Brief Builder to run daily at 6:48 PM. It searched his Gmail for the latest email labelled "Marketing Brief", ran the skill on it, and saved a draft that ended with 11 open questions. Anything the email did not state was marked "[to confirm]" rather than invented.
+Nick scheduled Nick's Marketing Brief Builder to run daily at 6:48 PM. It searched Nick's Gmail for the latest email labelled "Marketing Brief", ran the skill on it, and saved a draft that ended with 11 open questions. Anything the email did not state was marked "[to confirm]" rather than invented.
 Source: Nick Goh deck pp. 12, 15
 ### [Myth vs fact] "The AI always picks the right email"
-The same Gmail thread held an older 28 Oct email with a different brief. In his example, the AI pointed this out and said it did not use it. That is the habit you want: the source is named, so a person can check the draft came from the right email.
+The same Gmail thread held an older 28 Oct email with a different brief. In Nick's example, the AI pointed this out and said it did not use it. That is the habit you want: the source is named, so a person can check the draft came from the right email.
 Source: Nick Goh deck p. 15
 Remember: The Brief Writer drafts from the goal, audience, budget and timing, and flags what it does not know.
 Questions:
@@ -31,7 +31,7 @@ Questions:
    Answer: C
    Why: It lists goal, audience, budget and timing; objective, audience, message and metric is the Validator's checklist.
    Source: Nick Goh deck p. 4
-3. How did Nick's Brief Builder get the brief without him pasting it in?
+3. How did Nick's Brief Builder get the brief without Nick pasting it in?
    A) The client uploaded each new brief into the Claude Project B) A daily schedule searched Gmail for the latest "Marketing Brief" email C) It drafted the brief from past campaigns in the knowledge base
    Answer: B
    Why: The skill was scheduled daily at 6:48 PM and read the latest email labelled "Marketing Brief".
@@ -49,7 +49,7 @@ Questions:
 6. Which seat is NOT on Nick's chain?
    A) Brief Validator B) Copywriter C) The media buyer
    Answer: C
-   Why: His chain is Brief Writer, Validator, Strategist, You, Designer plus Copywriter, and Reviewer. The media buyer is not part of Nick's chain.
+   Why: Nick's chain is Brief Writer, Validator, Strategist, You, Designer plus Copywriter, and Reviewer. The media buyer is not part of Nick's chain.
    Source: Nick Goh deck pp. 4, 5, 6; Class notes, 30 Oct
 Mini-game: true-false
 Prompt: True or false?
@@ -81,7 +81,7 @@ Questions:
 1. Why does the Brief Validator work in a new chat?
    A) Fresh eyes judge the draft without defending it B) A new chat runs faster and costs less C) The old chat has already used up its memory
    Answer: A
-   Why: His chain describes the Validator as "new chat, fresh eyes", so it reviews like an outsider.
+   Why: Nick's chain describes the Validator as "new chat, fresh eyes", so it reviews like an outsider.
    Source: Nick Goh deck pp. 4, 6
 2. Which checklist does the Validator use?
    A) Goal, audience, budget, timing B) Visuals, copy, hashtags, alt text C) Objective, audience, message, metric
@@ -197,7 +197,7 @@ Questions:
 3. You worry Claude will read an old version of the brief. What did Nick suggest?
    A) Delete every older version from the Project B) Start a new Project for each new brief C) Name the exact file, and upload it if needed
    Answer: C
-   Why: He advised naming the file explicitly and uploading it to the chat if needed.
+   Why: Nick advised naming the file explicitly and uploading it to the chat if needed.
    Source: Class notes, 30 Oct
 4. You told an agent to wait for your approval, but it ran ahead. What does the discussion suggest?
    A) Repeat the instruction until it obeys B) Do not count on a prompt alone to make it wait C) Use a longer prompt and it will stop
@@ -207,7 +207,7 @@ Questions:
 5. Can AI generate a whole Big Idea with no human involved, in Nick's view?
    A) Yes, once the brief has been validated B) No, a human still judges brand and message fit C) Yes, if the Reviewer scores it highly
    Answer: B
-   Why: He agreed that, for now, a human must stay in the loop like a creative director.
+   Why: Nick agreed that, for now, a human must stay in the loop like a creative director.
    Source: Class notes, 30 Oct
 Mini-game: sort
 Prompt: Who does it in Nick's chain?

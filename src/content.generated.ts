@@ -1302,7 +1302,7 @@ export const generated: Record<string, RegionContent> = {
    ]
   },
   agentic: {
-   "intro": "Nick Goh runs INSPIRO Consulting and is CMO of Yellow Pages Singapore, after agency leadership at Lowe & Partners and Euro RSCG (now Havas). His session, \"Building an AI Marketing Team: a lite agentic workflow with Claude\", showed how one marketer can set up six \"seats\" that hand work down a chain, from a raw email brief to scored key visuals. The big idea: AI can draft, research and produce at every step, but a person approves the brief before production and judges the final work. His live demo used a fictional luxury handbag called Terra, invented for teaching.",
+   "intro": "Nick Goh runs INSPIRO Consulting and is CMO of Yellow Pages Singapore, after agency leadership at Lowe & Partners and Euro RSCG (now Havas). Nick's session, \"Building an AI Marketing Team: a lite agentic workflow with Claude\", showed how one marketer can set up six \"seats\" that hand work down a chain, from a raw email brief to scored key visuals. The big idea: AI can draft, research and produce at every step, but a person approves the brief before production and judges the final work. Nick's live demo used a fictional luxury handbag called Terra, invented for teaching.",
    "glossary": [
     {
      "term": "AI agent",
@@ -1358,13 +1358,13 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Story",
         "title": "Why this matters now",
-        "body": "Nick opened with news headlines he had collected: companies cutting jobs as investment shifts toward AI, and WPP planning to fold Ogilvy, VML and AKQA into a single creative banner. He said agencies are changing their workforce because of AI.",
+        "body": "Nick opened with news headlines Nick had collected: companies cutting jobs as investment shifts toward AI, and WPP planning to fold Ogilvy, VML and AKQA into a single creative banner. Nick said agencies are changing their workforce because of AI.",
         "source": "Nick Goh deck p. 3; Class notes, 30 Oct"
        },
        {
         "tag": "Idea",
         "title": "Six seats, one chain",
-        "body": "His team has two halves. The planning team is the Brief Writer, the Brief Validator and the Strategist. The production team is the Designer or Art Director, the Copywriter and the Reviewer. Seat one is the Brief Writer. On his handoff chain, You approve at step four and the Designer and Copywriter share one step. The media buyer is not one of his seats.",
+        "body": "Nick's team has two halves. The planning team is the Brief Writer, the Brief Validator and the Strategist. The production team is the Designer or Art Director, the Copywriter and the Reviewer. Seat one is the Brief Writer. On Nick's handoff chain, You approve at step four and the Designer and Copywriter share one step. The media buyer is not one of Nick's seats.",
         "source": "Nick Goh deck pp. 4, 5, 6; Class notes, 30 Oct"
        },
        {
@@ -1376,13 +1376,13 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Story",
         "title": "The 6:48 PM email trigger",
-        "body": "Nick scheduled his Marketing Brief Builder to run daily at 6:48 PM. It searched his Gmail for the latest email labelled \"Marketing Brief\", ran the skill on it, and saved a draft that ended with 11 open questions. Anything the email did not state was marked \"[to confirm]\" rather than invented.",
+        "body": "Nick scheduled Nick's Marketing Brief Builder to run daily at 6:48 PM. It searched Nick's Gmail for the latest email labelled \"Marketing Brief\", ran the skill on it, and saved a draft that ended with 11 open questions. Anything the email did not state was marked \"[to confirm]\" rather than invented.",
         "source": "Nick Goh deck pp. 12, 15"
        },
        {
         "tag": "Myth vs fact",
         "title": "\"The AI always picks the right email\"",
-        "body": "The same Gmail thread held an older 28 Oct email with a different brief. In his example, the AI pointed this out and said it did not use it. That is the habit you want: the source is named, so a person can check the draft came from the right email.",
+        "body": "The same Gmail thread held an older 28 Oct email with a different brief. In Nick's example, the AI pointed this out and said it did not use it. That is the habit you want: the source is named, so a person can check the draft came from the right email.",
         "source": "Nick Goh deck p. 15"
        }
       ],
@@ -1433,7 +1433,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "How did Nick's Brief Builder get the brief without him pasting it in?",
+       "prompt": "How did Nick's Brief Builder get the brief without Nick pasting it in?",
        "options": [
         {
          "id": "a",
@@ -1512,7 +1512,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "His chain is Brief Writer, Validator, Strategist, You, Designer plus Copywriter, and Reviewer. The media buyer is not part of Nick's chain.",
+       "why": "Nick's chain is Brief Writer, Validator, Strategist, You, Designer plus Copywriter, and Reviewer. The media buyer is not part of Nick's chain.",
        "source": "Nick Goh deck pp. 4, 5, 6; Class notes, 30 Oct"
       },
       {
@@ -1626,7 +1626,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "His chain describes the Validator as \"new chat, fresh eyes\", so it reviews like an outsider.",
+       "why": "Nick's chain describes the Validator as \"new chat, fresh eyes\", so it reviews like an outsider.",
        "source": "Nick Goh deck pp. 4, 6"
       },
       {
@@ -2066,7 +2066,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "He advised naming the file explicitly and uploading it to the chat if needed.",
+       "why": "Nick advised naming the file explicitly and uploading it to the chat if needed.",
        "source": "Class notes, 30 Oct"
       },
       {
@@ -2108,7 +2108,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "He agreed that, for now, a human must stay in the loop like a creative director.",
+       "why": "Nick agreed that, for now, a human must stay in the loop like a creative director.",
        "source": "Class notes, 30 Oct"
       },
       {
@@ -2573,7 +2573,7 @@ export const generated: Record<string, RegionContent> = {
    ]
   },
   linkedin: {
-   "intro": "Cindy Leong leads scaled agency growth for LinkedIn Marketing Solutions in Asia Pacific. Her session, \"Connect & Influence Through LinkedIn\", had two halves. First, how business buyers really decide: big buying groups, long journeys, and a fear of making the wrong call. Second, how AI search has changed who gets found: if an AI cannot find your content, it cannot recommend you, so brands must write clear, expert, fresh content in places AI trusts.",
+   "intro": "Cindy Leong leads scaled agency growth for LinkedIn Marketing Solutions in Asia Pacific. Cindy's session, \"Connect & Influence Through LinkedIn\", had two halves. First, how business buyers really decide: big buying groups, long journeys, and a fear of making the wrong call. Second, how AI search has changed who gets found: if an AI cannot find your content, it cannot recommend you, so brands must write clear, expert, fresh content in places AI trusts.",
    "glossary": [
     {
      "term": "B2B",
@@ -2601,7 +2601,7 @@ export const generated: Record<string, RegionContent> = {
     },
     {
      "term": "E-E-A-T",
-     "meaning": "Experience, Expertise, Authority and Trust, the four trust signals she named (Google's E-E-A-T)"
+     "meaning": "Experience, Expertise, Authority and Trust, the four trust signals Cindy named (Google's E-E-A-T)"
     },
     {
      "term": "Thought Leader Ads",
@@ -2629,31 +2629,31 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Number",
         "title": "10.1 months",
-        "body": "She gave the average B2B buying journey as 10.1 months. She put it as planning advice: do not expect leads to convert in two or three months; plan 10 to 15 months ahead.",
+        "body": "Cindy gave the average B2B buying journey as 10.1 months. Cindy put it as planning advice: do not expect leads to convert in two or three months; plan 10 to 15 months ahead.",
         "source": "LinkedIn deck p. 17; Class notes, 13 Nov"
        },
        {
         "tag": "Idea",
         "title": "The buying group is big",
-        "body": "A buying group averages 6 people in a small or medium business and more than 20 in a large enterprise. She added that only two or three of them may actually use the product; the rest look at budget, contract, strategy and risk.",
+        "body": "A buying group averages 6 people in a small or medium business and more than 20 in a large enterprise. Cindy added that only two or three of them may actually use the product; the rest look at budget, contract, strategy and risk.",
         "source": "LinkedIn deck p. 17; Class notes, 13 Nov"
        },
        {
         "tag": "Idea",
         "title": "The 95:5 rule",
-        "body": "She called it the 95:5 rule: most buyers, about 95 in 100, are not in-market today. That is why brands cannot live on short-term leads alone.",
+        "body": "Cindy called it the 95:5 rule: most buyers, about 95 in 100, are not in-market today. That is why brands cannot live on short-term leads alone.",
         "source": "LinkedIn deck p. 17; Class notes, 13 Nov"
        },
        {
         "tag": "Myth vs fact",
         "title": "\"Buyers fear missing out\"",
-        "body": "You might think business buyers chase the newest or cheapest option. She says the bigger fear is messing up: recommending the wrong thing and looking bad at work. 40 to 60% of deals are lost to indecision, not to a competitor.",
+        "body": "You might think business buyers chase the newest or cheapest option. Cindy says the bigger fear is messing up: recommending the wrong thing and looking bad at work. 40 to 60% of deals are lost to indecision, not to a competitor.",
         "source": "LinkedIn deck pp. 17, 18"
        },
        {
         "tag": "Story",
         "title": "Nobody gets fired for buying IBM",
-        "body": "She used this old saying to show how a well-known brand lowers the personal risk of a decision. It does not mean the brand cannot fail; it means it is easy to defend to a boss.",
+        "body": "Cindy used this old saying to show how a well-known brand lowers the personal risk of a decision. It does not mean the brand cannot fail; it means it is easy to defend to a boss.",
         "source": "Class notes, 13 Nov"
        }
       ],
@@ -2662,7 +2662,7 @@ export const generated: Record<string, RegionContent> = {
      "steps": [
       {
        "kind": "choice",
-       "prompt": "What average B2B buying journey did she give?",
+       "prompt": "What average B2B buying journey did Cindy give?",
        "options": [
         {
          "id": "a",
@@ -2678,12 +2678,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She put the average journey at 10.1 months, and she advised planning 10 to 15 months ahead.",
+       "why": "Cindy put the average journey at 10.1 months, and Cindy advised planning 10 to 15 months ahead.",
        "source": "LinkedIn deck p. 17"
       },
       {
        "kind": "choice",
-       "prompt": "A software brand gets 500 leads in March and expects them all to buy by May. What would she say?",
+       "prompt": "A software brand gets 500 leads in March and expects them all to buy by May. What would Cindy say?",
        "options": [
         {
          "id": "a",
@@ -2699,7 +2699,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She warned not to expect conversion in two or three months because the buying journey is long.",
+       "why": "Cindy warned not to expect conversion in two or three months because the buying journey is long.",
        "source": "Class notes, 13 Nov; LinkedIn deck p. 17"
       },
       {
@@ -2741,12 +2741,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "Her Rule 1 says Fear of Messing Up is stronger than FOMO in B2B.",
+       "why": "Cindy's Rule 1 says Fear of Messing Up is stronger than FOMO in B2B.",
        "source": "LinkedIn deck p. 18"
       },
       {
        "kind": "choice",
-       "prompt": "What share of deals did she say are lost to indecision rather than to a competitor?",
+       "prompt": "What share of deals did Cindy say are lost to indecision rather than to a competitor?",
        "options": [
         {
          "id": "a",
@@ -2767,7 +2767,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "Why did she bring up \"nobody gets fired for buying IBM\"?",
+       "prompt": "Why did Cindy bring up \"nobody gets fired for buying IBM\"?",
        "options": [
         {
          "id": "a",
@@ -2793,7 +2793,7 @@ export const generated: Record<string, RegionContent> = {
          "id": "c1",
          "text": "A small business buying group averages about 6 people.",
          "truth": true,
-         "why": "She gave 6 for SMBs and 20 or more for large enterprises.",
+         "why": "Cindy gave 6 for SMBs and 20 or more for large enterprises.",
          "source": "LinkedIn deck p. 17"
         },
         {
@@ -2807,14 +2807,14 @@ export const generated: Record<string, RegionContent> = {
          "id": "c3",
          "text": "Everyone in the buying group uses the product.",
          "truth": false,
-         "why": "She said only two or three may be actual users.",
+         "why": "Cindy said only two or three may be actual users.",
          "source": "Class notes, 13 Nov"
         },
         {
          "id": "c4",
          "text": "B2B buyers fear messing up more than missing out.",
          "truth": true,
-         "why": "Her Rule 1 puts Fear of Messing Up above FOMO.",
+         "why": "Cindy's Rule 1 puts Fear of Messing Up above FOMO.",
          "source": "LinkedIn deck p. 18"
         },
         {
@@ -2848,7 +2848,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Number",
         "title": "81%",
-        "body": "She said 81% of buyers buy a brand they knew on day one, and that the Day One list holds about 3 brands on average. Being known early is most of the battle.",
+        "body": "Cindy said 81% of buyers buy a brand they knew on day one, and that the Day One list holds about 3 brands on average. Being known early is most of the battle.",
         "source": "LinkedIn deck pp. 17, 20"
        },
        {
@@ -2872,7 +2872,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Number",
         "title": "Younger buyers",
-        "body": "She said 44% of final decision-makers are Millennials and 72% of B2B buyers are Millennials or Gen Z. They want no friction: ungated content (no form to fill), video, and AI transparency.",
+        "body": "Cindy said 44% of final decision-makers are Millennials and 72% of B2B buyers are Millennials or Gen Z. They want no friction: ungated content (no form to fill), video, and AI transparency.",
         "source": "LinkedIn deck pp. 24, 26"
        }
       ],
@@ -2897,7 +2897,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "Her Rule 3 gives 81%, so being known early decides most purchases.",
+       "why": "Cindy's Rule 3 gives 81%, so being known early decides most purchases.",
        "source": "LinkedIn deck p. 20"
       },
       {
@@ -2923,7 +2923,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "A vendor is loved by one technical expert but unknown to finance and legal. What does her Rule 3 suggest?",
+       "prompt": "A vendor is loved by one technical expert but unknown to finance and legal. What does Cindy's Rule 3 suggest?",
        "options": [
         {
          "id": "a",
@@ -2981,12 +2981,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She said younger buyers want frictionless buying and dislike gated content.",
+       "why": "Cindy said younger buyers want frictionless buying and dislike gated content.",
        "source": "LinkedIn deck p. 26; Class notes, 13 Nov"
       },
       {
        "kind": "choice",
-       "prompt": "Which three directions did she give for winning younger B2B buyers?",
+       "prompt": "Which three directions did Cindy give for winning younger B2B buyers?",
        "options": [
         {
          "id": "a",
@@ -3002,7 +3002,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She named ungated content, video and AI transparency.",
+       "why": "Cindy named ungated content, video and AI transparency.",
        "source": "LinkedIn deck p. 26"
       },
       {
@@ -3061,13 +3061,13 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Number",
         "title": "83% zero-click",
-        "body": "She said 83% of AI-assisted searches end without a single click, based on Similarweb data for searches that trigger AI Overviews. People ask; the AI answers and recommends.",
+        "body": "Cindy said 83% of AI-assisted searches end without a single click, based on Similarweb data for searches that trigger AI Overviews. People ask; the AI answers and recommends.",
         "source": "LinkedIn deck pp. 34, 35"
        },
        {
         "tag": "Number",
         "title": "94% ask an AI first",
-        "body": "She showed that 94% of buying groups use ChatGPT, Gemini or another LLM before talking to sales, and that B2B buyers adopt AI 3 times faster than consumers.",
+        "body": "Cindy showed that 94% of buying groups use ChatGPT, Gemini or another LLM before talking to sales, and that B2B buyers adopt AI 3 times faster than consumers.",
         "source": "LinkedIn deck p. 36"
        },
        {
@@ -3079,7 +3079,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "How to",
         "title": "See, think, respond",
-        "body": "AI works in three stages. See: it pulls information from trusted outside sources. Think: the relevant content is summarised and filtered. Respond: it writes an answer and cites a few sources. Her headline: if AI cannot find you, it will not recommend you.",
+        "body": "AI works in three stages. See: it pulls information from trusted outside sources. Think: the relevant content is summarised and filtered. Respond: it writes an answer and cites a few sources. Cindy's headline: if AI cannot find you, it will not recommend you.",
         "source": "LinkedIn deck p. 40"
        },
        {
@@ -3131,7 +3131,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She quoted Similarweb: 83% of AI-assisted searches end without a single click.",
+       "why": "Cindy quoted Similarweb: 83% of AI-assisted searches end without a single click.",
        "source": "LinkedIn deck p. 34"
       },
       {
@@ -3152,7 +3152,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She said LinkedIn was the second most cited domain across major AI search platforms.",
+       "why": "Cindy said LinkedIn was the second most cited domain across major AI search platforms.",
        "source": "LinkedIn deck p. 38"
       },
       {
@@ -3194,12 +3194,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She used this example: speaking in your own field shows expertise.",
+       "why": "Cindy used this example: speaking in your own field shows expertise.",
        "source": "Class notes, 13 Nov; LinkedIn deck p. 40"
       },
       {
        "kind": "choice",
-       "prompt": "What did she say about B2B buyers and AI?",
+       "prompt": "What did Cindy say about B2B buyers and AI?",
        "options": [
         {
          "id": "a",
@@ -3215,7 +3215,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She said 94% use ChatGPT, Gemini or another LLM first, and B2B buyers adopt AI 3 times faster than consumers.",
+       "why": "Cindy said 94% use ChatGPT, Gemini or another LLM first, and B2B buyers adopt AI 3 times faster than consumers.",
        "source": "LinkedIn deck p. 36"
       },
       {
@@ -3260,7 +3260,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Number",
         "title": "What cited articles have in common",
-        "body": "Among the most cited articles in her data, 92% used clear headings, 75% named companies or tools, 100% used bullets or numbering, and 67% had hard data or numbers.",
+        "body": "Among the most cited articles in Cindy's data, 92% used clear headings, 75% named companies or tools, 100% used bullets or numbering, and 67% had hard data or numbers.",
         "source": "LinkedIn deck p. 45"
        },
        {
@@ -3272,7 +3272,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Myth vs fact",
         "title": "\"We\" is fine",
-        "body": "Writing \"our company\" or \"we just changed everything\" feels natural, but she said to name it: write \"LinkedIn\" and the tool by name so a model and a reader know exactly who you mean.",
+        "body": "Writing \"our company\" or \"we just changed everything\" feels natural, but Cindy said to name it: write \"LinkedIn\" and the tool by name so a model and a reader know exactly who you mean.",
         "source": "Class notes, 13 Nov"
        },
        {
@@ -3335,7 +3335,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "A post says \"Our company just launched something big.\" What would she change?",
+       "prompt": "A post says \"Our company just launched something big.\" What would Cindy change?",
        "options": [
         {
          "id": "a",
@@ -3351,12 +3351,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She said not to write \"my company\" or \"we\", but to name the company and the tool.",
+       "why": "Cindy said not to write \"my company\" or \"we\", but to name the company and the tool.",
        "source": "Class notes, 13 Nov"
       },
       {
        "kind": "choice",
-       "prompt": "Which format did she list among the best performers?",
+       "prompt": "Which format did Cindy list among the best performers?",
        "options": [
         {
          "id": "a",
@@ -3372,12 +3372,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "Her list was \"Best X\" lists, side-by-side comparisons, \"how to choose\" guides, explainers and thought leadership with data.",
+       "why": "Cindy's list was \"Best X\" lists, side-by-side comparisons, \"how to choose\" guides, explainers and thought leadership with data.",
        "source": "LinkedIn deck p. 45"
       },
       {
        "kind": "choice",
-       "prompt": "What is step one of her three steps to be found by AI?",
+       "prompt": "What is step one of Cindy's three steps to be found by AI?",
        "options": [
         {
          "id": "a",
@@ -3466,7 +3466,7 @@ export const generated: Record<string, RegionContent> = {
        "\"Only viral posts get cited\"",
        "75% people, 25% company pages",
        "Fresh and original",
-       "Her posting plan",
+       "Cindy's posting plan",
        "One topic, two versions"
       ],
       "source": "",
@@ -3475,7 +3475,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Myth vs fact",
         "title": "\"Only viral posts get cited\"",
-        "body": "It sounds logical, but her data says otherwise. 40% of LinkedIn citations came from members with over 10,000 followers, 35% from members with fewer than 10,000, and 25% from company pages. Relevance and expertise matter more than reach.",
+        "body": "It sounds logical, but Cindy's data says otherwise. 40% of LinkedIn citations came from members with over 10,000 followers, 35% from members with fewer than 10,000, and 25% from company pages. Relevance and expertise matter more than reach.",
         "source": "LinkedIn deck p. 47"
        },
        {
@@ -3492,14 +3492,14 @@ export const generated: Record<string, RegionContent> = {
        },
        {
         "tag": "How to",
-        "title": "Her posting plan",
+        "title": "Cindy's posting plan",
         "body": "Post 2 to 3 times a week so LLMs have enough chances to pick you up. Aim for articles of 800 to 1,200 words and posts of 200 to 300 words. Educational content is the \"crown jewel\".",
         "source": "LinkedIn deck pp. 48, 49"
        },
        {
         "tag": "Compare",
         "title": "One topic, two versions",
-        "body": "She suggested two versions of the same topic. A: a short post for people, who will not read long text. B: a long article for the model.",
+        "body": "Cindy suggested two versions of the same topic. A: a short post for people, who will not read long text. B: a long article for the model.",
         "source": "Class notes, 13 Nov"
        }
       ],
@@ -3508,7 +3508,7 @@ export const generated: Record<string, RegionContent> = {
      "steps": [
       {
        "kind": "choice",
-       "prompt": "Which posting plan did she suggest?",
+       "prompt": "Which posting plan did Cindy suggest?",
        "options": [
         {
          "id": "a",
@@ -3524,7 +3524,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She suggested 2 to 3 educational posts a week so LLMs have enough chances to pick you up.",
+       "why": "Cindy suggested 2 to 3 educational posts a week so LLMs have enough chances to pick you up.",
        "source": "LinkedIn deck p. 49"
       },
       {
@@ -3587,7 +3587,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She recommended 800 to 1,200 words for articles and 200 to 300 for posts.",
+       "why": "Cindy recommended 800 to 1,200 words for articles and 200 to 300 for posts.",
        "source": "LinkedIn deck p. 48"
       },
       {
@@ -3608,12 +3608,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She said LinkedIn long-form articles earned 6.5 times more AI citations than posts.",
+       "why": "Cindy said LinkedIn long-form articles earned 6.5 times more AI citations than posts.",
        "source": "LinkedIn deck p. 48"
       },
       {
        "kind": "choice",
-       "prompt": "A brand wants to reach busy people and AI with one topic. What did she suggest?",
+       "prompt": "A brand wants to reach busy people and AI with one topic. What did Cindy suggest?",
        "options": [
         {
          "id": "a",
@@ -3629,7 +3629,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "That was her answer for writing to both humans and AI: one topic, two executions.",
+       "why": "That was Cindy's answer for writing to both humans and AI: one topic, two executions.",
        "source": "Class notes, 13 Nov"
       },
       {
@@ -3639,7 +3639,7 @@ export const generated: Record<string, RegionContent> = {
          "id": "c1",
          "text": "One topic can have a short post for people and a long article for the model.",
          "truth": true,
-         "why": "That was her answer for writing to humans and to AI.",
+         "why": "That was Cindy's answer for writing to humans and to AI.",
          "source": "Class notes, 13 Nov"
         },
         {
@@ -3667,7 +3667,7 @@ export const generated: Record<string, RegionContent> = {
          "id": "c5",
          "text": "Nearly half of AI-cited content was published in the last 3 months.",
          "truth": true,
-         "why": "She said 48%.",
+         "why": "Cindy said 48%.",
          "source": "LinkedIn deck p. 48"
         }
        ]
@@ -3694,7 +3694,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Myth vs fact",
         "title": "\"Pay and the AI will cite you\"",
-        "body": "Paying to boost a post does not earn a citation. Her point: paid media cannot buy citations, but it can power the loop that earns them: paid reach feeds engagement signals, LLMs index the post, that leads to recommendations, and recommendations bring more discovery.",
+        "body": "Paying to boost a post does not earn a citation. Cindy's point: paid media cannot buy citations, but it can power the loop that earns them: paid reach feeds engagement signals, LLMs index the post, that leads to recommendations, and recommendations bring more discovery.",
         "source": "LinkedIn deck p. 53"
        },
        {
@@ -3706,19 +3706,19 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Word",
         "title": "Thought Leader Ads",
-        "body": "She called Thought Leader Ads her number one recommendation: promoting posts by employees and executives. Paid posts from individuals are more likely to appear in LLM answers.",
+        "body": "Cindy called Thought Leader Ads Cindy's number one recommendation: promoting posts by employees and executives. Paid posts from individuals are more likely to appear in LLM answers.",
         "source": "LinkedIn deck p. 54; Class notes, 13 Nov"
        },
        {
         "tag": "Idea",
         "title": "The ad formats",
-        "body": "Her toolbox included Thought Leader Ads, Connected TV Ads, Event Ads, Video, Single Image and Carousel Ads, and Sponsored Messaging (Conversation Ads with choice buttons, and Message Ads). She stressed strategy first: formats are just tools.",
+        "body": "Cindy's toolbox included Thought Leader Ads, Connected TV Ads, Event Ads, Video, Single Image and Carousel Ads, and Sponsored Messaging (Conversation Ads with choice buttons, and Message Ads). Cindy stressed strategy first: formats are just tools.",
         "source": "LinkedIn deck pp. 56-59; Class notes, 13 Nov"
        },
        {
         "tag": "Idea",
         "title": "Professionals are also shoppers",
-        "body": "LinkedIn is also where professionals become premium consumers. She split members by investable assets, from mass market ($25k to $100k) to ultra high net worth ($10m and over).",
+        "body": "LinkedIn is also where professionals become premium consumers. Cindy split members by investable assets, from mass market ($25k to $100k) to ultra high net worth ($10m and over).",
         "source": "LinkedIn deck p. 30"
        }
       ],
@@ -3748,7 +3748,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "In what order did she suggest using organic and paid?",
+       "prompt": "In what order did Cindy suggest using organic and paid?",
        "options": [
         {
          "id": "a",
@@ -3769,7 +3769,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "Which ad format did she call her number one recommendation?",
+       "prompt": "Which ad format did Cindy call Cindy's number one recommendation?",
        "options": [
         {
          "id": "a",
@@ -3785,7 +3785,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "Promoting posts by employees and executives was her top recommendation.",
+       "why": "Promoting posts by employees and executives was Cindy's top recommendation.",
        "source": "Class notes, 13 Nov"
       },
       {
@@ -3811,7 +3811,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "A brand asks which ad format to pick first. What did she say comes before the format?",
+       "prompt": "A brand asks which ad format to pick first. What did Cindy say comes before the format?",
        "options": [
         {
          "id": "a",
@@ -3827,7 +3827,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She said ad formats are just tools; the strategy matters first.",
+       "why": "Cindy said ad formats are just tools; the strategy matters first.",
        "source": "Class notes, 13 Nov"
       },
       {
@@ -3848,12 +3848,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She put ultra high net worth at $10m and over; high net worth was $1m to $10m.",
+       "why": "Cindy put ultra high net worth at $10m and over; high net worth was $1m to $10m.",
        "source": "LinkedIn deck p. 30"
       },
       {
        "kind": "order",
-       "prompt": "Put her paid-amplification cycle in order.",
+       "prompt": "Put Cindy's paid-amplification cycle in order.",
        "items": [
         {
          "id": "i1",
@@ -3884,7 +3884,7 @@ export const generated: Record<string, RegionContent> = {
    ]
   },
   capeio: {
-   "intro": "Vitaliy Nechaev is Head of ASEAN at Cape.io, a former founder based in Singapore. His talk, \"What we're seeing in 2026 and what is coming in 2027\", had two parts. First, an \"ESSEC 2026 Speech\" of career advice for students: move early, go to Asia, go where competition is thin, protect your cash and build your network. Second, Cape.io itself: a key visual is only the tip of the iceberg, and the real work is turning one idea into thousands of correct ad versions, fast.",
+   "intro": "Vitaliy Nechaev is Head of ASEAN at Cape.io, a former founder based in Singapore. Vitaliy's talk, \"What we're seeing in 2026 and what is coming in 2027\", had two parts. First, an \"ESSEC 2026 Speech\" of career advice for students: move early, go to Asia, go where competition is thin, protect your cash and build your network. Second, Cape.io itself: a key visual is only the tip of the iceberg, and the real work is turning one idea into thousands of correct ad versions, fast.",
    "glossary": [
     {
      "term": "Purchase order (PO)",
@@ -3939,25 +3939,25 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Idea",
         "title": "New market rules every 10 years",
-        "body": "He said market rules change about every 10 years. He said your twenties are for exploring, while by your mid-thirties people look at your results.",
+        "body": "Vitaliy said market rules change about every 10 years. Vitaliy said your twenties are for exploring, while by your mid-thirties people look at your results.",
         "source": "Cape.io deck p. 13; Class notes, 20 Nov"
        },
        {
         "tag": "Number",
         "title": "5 years, 5 jobs, 5x salary",
-        "body": "His bio section says: 5 years = 5 jobs = 5x salary, with the Microsoft and Xerox logos beside it. Moving often, early, can grow your value quickly.",
+        "body": "Vitaliy's bio section says: 5 years = 5 jobs = 5x salary, with the Microsoft and Xerox logos beside it. Moving often, early, can grow your value quickly.",
         "source": "Cape.io deck pp. 6, 13"
        },
        {
         "tag": "Story",
         "title": "Do not chase the crowd",
-        "body": "Around 2024, he said, everyone was talking about generative AI content, and that space became very crowded. His iceberg picture put AI memes above the water and data below: the bigger opportunity was under the surface.",
+        "body": "Around 2024, Vitaliy said, everyone was talking about generative AI content, and that space became very crowded. Vitaliy's iceberg picture put AI memes above the water and data below: the bigger opportunity was under the surface.",
         "source": "Cape.io deck p. 10; Class notes, 20 Nov"
        },
        {
         "tag": "Myth vs fact",
         "title": "\"A big company makes you safe\"",
-        "body": "Many students think a famous employer is the safest path. He warned that in a company of 100,000 people, 10,000 can be \"just statistics\", and compared long-time staff to zoo tigers that forget how to hunt. It is a warning about relying only on a brand, not a claim about every employee.",
+        "body": "Many students think a famous employer is the safest path. Vitaliy warned that in a company of 100,000 people, 10,000 can be \"just statistics\", and compared long-time staff to zoo tigers that forget how to hunt. It is a warning about relying only on a brand, not a claim about every employee.",
         "source": "Class notes, 20 Nov"
        }
       ],
@@ -3966,7 +3966,7 @@ export const generated: Record<string, RegionContent> = {
      "steps": [
       {
        "kind": "choice",
-       "prompt": "How often does he say the market rules change?",
+       "prompt": "How often does Vitaliy say the market rules change?",
        "options": [
         {
          "id": "a",
@@ -3982,12 +3982,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "He says: New Market Rules Every 10 Years.",
+       "why": "Vitaliy says: New Market Rules Every 10 Years.",
        "source": "Cape.io deck p. 13"
       },
       {
        "kind": "choice",
-       "prompt": "In his story, 5 years and 5 jobs led to what?",
+       "prompt": "In Vitaliy's story, 5 years and 5 jobs led to what?",
        "options": [
         {
          "id": "a",
@@ -4003,12 +4003,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "His line is: 5 years = 5 jobs = 5x times salary.",
+       "why": "Vitaliy's line is: 5 years = 5 jobs = 5x times salary.",
        "source": "Cape.io deck pp. 6, 13"
       },
       {
        "kind": "choice",
-       "prompt": "In his iceberg picture, what sits under the water?",
+       "prompt": "In Vitaliy's iceberg picture, what sits under the water?",
        "options": [
         {
          "id": "a",
@@ -4029,7 +4029,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "Why did he use the \"zoo tiger\" image?",
+       "prompt": "Why did Vitaliy use the \"zoo tiger\" image?",
        "options": [
         {
          "id": "a",
@@ -4045,12 +4045,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "He warned that staff who depend on a big brand's processes may forget how to find business on their own.",
+       "why": "Vitaliy warned that staff who depend on a big brand's processes may forget how to find business on their own.",
        "source": "Class notes, 20 Nov"
       },
       {
        "kind": "choice",
-       "prompt": "A friend wants to start an AI image-generator company in 2026 because \"everyone is doing it\". What would he say?",
+       "prompt": "A friend wants to start an AI image-generator company in 2026 because \"everyone is doing it\". What would Vitaliy say?",
        "options": [
         {
          "id": "a",
@@ -4066,7 +4066,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "He saw AI content as very crowded and moved his focus to data, the need underneath.",
+       "why": "Vitaliy saw AI content as very crowded and moved Vitaliy's focus to data, the need underneath.",
        "source": "Class notes, 20 Nov; Cape.io deck p. 10"
       },
       {
@@ -4074,30 +4074,30 @@ export const generated: Record<string, RegionContent> = {
        "cards": [
         {
          "id": "c1",
-         "text": "He says market rules change about every 10 years.",
+         "text": "Vitaliy says market rules change about every 10 years.",
          "truth": true,
-         "why": "His line: New Market Rules Every 10 Years.",
+         "why": "Vitaliy's line: New Market Rules Every 10 Years.",
          "source": "Cape.io deck p. 13"
         },
         {
          "id": "c2",
-         "text": "He said 5 years in one job gave 5x salary.",
+         "text": "Vitaliy said 5 years in one job gave 5x salary.",
          "truth": false,
          "why": "It was 5 years and 5 different jobs.",
          "source": "Cape.io deck p. 6"
         },
         {
          "id": "c3",
-         "text": "AI memes sit under the water on his iceberg.",
+         "text": "AI memes sit under the water on Vitaliy's iceberg.",
          "truth": false,
          "why": "AI memes are the tip; data is under the water.",
          "source": "Cape.io deck p. 10"
         },
         {
          "id": "c4",
-         "text": "He said generative AI content became very competitive.",
+         "text": "Vitaliy said generative AI content became very competitive.",
          "truth": true,
-         "why": "He called it a very competitive market around 2024.",
+         "why": "Vitaliy called it a very competitive market around 2024.",
          "source": "Class notes, 20 Nov"
         }
        ]
@@ -4118,30 +4118,30 @@ export const generated: Record<string, RegionContent> = {
        "Your network follows you"
       ],
       "source": "",
-      "coach": "You are studying in Singapore for a reason. Here is his honest view of staying in Asia.",
+      "coach": "You are studying in Singapore for a reason. Here is Vitaliy's honest view of staying in Asia.",
       "cards": [
        {
         "tag": "Idea",
         "title": "When you are young, be in Asia",
-        "body": "He said: when you are young, you need to be in Asia, with photos of Kuala Lumpur and a seaside development. He compared Singapore with other regional hubs on cost of living and opportunity.",
+        "body": "Vitaliy said: when you are young, you need to be in Asia, with photos of Kuala Lumpur and a seaside development. Vitaliy compared Singapore with other regional hubs on cost of living and opportunity.",
         "source": "Cape.io deck pp. 15, 16; Class notes, 20 Nov"
        },
        {
         "tag": "Number",
         "title": "7,010 to 11,014 SGD a month",
-        "body": "His \"What's your chances to stay in Singapore?\" table showed salaries by age. In the 10-point column the figure rises with age: 6,500 SGD at 23 or under, 7,010 SGD at 25, 7,264 SGD at 26. At age 25 the 20-point column is 11,014 SGD a month. It is a points table, not a promise of a visa.",
+        "body": "Vitaliy's \"What's your chances to stay in Singapore?\" table showed salaries by age. In the 10-point column the figure rises with age: 6,500 SGD at 23 or under, 7,010 SGD at 25, 7,264 SGD at 26. At age 25 the 20-point column is 11,014 SGD a month. It is a points table, not a promise of a visa.",
         "source": "Cape.io deck p. 14"
        },
        {
         "tag": "Story",
         "title": "Coffee, dinners and flights",
-        "body": "He simply asked: how many coffee meetings, how many dinners, how many flights? Regional sales in Asia is built on meeting people again and again.",
+        "body": "Vitaliy simply asked: how many coffee meetings, how many dinners, how many flights? Regional sales in Asia is built on meeting people again and again.",
         "source": "Cape.io deck p. 11; Class notes, 20 Nov"
        },
        {
         "tag": "Idea",
         "title": "Your network follows you",
-        "body": "His line: your network is the only asset that follows you from job to job. He said a strong network and regional experience give you more options when you change jobs.",
+        "body": "Vitaliy's line: your network is the only asset that follows you from job to job. Vitaliy said a strong network and regional experience give you more options when you change jobs.",
         "source": "Cape.io deck p. 19; Class notes, 20 Nov"
        }
       ],
@@ -4150,7 +4150,7 @@ export const generated: Record<string, RegionContent> = {
      "steps": [
       {
        "kind": "choice",
-       "prompt": "Where does he say young people need to be?",
+       "prompt": "Where does Vitaliy say young people need to be?",
        "options": [
         {
          "id": "a",
@@ -4166,12 +4166,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "His line: When you are Young, you Need to be in Asia.",
+       "why": "Vitaliy's line: When you are Young, you Need to be in Asia.",
        "source": "Cape.io deck pp. 15, 16"
       },
       {
        "kind": "choice",
-       "prompt": "His Singapore table gives what monthly salary range for a 25-year-old?",
+       "prompt": "Vitaliy's Singapore table gives what monthly salary range for a 25-year-old?",
        "options": [
         {
          "id": "a",
@@ -4192,7 +4192,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "In his table, what happens to the salary figures as age goes up from 23 to 26?",
+       "prompt": "In Vitaliy's table, what happens to the salary figures as age goes up from 23 to 26?",
        "options": [
         {
          "id": "a",
@@ -4229,12 +4229,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "His line: Your Network is the only Asset That Follows you from job to Job.",
+       "why": "Vitaliy's line: Your Network is the only Asset That Follows you from job to Job.",
        "source": "Cape.io deck p. 19"
       },
       {
        "kind": "choice",
-       "prompt": "What did his \"coffee meetings, dinners, flights\" question point to?",
+       "prompt": "What did Vitaliy's \"coffee meetings, dinners, flights\" question point to?",
        "options": [
         {
          "id": "a",
@@ -4261,13 +4261,13 @@ export const generated: Record<string, RegionContent> = {
          "id": "p1",
          "left": "Young? Be in Asia",
          "right": "When you are young, you need to be in Asia",
-         "why": "His two Asia examples were Kuala Lumpur and a seaside city.",
+         "why": "Vitaliy's two Asia examples were Kuala Lumpur and a seaside city.",
          "source": "Cape.io deck pp. 15, 16"
         },
         {
          "id": "p2",
          "left": "7,010 to 11,014 SGD",
-         "right": "The age-25 row of his Singapore salary table",
+         "right": "The age-25 row of Vitaliy's Singapore salary table",
          "why": "10 points and 20 points per month.",
          "source": "Cape.io deck p. 14"
         },
@@ -4275,7 +4275,7 @@ export const generated: Record<string, RegionContent> = {
          "id": "p3",
          "left": "Coffee, dinners, flights",
          "right": "How much face time regional sales takes",
-         "why": "He asks how many of each.",
+         "why": "Vitaliy asks how many of each.",
          "source": "Cape.io deck p. 11"
         },
         {
@@ -4308,25 +4308,25 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "How to",
         "title": "From first contact to cash",
-        "body": "His own-business timeline: first contact in June 2027, a purchase order for 100,000$ in January 2028, the invoice in March 2028, and +100,000$ in the bank in June 2028. That is about 12 months from hello to cash.",
+        "body": "Vitaliy's own-business timeline: first contact in June 2027, a purchase order for 100,000$ in January 2028, the invoice in March 2028, and +100,000$ in the bank in June 2028. That is about 12 months from hello to cash.",
         "source": "Cape.io deck p. 17"
        },
        {
         "tag": "Myth vs fact",
         "title": "\"A PO means money in the bank\"",
-        "body": "It feels like the deal is done when the PO arrives. He was blunt: 100,000 in POs does not mean you have it in the bank. Delivery, invoicing and payment terms still stand in the way.",
+        "body": "It feels like the deal is done when the PO arrives. Vitaliy was blunt: 100,000 in POs does not mean you have it in the bank. Delivery, invoicing and payment terms still stand in the way.",
         "source": "Class notes, 20 Nov"
        },
        {
         "tag": "Idea",
         "title": "Cash flow kills companies",
-        "body": "He said cash flow is probably what kills most businesses: not the idea, not the execution, but the cash. Salaries are paid every month while the payment is still months away.",
+        "body": "Vitaliy said cash flow is probably what kills most businesses: not the idea, not the execution, but the cash. Salaries are paid every month while the payment is still months away.",
         "source": "Class notes, 20 Nov"
        },
        {
         "tag": "How to",
         "title": "Start small, find a paying customer",
-        "body": "His advice: spend 6 to 12 months inside a company building your network and spotting problems, and do not take on big fixed costs until you have your first paid customer. Watch your employment contract and do not build side projects on a work laptop.",
+        "body": "Vitaliy's advice: spend 6 to 12 months inside a company building your network and spotting problems, and do not take on big fixed costs until you have your first paid customer. Watch your employment contract and do not build side projects on a work laptop.",
         "source": "Class notes, 20 Nov"
        }
       ],
@@ -4335,7 +4335,7 @@ export const generated: Record<string, RegionContent> = {
      "steps": [
       {
        "kind": "choice",
-       "prompt": "In his own-business timeline, how long from first contact to cash in the bank?",
+       "prompt": "In Vitaliy's own-business timeline, how long from first contact to cash in the bank?",
        "options": [
         {
          "id": "a",
@@ -4393,12 +4393,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "He stressed that 100,000 in POs does not mean you have it in the bank.",
+       "why": "Vitaliy stressed that 100,000 in POs does not mean you have it in the bank.",
        "source": "Class notes, 20 Nov"
       },
       {
        "kind": "choice",
-       "prompt": "What did he say kills most businesses?",
+       "prompt": "What did Vitaliy say kills most businesses?",
        "options": [
         {
          "id": "a",
@@ -4419,7 +4419,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "You have a side-project idea while working at a company. What did he advise?",
+       "prompt": "You have a side-project idea while working at a company. What did Vitaliy advise?",
        "options": [
         {
          "id": "a",
@@ -4435,12 +4435,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "He suggested 6 to 12 months of building network and a first paying customer, with care over contracts and work devices.",
+       "why": "Vitaliy suggested 6 to 12 months of building network and a first paying customer, with care over contracts and work devices.",
        "source": "Class notes, 20 Nov"
       },
       {
        "kind": "order",
-       "prompt": "Put his own-business timeline in order.",
+       "prompt": "Put Vitaliy's own-business timeline in order.",
        "items": [
         {
          "id": "i1",
@@ -4483,25 +4483,25 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Idea",
         "title": "Thin competition beats the crowd",
-        "body": "His line: go where competition is thin, not where the crowd already is. Busy, hyped markets are the hardest place for a newcomer.",
+        "body": "Vitaliy's line: go where competition is thin, not where the crowd already is. Busy, hyped markets are the hardest place for a newcomer.",
         "source": "Cape.io deck p. 18"
        },
        {
         "tag": "Story",
         "title": "1, 20, 100 customers",
-        "body": "He wrote \"1 - 20 - 100 customers!\", next to the Mediacorp and ZEISS logos and a poster for the film Happyland360.",
+        "body": "Vitaliy wrote \"1 - 20 - 100 customers!\", next to the Mediacorp and ZEISS logos and a poster for the film Happyland360.",
         "source": "Cape.io deck p. 9"
        },
        {
         "tag": "Idea",
         "title": "Niche AI wins",
-        "body": "He said AI companies are moving into specific industry niches instead of general content creation. His own demos, like ad compliance checks, were examples of this.",
+        "body": "Vitaliy said AI companies are moving into specific industry niches instead of general content creation. Vitaliy's own demos, like ad compliance checks, were examples of this.",
         "source": "Class notes, 20 Nov"
        },
        {
         "tag": "Story",
         "title": "A $20,000 workstation",
-        "body": "An early business of his sold high-end hardware: a 20,000$ workstation, next to a picture labelled \"Dengue Vaccine\". He started out selling workstations and server hardware to companies.",
+        "body": "An early business of Vitaliy's sold high-end hardware: a 20,000$ workstation, next to a picture labelled \"Dengue Vaccine\". Vitaliy started out selling workstations and server hardware to companies.",
         "source": "Cape.io deck p. 8; Class notes, 20 Nov"
        }
       ],
@@ -4510,7 +4510,7 @@ export const generated: Record<string, RegionContent> = {
      "steps": [
       {
        "kind": "choice",
-       "prompt": "Where does he tell you to go?",
+       "prompt": "Where does Vitaliy tell you to go?",
        "options": [
         {
          "id": "a",
@@ -4526,12 +4526,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "His line: Go Where Competition is Thin, Not Where the Crowd Already Is.",
+       "why": "Vitaliy's line: Go Where Competition is Thin, Not Where the Crowd Already Is.",
        "source": "Cape.io deck p. 18"
       },
       {
        "kind": "choice",
-       "prompt": "What did his \"1 - 20 - 100\" count?",
+       "prompt": "What did Vitaliy's \"1 - 20 - 100\" count?",
        "options": [
         {
          "id": "a",
@@ -4547,12 +4547,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "He wrote \"1 - 20 - 100 customers!\".",
+       "why": "Vitaliy wrote \"1 - 20 - 100 customers!\".",
        "source": "Cape.io deck p. 9"
       },
       {
        "kind": "choice",
-       "prompt": "Which direction did he see AI companies taking?",
+       "prompt": "Which direction did Vitaliy see AI companies taking?",
        "options": [
         {
          "id": "a",
@@ -4568,12 +4568,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "He said AI firms are going into specific niches with industry-specific solutions.",
+       "why": "Vitaliy said AI firms are going into specific niches with industry-specific solutions.",
        "source": "Class notes, 20 Nov"
       },
       {
        "kind": "choice",
-       "prompt": "Two founders choose a market. One picks AI selfie apps, the other AI ad-compliance checks for one industry. Who follows his advice?",
+       "prompt": "Two founders choose a market. One picks AI selfie apps, the other AI ad-compliance checks for one industry. Who follows Vitaliy's advice?",
        "options": [
         {
          "id": "a",
@@ -4589,12 +4589,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "A focused niche with thin competition fits his \"go where it is thin\" rule.",
+       "why": "A focused niche with thin competition fits Vitaliy's \"go where it is thin\" rule.",
        "source": "Cape.io deck p. 18; Class notes, 20 Nov"
       },
       {
        "kind": "choice",
-       "prompt": "Which kind of AI business did he say is crowded around 2024?",
+       "prompt": "Which kind of AI business did Vitaliy say is crowded around 2024?",
        "options": [
         {
          "id": "a",
@@ -4623,21 +4623,21 @@ export const generated: Record<string, RegionContent> = {
          "id": "c1",
          "text": "Another general AI meme generator",
          "basket": "left",
-         "why": "He called AI content very competitive.",
+         "why": "Vitaliy called AI content very competitive.",
          "source": "Class notes, 20 Nov"
         },
         {
          "id": "c2",
          "text": "Ad compliance checks for one industry",
          "basket": "right",
-         "why": "Industry-specific AI was his example of a niche.",
+         "why": "Industry-specific AI was Vitaliy's example of a niche.",
          "source": "Class notes, 20 Nov"
         },
         {
          "id": "c3",
          "text": "A data analytics tool under the AI hype",
          "basket": "right",
-         "why": "He moved to data, the part under the iceberg.",
+         "why": "Vitaliy moved to data, the part under the iceberg.",
          "source": "Cape.io deck p. 10"
         },
         {
@@ -4676,7 +4676,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Idea",
         "title": "Scale is the hard part",
-        "body": "He stressed that one edit to one image is easy. Keeping thousands of assets consistent and correct is not, and that is where the business value is. Change a theme once and it can apply to every banner.",
+        "body": "Vitaliy stressed that one edit to one image is easy. Keeping thousands of assets consistent and correct is not, and that is where the business value is. Change a theme once and it can apply to every banner.",
         "source": "Class notes, 20 Nov"
        },
        {
@@ -4776,12 +4776,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "He said it only flags what needs to be changed; it does not change it itself.",
+       "why": "Vitaliy said it only flags what needs to be changed; it does not change it itself.",
        "source": "Class notes, 20 Nov"
       },
       {
        "kind": "choice",
-       "prompt": "A brand asks why it needs software if its designer can edit one banner in a minute. What was his answer?",
+       "prompt": "A brand asks why it needs software if its designer can edit one banner in a minute. What was Vitaliy's answer?",
        "options": [
         {
          "id": "a",
@@ -4797,7 +4797,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "He said the problem is the scale, not one image; changes must apply across thousands of banners.",
+       "why": "Vitaliy said the problem is the scale, not one image; changes must apply across thousands of banners.",
        "source": "Class notes, 20 Nov"
       },
       {
@@ -4889,13 +4889,13 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Idea",
         "title": "Personal down to the district",
-        "body": "He said ads can change not only by country but by area of a city, such as a part of Singapore or Sydney, showing a local representative or a local design.",
+        "body": "Vitaliy said ads can change not only by country but by area of a city, such as a part of Singapore or Sydney, showing a local representative or a local design.",
         "source": "Class notes, 20 Nov"
        },
        {
         "tag": "Story",
         "title": "Your internship task",
-        "body": "His closing message: Cape.io Internship 2027. \"Drop me your GTM vision\": one page on going to market in ASEAN.",
+        "body": "Vitaliy's closing message: Cape.io Internship 2027. \"Drop me your GTM vision\": one page on going to market in ASEAN.",
         "source": "Cape.io deck p. 30"
        }
       ],
@@ -5009,7 +5009,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "For the Cape.io Internship 2027, what does he ask you to send?",
+       "prompt": "For the Cape.io Internship 2027, what does Vitaliy ask you to send?",
        "options": [
         {
          "id": "a",
@@ -5025,7 +5025,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "His closing message: Drop me your GTM vision. One page on ASEAN GTM.",
+       "why": "Vitaliy's closing message: Drop me your GTM vision. One page on ASEAN GTM.",
        "source": "Cape.io deck p. 30"
       },
       {
@@ -5150,7 +5150,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Number",
         "title": "Why feelings matter",
-        "body": "Yinren cited a figure that 82% of consumers say emotional connection is a driver of brand loyalty. The sample and country were not given, so treat it as his quoted number, not a study you can reuse.",
+        "body": "Yinren cited a figure that 82% of consumers say emotional connection is a driver of brand loyalty. The sample and country were not given, so treat it as Yinren's quoted number, not a study you can reuse.",
         "source": "Class notes, 4 Dec"
        },
        {
@@ -5181,7 +5181,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She described brand building, brand love and sales all in one seamless flow.",
+       "why": "Yinren described brand building, brand love and sales all in one seamless flow.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -5244,7 +5244,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She said cleaning works through ASMR, the satisfying finish and tips.",
+       "why": "Yinren said cleaning works through ASMR, the satisfying finish and tips.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -5286,7 +5286,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She said the platform is not only young people; older users watch AI tips, sport and explainers.",
+       "why": "Yinren said the platform is not only young people; older users watch AI tips, sport and explainers.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -5317,7 +5317,7 @@ export const generated: Record<string, RegionContent> = {
          "id": "c4",
          "text": "Yinren quoted 82% of consumers saying emotional connection drives brand loyalty.",
          "truth": true,
-         "why": "It was his number; no sample or country was given.",
+         "why": "It was Yinren's number; no sample or country was given.",
          "source": "Class notes, 4 Dec"
         },
         {
@@ -5400,7 +5400,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She said research found about 70/30, and it can flip depending on the goal.",
+       "why": "Yinren said research found about 70/30, and it can flip depending on the goal.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -5442,7 +5442,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She said it may no longer be as effective.",
+       "why": "Yinren said it may no longer be as effective.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -5608,7 +5608,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She called celebrities a volume-driving mechanism: reach and mass appeal.",
+       "why": "Yinren called celebrities a volume-driving mechanism: reach and mass appeal.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -5713,7 +5713,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She described the yellow basket at the bottom of the video leading straight to the shop.",
+       "why": "Yinren described the yellow basket at the bottom of the video leading straight to the shop.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -6062,7 +6062,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She said hits usually last three to six months, so brands need new products.",
+       "why": "Yinren said hits usually last three to six months, so brands need new products.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -6104,7 +6104,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She warned about delivery costs and taking sales from mom-and-pop stores.",
+       "why": "Yinren warned about delivery costs and taking sales from mom-and-pop stores.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -6251,7 +6251,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She called AI a starting point, not an ending point.",
+       "why": "Yinren called AI a starting point, not an ending point.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -6356,7 +6356,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She said mostly the algorithm decides, with some manual promotion for big partnerships.",
+       "why": "Yinren said mostly the algorithm decides, with some manual promotion for big partnerships.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -6462,7 +6462,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Word",
         "title": "AI convergence",
-        "body": "Even models that claim to be different can head in the same direction, she said, because they learn from the same existing data and human preferences. Lots of AI content online starts to look alike.",
+        "body": "Even models that claim to be different can head in the same direction, the speaker said, because they learn from the same existing data and human preferences. Lots of AI content online starts to look alike.",
         "source": "Class notes, 4 Dec"
        },
        {
@@ -6474,13 +6474,13 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Story",
         "title": "The toy experiment",
-        "body": "She described a study where people invented a toy, with and without ChatGPT. Without AI, 100 people came up with 100 different ideas; with ChatGPT, only about six stood out. She gave no source for the study, so treat the numbers as her claim. The worry is less about each person and more about the whole group thinking alike.",
+        "body": "The speaker described a study where people invented a toy, with and without ChatGPT. Without AI, 100 people came up with 100 different ideas; with ChatGPT, only about six stood out. The speaker gave no source for the study, so treat the numbers as the speaker's claim. The worry is less about each person and more about the whole group thinking alike.",
         "source": "Class notes, 4 Dec"
        },
        {
         "tag": "Idea",
         "title": "From doing to thinking",
-        "body": "Execution used to take nights; she recalled setting up campaigns until 4 AM. Now much of it is automated, so the team's time should move to insight, brainstorming and original concepts, with AI bringing those ideas to life.",
+        "body": "Execution used to take nights; the speaker recalled setting up campaigns until 4 AM. Now much of it is automated, so the team's time should move to insight, brainstorming and original concepts, with AI bringing those ideas to life.",
         "source": "Class notes, 4 Dec"
        }
       ],
@@ -6510,7 +6510,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "What is \"AI convergence\", the idea behind her demo?",
+       "prompt": "What is \"AI convergence\", the idea behind the speaker's demo?",
        "options": [
         {
          "id": "a",
@@ -6552,7 +6552,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "In the toy story, how did the two groups compare, as she told it?",
+       "prompt": "In the toy story, how did the two groups compare, as the speaker told it?",
        "options": [
         {
          "id": "a",
@@ -6568,7 +6568,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She said 100 people gave 100 different ideas without AI, while the ChatGPT group had only about six that stood out. She gave no source, so these are her numbers.",
+       "why": "The speaker said 100 people gave 100 different ideas without AI, while the ChatGPT group had only about six that stood out. The speaker gave no source, so these are the speaker's numbers.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -6589,12 +6589,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She said time should shift to insight and ideas, with AI used to bring them to life.",
+       "why": "The speaker said time should shift to insight and ideas, with AI used to bring them to life.",
        "source": "Class notes, 4 Dec"
       },
       {
        "kind": "choice",
-       "prompt": "Why might different AI models give the same answer, in her view?",
+       "prompt": "Why might different AI models give the same answer, in the speaker's view?",
        "options": [
         {
          "id": "a",
@@ -6610,7 +6610,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She linked convergence to existing internet data and the human preferences the models learn from.",
+       "why": "The speaker linked convergence to existing internet data and the human preferences the models learn from.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -6668,7 +6668,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Story",
         "title": "The GrabMart test",
-        "body": "Her team was hiring a Strategy Manager in Jakarta. The case task: a relaunch plan for GrabMart, Grab's online grocery delivery.",
+        "body": "The speaker's team was hiring a Strategy Manager in Jakarta. The case task: a relaunch plan for GrabMart, Grab's online grocery delivery.",
         "source": "Class notes, 4 Dec"
        },
        {
@@ -6759,7 +6759,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "b",
-       "why": "She said not to take the first answer, but to question and improve it.",
+       "why": "The speaker said not to take the first answer, but to question and improve it.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -6785,7 +6785,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "Your team is preparing an agency pitch with ChatGPT. What risk did she warn about?",
+       "prompt": "Your team is preparing an agency pitch with ChatGPT. What risk did the speaker warn about?",
        "options": [
         {
          "id": "a",
@@ -6822,12 +6822,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She warned against being different just to be different; it must be a reasoned point of view.",
+       "why": "The speaker warned against being different just to be different; it must be a reasoned point of view.",
        "source": "Class notes, 4 Dec"
       },
       {
        "kind": "order",
-       "prompt": "Use AI the way she suggested.",
+       "prompt": "Use AI the way the speaker suggested.",
        "items": [
         {
          "id": "i1",
@@ -6895,7 +6895,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Idea",
         "title": "Ads that read intent",
-        "body": "She described ChatGPT ads as reaching people based on the conversation and what they want right now, and TikTok search ads as helping people discover products.",
+        "body": "The speaker described ChatGPT ads as reaching people based on the conversation and what they want right now, and TikTok search ads as helping people discover products.",
         "source": "Class notes, 4 Dec"
        }
       ],
@@ -6941,12 +6941,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She named three shifts: intelligent, personalized and agentic.",
+       "why": "The speaker named three shifts: intelligent, personalized and agentic.",
        "source": "Class notes, 4 Dec"
       },
       {
        "kind": "choice",
-       "prompt": "Where would AI help most, in her example?",
+       "prompt": "Where would AI help most, in the speaker's example?",
        "options": [
         {
          "id": "a",
@@ -6988,7 +6988,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "A beauty brand and a taxi app both ask whether to invest in AI search. Based on her talk, which benefits more?",
+       "prompt": "A beauty brand and a taxi app both ask whether to invest in AI search. Based on the speaker's talk, which benefits more?",
        "options": [
         {
          "id": "a",
@@ -7009,7 +7009,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "How did she describe ChatGPT ads?",
+       "prompt": "How did the speaker describe ChatGPT ads?",
        "options": [
         {
          "id": "a",
@@ -7025,7 +7025,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She described them as reaching people through the context of the chat and their current intent.",
+       "why": "The speaker described them as reaching people through the context of the chat and their current intent.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -7104,13 +7104,13 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Idea",
         "title": "Where to write",
-        "body": "LinkedIn blogs and text captions matter because AI can read text. Beyond the school's own site and relevant industry sites, she called Reddit one of the top three drivers of GEO visibility and said to have relevant content there. No ranking data was shown.",
+        "body": "LinkedIn blogs and text captions matter because AI can read text. Beyond the school's own site and relevant industry sites, the speaker called Reddit one of the top three drivers of GEO visibility and said to have relevant content there. No ranking data was shown.",
         "source": "Class notes, 4 Dec"
        },
        {
         "tag": "Myth vs fact",
         "title": "\"GEO is just more ad spend\"",
-        "body": "The case gave a paid media budget, but she steered it to organic GEO: content and website work, not more ad spend.",
+        "body": "The case gave a paid media budget, but the speaker steered it to organic GEO: content and website work, not more ad spend.",
         "source": "Class notes, 4 Dec"
        }
       ],
@@ -7140,7 +7140,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "Which community site did she recommend for a school's GEO?",
+       "prompt": "Which community site did the speaker recommend for a school's GEO?",
        "options": [
         {
          "id": "a",
@@ -7156,7 +7156,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She pointed to Reddit as an important place for a school to have relevant content.",
+       "why": "The speaker pointed to Reddit as an important place for a school to have relevant content.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -7219,12 +7219,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She urged a GEO-first content strategy rather than an afterthought.",
+       "why": "The speaker urged a GEO-first content strategy rather than an afterthought.",
        "source": "Class notes, 4 Dec"
       },
       {
        "kind": "choice",
-       "prompt": "Besides Reddit, where did she say a school should build relevant content for GEO?",
+       "prompt": "Besides Reddit, where did the speaker say a school should build relevant content for GEO?",
        "options": [
         {
          "id": "a",
@@ -7240,7 +7240,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She named the brand's own site and highly relevant industry sites, plus Reddit.",
+       "why": "The speaker named the brand's own site and highly relevant industry sites, plus Reddit.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -7264,14 +7264,14 @@ export const generated: Record<string, RegionContent> = {
          "id": "c3",
          "text": "Reddit was recommended as a place to build GEO visibility.",
          "truth": true,
-         "why": "She called Reddit one of the top three drivers of GEO visibility, so it is worth having relevant content there. No ranking data was shown.",
+         "why": "The speaker called Reddit one of the top three drivers of GEO visibility, so it is worth having relevant content there. No ranking data was shown.",
          "source": "Class notes, 4 Dec"
         },
         {
          "id": "c4",
          "text": "GEO should be added only after content is published.",
          "truth": false,
-         "why": "She urged a GEO-first strategy from the start.",
+         "why": "The speaker urged a GEO-first strategy from the start.",
          "source": "Class notes, 4 Dec"
         }
        ]
@@ -7311,19 +7311,19 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Story",
         "title": "AI micro-dramas",
-        "body": "Grab also tried AI micro-dramas, placing the brand inside relevant story scenes. She said people hooked on a storyline pay attention, and that Southeast Asian marketers under-invest in this format.",
+        "body": "Grab also tried AI micro-dramas, placing the brand inside relevant story scenes. The speaker said people hooked on a storyline pay attention, and that Southeast Asian marketers under-invest in this format.",
         "source": "Class notes, 4 Dec"
        },
        {
         "tag": "Story",
         "title": "The Grab Mall case",
-        "body": "In an exercise, you run influencer marketing for Grab Mall, launched about three months earlier inside the Grab app against Shopee and Lazada, with a $50,000 influencer budget. One asset was a flat 20% discount; the other explained what Grab Mall is. Students argued which creators fit which asset, and she said there is no single right answer: match it to the objective with a clear point of view.",
+        "body": "In an exercise, you run influencer marketing for Grab Mall, launched about three months earlier inside the Grab app against Shopee and Lazada, with a $50,000 influencer budget. One asset was a flat 20% discount; the other explained what Grab Mall is. Students argued which creators fit which asset, and the speaker said there is no single right answer: match it to the objective with a clear point of view.",
         "source": "Class notes, 4 Dec"
        },
        {
         "tag": "Number",
         "title": "Humans vs AI influencers",
-        "body": "She said real video creators can out-engage AI influencers by up to 15 times. That is a best-case figure she quoted, not an average, and no definition of engagement was given.",
+        "body": "The speaker said real video creators can out-engage AI influencers by up to 15 times. That is a best-case figure the speaker quoted, not an average, and no definition of engagement was given.",
         "source": "Class notes, 4 Dec"
        },
        {
@@ -7359,7 +7359,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "Who makes the original assets, she says?",
+       "prompt": "Who makes the original assets, the speaker says?",
        "options": [
         {
          "id": "a",
@@ -7438,12 +7438,12 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She said there is no one right answer; what matters is a reasoned point of view that fits the goal.",
+       "why": "The speaker said there is no one right answer; what matters is a reasoned point of view that fits the goal.",
        "source": "Class notes, 4 Dec"
       },
       {
        "kind": "choice",
-       "prompt": "What did she say about real creators and AI influencers on engagement?",
+       "prompt": "What did the speaker say about real creators and AI influencers on engagement?",
        "options": [
         {
          "id": "a",
@@ -7459,7 +7459,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She quoted a best-case figure of up to 15 times for real video creators. It is not an average.",
+       "why": "The speaker quoted a best-case figure of up to 15 times for real video creators. It is not an average.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -7524,7 +7524,7 @@ export const generated: Record<string, RegionContent> = {
        {
         "tag": "Idea",
         "title": "Broad targeting",
-        "body": "Instead of hand-picking age, gender and city, platforms like Meta, TikTok and Google find the audience for you. She noted platform AI is not new: Google had Universal App Campaigns in 2015, and Meta Advantage+ arrived around 2022.",
+        "body": "Instead of hand-picking age, gender and city, platforms like Meta, TikTok and Google find the audience for you. The speaker noted platform AI is not new: Google had Universal App Campaigns in 2015, and Meta Advantage+ arrived around 2022.",
         "source": "Class notes, 4 Dec"
        },
        {
@@ -7551,7 +7551,7 @@ export const generated: Record<string, RegionContent> = {
      "steps": [
       {
        "kind": "choice",
-       "prompt": "Which line did she use about creative?",
+       "prompt": "Which line did the speaker use about creative?",
        "options": [
         {
          "id": "a",
@@ -7567,7 +7567,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "a",
-       "why": "She said creative is the new targeting, because the platform matches creative to people.",
+       "why": "The speaker said creative is the new targeting, because the platform matches creative to people.",
        "source": "Class notes, 4 Dec"
       },
       {
@@ -7656,7 +7656,7 @@ export const generated: Record<string, RegionContent> = {
       },
       {
        "kind": "choice",
-       "prompt": "Is AI in ad platforms brand new, according to her?",
+       "prompt": "Is AI in ad platforms brand new, according to the speaker?",
        "options": [
         {
          "id": "a",
@@ -7672,7 +7672,7 @@ export const generated: Record<string, RegionContent> = {
         }
        ],
        "answer": "c",
-       "why": "She pointed out platform AI predates the generative AI hype, citing UAC in 2015.",
+       "why": "The speaker pointed out platform AI predates the generative AI hype, citing UAC in 2015.",
        "source": "Class notes, 4 Dec"
       },
       {
