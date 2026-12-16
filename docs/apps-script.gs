@@ -6,12 +6,7 @@
 var HEADERS = [
   "timestamp",
   "name",
-  "studentId",
-  "gender",
-  "hair",
-  "hairColor",
-  "skin",
-  "outfit",
+  "pet",
   "region",
   "level",
   "stars",

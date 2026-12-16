@@ -44,7 +44,7 @@ canvas.px{image-rendering:pixelated;display:block}
 .cover-stage{width:100%;max-width:520px;height:250px;position:relative;display:flex;justify-content:center;align-items:flex-end;gap:6px;padding-bottom:18px;
   background:linear-gradient(var(--pink-50) 0 72%,transparent 72%),repeating-conic-gradient(var(--pink-300) 0 25%,var(--pink-100) 0 50%) 0 0/24px 24px}
 .cover-stage canvas{animation:bob 1.2s steps(2,jump-none) infinite}
-.cover-stage canvas:nth-child(2){animation-delay:.4s}.cover-stage canvas:nth-child(3){animation-delay:.8s}
+.cover-stage canvas:nth-of-type(1){animation-delay:0s}.cover-stage canvas:nth-of-type(2){animation-delay:.4s}.cover-stage canvas:nth-of-type(3){animation-delay:.8s}
 @keyframes bob{to{transform:translateY(-6px)}}
 .cover p.credit{margin:0;max-width:420px;font-size:var(--fs-15);color:var(--ink-soft)}
 .cover .actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px}
@@ -417,3 +417,4 @@ canvas.px{image-rendering:pixelated;display:block}
 .plain h1,.plain h2{font-family:var(--font-ui)}
 .plain select,.plain input{font:600 var(--fs-15) var(--font-ui);padding:8px;border:var(--border);background:var(--white)}
 .creator .notice{margin:0 14px 12px;padding:8px 10px;font-size:var(--fs-15);background:var(--gold-soft);border:3px solid var(--ink)}
+.cover .welcome{margin:0;color:var(--ink)}

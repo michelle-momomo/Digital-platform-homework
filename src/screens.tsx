@@ -4,7 +4,6 @@ import { downloadCard, todayLabel } from "./card";
 import { findRegion, playable, regions, type Region } from "./content";
 import { Icon, Isle, Pet, Stars, type IsleKey } from "./pixel/Pixel";
 import { adminPasscode, endpoint, fetchRemote } from "./results";
-import { sfx } from "./sfx";
 import { useGame } from "./store";
 import { levelKey, type LogEntry } from "./storage";
 
@@ -29,22 +28,6 @@ export function nextUp(levels: Record<string, { stars: number }>, here: string) 
   return { region, index, allDone: open(region) === -1 };
 }
 
-export function SoundButton() {
-  const game = useGame();
-  const on = !game.save.mute;
-  return (
-    <button
-      type="button"
-      className="btn icon"
-      aria-pressed={on}
-      aria-label={on ? "Sound is on" : "Sound is off"}
-      onClick={() => game.setMute(on)}
-    >
-      <Icon name={on ? "sound-on" : "sound-off"} />
-    </button>
-  );
-}
-
 function TopBar({ onBack, onEdit }: { onBack?: () => void; onEdit: () => void }) {
   const game = useGame();
   const pet = game.save.character ?? defaultCharacter();
@@ -65,7 +48,6 @@ function TopBar({ onBack, onEdit }: { onBack?: () => void; onEdit: () => void })
       <button type="button" className="btn icon" aria-label="Edit pal" onClick={onEdit}>
         <Icon name="edit" />
       </button>
-      <SoundButton />
     </div>
   );
 }
@@ -227,18 +209,12 @@ export function Creator({
             ))}
           </div>
           <div className="picker">{pane}</div>
-          {startsOver && <p className="notice">A new pal starts a new game: stars and cleared levels on this device are reset.</p>}
+          {startsOver && <p className="notice">This starts a new game for a new player. The stars and levels saved on this device will be cleared.</p>}
           <div className="field">
             <label className="lbl" htmlFor="nm">
               Name
             </label>
             <input id="nm" maxLength={20} value={pet.name} placeholder="Your name" onChange={(e) => set({ name: e.target.value })} />
-          </div>
-          <div className="field">
-            <label className="lbl" htmlFor="sid">
-              Student ID · optional
-            </label>
-            <input id="sid" maxLength={24} value={pet.studentId} placeholder="Optional" onChange={(e) => set({ studentId: e.target.value })} />
           </div>
         </div>
       </div>
@@ -251,7 +227,7 @@ export function Creator({
           type="button"
           className="btn primary"
           disabled={!ok}
-          onClick={() => ok && onDone({ ...pet, name: pet.name.trim(), studentId: pet.studentId.trim() })}
+          onClick={() => ok && onDone({ ...pet, name: pet.name.trim() })}
         >
           Start adventure
         </button>
@@ -270,7 +246,6 @@ export function WorldMap({ onEdit, onOpen }: { onEdit: () => void; onOpen: (regi
   const maxStars = playable.length * 18;
   function open(region: Region) {
     if (region.locked) return;
-    sfx("pop", game.save.mute);
     game.setHere(region.id);
     onOpen(region);
   }
@@ -565,7 +540,7 @@ export function Admin() {
     { key: string; name: string; runs: number; correct: number; total: number; score: number }
   >();
   for (const row of levels) {
-    const key = `${row.name}|${row.studentId}`;
+    const key = row.name;
     const prev = players.get(key) ?? {
       key,
       name: row.name,
@@ -626,7 +601,7 @@ export function Admin() {
           <tr>
             <th>When</th>
             <th>Name</th>
-            <th>ID</th>
+            <th>Pet</th>
             <th>Region</th>
             <th>Level</th>
             <th>Stars</th>
@@ -640,7 +615,7 @@ export function Admin() {
             <tr key={`${row.timestamp}-${index}`}>
               <td>{row.timestamp}</td>
               <td>{row.name}</td>
-              <td>{row.studentId}</td>
+              <td>{row.pet}</td>
               <td>{row.region}</td>
               <td>{row.level}</td>
               <td>{row.stars}</td>

@@ -63,7 +63,6 @@ test("a saved pal continues from the cover", async ({ page }) => {
       JSON.stringify({
         character: {
           name: "Mina",
-          studentId: "",
           gender: "girl",
           hair: "pigtails",
           hairColor: "#C5B3F5",
