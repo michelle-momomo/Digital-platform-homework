@@ -72,7 +72,7 @@ export function Cover({
                 Continue
               </button>
               <button className="btn btn-text" onClick={onNew}>
-                New character
+                New player (start over)
               </button>
             </>
           ) : (
@@ -101,6 +101,7 @@ export function Cover({
           <span className="session mint">Vibe Coding · LaunchLab · 9 Oct</span>
           <span className="session lilac">Agentic AI · Nick Goh · 30 Oct</span>
           <span className="session baby">LinkedIn · Cindy Leong · 13 Nov</span>
+          <span className="session">Cape.io · Vitaliy Nechaev · 20 Nov</span>
           <span className="session mist">More islands coming soon</span>
         </div>
       </section>

@@ -7,7 +7,7 @@ import { levelKey } from "./storage";
 import "./tokens.css";
 import "./styles.css";
 import "./buttons.css";
-import "./level.css";
+import "./quiz.css";
 
 function Shell() {
   const { path, go } = useRoute();
@@ -28,7 +28,28 @@ function Shell() {
     go(dest);
   }, [game.save.levels, region, level, go]);
   useEffect(() => {
-    if (!game.save.character) return;
+    // Unknown addresses go to the nearest real page instead of keeping a wrong URL.
+    const known = ["/", "/map", "/new", "/edit", "/admin", "/sprites"];
+    const replace = (to: string) => {
+      window.history.replaceState({}, "", to);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    };
+    if (!known.includes(path) && !path.startsWith("/region/")) {
+      replace(game.save.character ? "/map" : "/");
+      return;
+    }
+    if (!game.save.character) {
+      if (path !== "/" && path !== "/new" && path !== "/admin" && path !== "/sprites") replace("/");
+      return;
+    }
+    if (path.startsWith("/region/") && !region) {
+      replace("/map");
+      return;
+    }
+    if (region && /\/level\//.test(path) && !level) {
+      replace(`/region/${region.id}`);
+      return;
+    }
     if (region?.locked) go("/map");
     else if (region && level && !unlocked) go(`/region/${region.id}`);
   }, [path, region, level, unlocked, go, game.save.character]);
@@ -40,7 +61,8 @@ function Shell() {
         initial={path === "/edit" ? game.save.character : null}
         onCancel={game.save.character ? () => go(path === "/edit" ? "/map" : "/") : () => go("/")}
         onDone={(character) => {
-          game.setCharacter(character);
+          if (path === "/new") game.newPlayer(character);
+          else game.setCharacter(character);
           go("/map");
         }}
       />
@@ -60,6 +82,7 @@ function Shell() {
   if (region && level) {
     return (
       <PlayView
+        key={`${region.id}/${level.id}`}
         region={region}
         level={level}
         index={index}
@@ -70,7 +93,8 @@ function Shell() {
           const wasClear = region.levels.every((item) => game.save.levels[levelKey(region.id, item.id)]);
           game.finishLevel(region.id, level.id, result);
           if (last && !wasClear) sessionStorage.setItem("party", region.id);
-          pending.current = last ? "/map" : `/region/${region.id}/level/${region.levels[index + 1].id}`;
+          // After the last level, go back to the island's path: it shows the region-clear card.
+          pending.current = last ? `/region/${region.id}` : `/region/${region.id}/level/${region.levels[index + 1].id}`;
         }}
       />
     );

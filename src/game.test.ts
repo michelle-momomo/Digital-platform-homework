@@ -56,7 +56,8 @@ describe("avatar", () => {
 describe("content", () => {
   it("has a path of 6 levels in each open region and no uncertain counts", () => {
     for (const region of playable) expect(region.levels).toHaveLength(6);
-    expect(regions.filter((region) => region.locked)).toHaveLength(2);
+    expect(playable).toHaveLength(4);
+    expect(regions.filter((region) => region.locked)).toHaveLength(1);
     const blob = JSON.stringify(playable);
     expect(blob).not.toMatch(/210 million|59 million|every 90 minutes|5th market|5 million/i);
   });
@@ -89,5 +90,22 @@ describe("results", () => {
   });
   it("drops a broken save", () => {
     expect(parseSave("{").character).toBeNull();
+  });
+});
+
+describe("quiz", () => {
+  it("turns every level into questions whose answer is one of the options", async () => {
+    const { toQuestions } = await import("./quiz");
+    for (const region of playable) {
+      for (const level of region.levels) {
+        const questions = toQuestions(level, region.id);
+        expect(questions.length).toBeGreaterThan(0);
+        for (const q of questions) {
+          expect(q.options.map((o) => o.id)).toContain(q.answer);
+          expect(new Set(q.options.map((o) => o.id)).size).toBe(q.options.length);
+          expect(q.source.length).toBeGreaterThan(0);
+        }
+      }
+    }
   });
 });

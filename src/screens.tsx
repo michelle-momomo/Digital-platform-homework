@@ -304,7 +304,7 @@ export function WorldMap({ onEdit, onHome }: { onEdit: () => void; onHome: () =>
                 </span>
                 <span className="isle-art">
                   {guide && startHere?.id === region.id && <span className="map-guide">Start here! Tap to enter</span>}
-                  <IslandArt region={region} stars={stars} />
+                  <IslandArt region={region} cleared={region.levels.map((level) => !!game.save.levels[levelKey(region.id, level.id)])} />
                   {here.id === region.id && !region.locked && (
                     <Walker
                       character={character}
@@ -386,11 +386,12 @@ function MapArt() {
   );
 }
 
-function IslandArt({ region, stars }: { region: Region; stars: number }) {
+function IslandArt({ region, cleared }: { region: Region; cleared: boolean[] }) {
   const grass = region.locked ? "var(--art-locked)" : region.color;
   const cliff = region.locked ? "var(--art-locked-deep)" : "var(--art-cliff)";
   const dots = region.levels.map((_, i) => dotAt(i, region.levels.length));
-  const done = region.levels.map((_, i) => stars >= (i + 1) * 3);
+  // A level's dot lights up when that level is cleared.
+  const done = region.levels.map((_, i) => cleared[i]);
   return (
     <svg viewBox="0 0 340 240" className="island-art" aria-hidden="true">
       <ellipse cx="70" cy="36" rx="22" ry="10" fill="var(--surface)" opacity="0.9" />
@@ -447,6 +448,16 @@ function IslandArt({ region, stars }: { region: Region; stars: number }) {
           <rect x="7" y="11" width="3" height="3" fill="var(--art-dark)" />
           <rect x="14" y="11" width="3" height="3" fill="var(--art-dark)" />
           <rect x="4" y="22" width="16" height="12" rx="2" fill="var(--art-lavender)" />
+        </g>
+      )}
+      {region.landmark === "billboard" && (
+        <g transform="translate(130 14) scale(2.2)">
+          <rect x="17" y="22" width="3" height="16" fill="var(--art-wood)" />
+          <rect x="0" y="0" width="38" height="24" rx="3" fill="var(--surface)" />
+          <rect x="4" y="4" width="14" height="16" rx="2" fill="var(--art-coral)" />
+          <rect x="21" y="5" width="13" height="3" fill="var(--pink)" />
+          <rect x="21" y="11" width="10" height="3" fill="var(--art-butter)" />
+          <rect x="21" y="16" width="12" height="3" fill="var(--art-sky-deep)" />
         </g>
       )}
       {region.landmark === "tower" && (
@@ -869,12 +880,12 @@ export function useRoute() {
 }
 
 export function regionFrom(path: string) {
-  const match = path.match(/^\/region\/([^/]+)/);
+  const match = path.match(/^\/region\/([^/]+)(\/level\/[^/]+)?\/?$/);
   return match ? findRegion(match[1]) : undefined;
 }
 
 export function levelFrom(path: string, region: Region | undefined) {
-  const match = path.match(/^\/region\/[^/]+\/level\/([^/]+)/);
+  const match = path.match(/^\/region\/[^/]+\/level\/([^/]+)\/?$/);
   if (!match || !region) return undefined;
   return region.levels.find((level) => level.id === match[1]);
 }

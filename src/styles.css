@@ -102,7 +102,7 @@ input, select { width: 100%; margin-top: var(--s-4); padding: var(--s-12); borde
 .who .btn-text { height: 32px; padding: 0; }
 .map-wrap { position: relative; height: calc(100vh - 148px); min-height: 600px; margin-top: var(--s-8); }
 .map-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: var(--r-card); }
-.isle { position: absolute; width: 33%; transform: translate(-50%, -28%); }
+.isle { position: absolute; width: 30%; transform: translate(-50%, -28%); }
 .isle.locked { width: 16%; filter: grayscale(.35); }
 .isle .sprite { width: 72px; }
 .isle-btn { position: relative; width: 100%; padding: 0; border: 0; background: transparent; }
@@ -147,7 +147,7 @@ input, select { width: 100%; margin-top: var(--s-4); padding: var(--s-12); borde
 .node.side-r { align-self: flex-end; margin-right: 6%; }
 .node span { font-weight: 800; }
 .node:disabled { filter: grayscale(.8); color: var(--muted); cursor: not-allowed; }
-.node .lock { position: absolute; top: var(--s-4); right: var(--s-8); }
+.node .lock { flex: none; order: -1; }
 .node.current { animation: breathe 1.6s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.04); } }
 .flag { position: relative; z-index: 1; align-self: center; font-weight: 800; color: var(--muted); }
@@ -185,14 +185,14 @@ input, select { width: 100%; margin-top: var(--s-4); padding: var(--s-12); borde
   h1 { font-size: var(--fs-24); }
   .topbar { display: grid; }
   .who { justify-self: start; }
-  .map-wrap { height: auto; min-height: 1860px; }
+  .map-wrap { height: auto; min-height: 2200px; }
   .isle { width: 88%; left: 50% !important; }
   .isle.locked { width: 42%; }
-  .isle:nth-child(2) { top: 5% !important; }
-  .isle:nth-child(3) { top: 27% !important; }
-  .isle:nth-child(4) { top: 49% !important; }
-  .isle:nth-child(5) { top: 74% !important; left: 27% !important; width: 42%; }
-  .isle:nth-child(6) { top: 74% !important; left: 73% !important; width: 42%; }
+  .isle:nth-child(2) { top: 4% !important; }
+  .isle:nth-child(3) { top: 22% !important; }
+  .isle:nth-child(4) { top: 40% !important; }
+  .isle:nth-child(5) { top: 58% !important; }
+  .isle:nth-child(6) { top: 80% !important; }
   .isle-art .sprite { width: 64px; }
   .sprite.big { width: 160px; }
   .cover h1 { font-size: var(--fs-32); }

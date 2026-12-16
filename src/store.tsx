@@ -21,6 +21,8 @@ import {
 type Store = {
   save: Save;
   setCharacter: (character: Character) => void;
+  /** A new player on this device: new character, no progress. Sound setting and the log stay. */
+  newPlayer: (character: Character) => void;
   setMute: (mute: boolean) => void;
   setHere: (region: string) => void;
   finishLevel: (region: string, level: string, result: LevelResult) => void;
@@ -67,16 +69,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return {
       save,
       setCharacter: (character) => commit({ ...save, character }),
+      newPlayer: (character) => commit({ ...save, character, levels: {}, here: "vibe" }),
       setMute: (mute) => commit({ ...save, mute }),
       setHere: (here) => commit({ ...save, here }),
       finishLevel: (regionId, levelId, result) => {
         const key = levelKey(regionId, levelId);
         const prev = save.levels[key];
-        const kept: LevelResult = {
-          ...result,
-          stars: Math.max(prev?.stars ?? 0, result.stars) as 1 | 2 | 3,
-          score: Math.max(prev?.score ?? 0, result.score),
-        };
+        // Keep the best run as a whole, so stars, score and right answers always match.
+        const better = !prev || result.stars > prev.stars || (result.stars === prev.stars && result.score > prev.score);
+        const kept: LevelResult = better ? result : prev;
         const levels = { ...save.levels, [key]: kept };
         const region = findRegion(regionId);
         const done =
