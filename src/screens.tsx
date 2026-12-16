@@ -361,7 +361,7 @@ export function RegionPath({
           <div className="nodes">
             {region.levels.map((lv, i) => {
               const st = stars[i] ? "done" : i === cur ? "current" : "locked";
-              const sub = st === "locked" ? "Clear the level before" : st === "current" ? "Play now" : "Cleared";
+              const sub = st === "locked" ? "Locked" : st === "current" ? "Play now" : "Cleared";
               return (
                 <button
                   type="button"

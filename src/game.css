@@ -434,3 +434,44 @@ canvas.px{image-rendering:pixelated;display:block}
 .ldots{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .ldots i{width:12px;height:12px;border:3px solid var(--ink);background:var(--white)}
 .ldots i.seen{background:var(--pink-100)}.ldots i.on{background:var(--gold)}
+
+/* readable text everywhere; the pixel face is only for big titles */
+.title-px,.map-title h1,.path-hero h1,.sheet h2,.clear h1,.lcard h2{font-family:var(--font-px)}
+body{-webkit-font-smoothing:antialiased}
+@container (min-width: 720px) {
+  .qwrap{padding-top:clamp(24px,7vh,80px)}
+  .qwrap>*{max-width:780px}
+  .qcard h2{font-size:30px}
+  .opt{min-height:64px;font-size:20px;padding:14px 16px}
+  .why{font-size:18px}
+  .lcard{padding:28px 32px}
+  .lcard h2{font-size:32px;margin-bottom:14px}
+  .lcard p{font-size:22px;line-height:1.55}
+  .coach p{font-size:18px;padding:14px 16px}
+  .coach-pet{width:72px}
+  .learn-ctx{font-size:15px}
+  .sea{padding-bottom:120px}
+  .node .t b{font-size:19px}
+  .cta-bar{padding:14px 40px}
+}
+
+/* desktop: centred, no big empty areas */
+@container (min-width: 720px) {
+  .learn-wrap{justify-content:center;padding-top:20px;padding-bottom:40px}
+  .qwrap{padding-top:clamp(24px,12vh,120px)}
+  .isles{gap:0 30px}
+  .isle canvas{max-width:200px}
+  .isle:nth-child(3n+2){margin-top:44px}
+  .path-layout{grid-template-columns:360px 480px;justify-content:center;column-gap:48px}
+  .nodes{max-width:480px}
+}
+@container (min-width: 720px) {
+  .path-layout{align-items:center;min-height:calc(100% - 8px)}
+  .path-hero{position:static;padding-top:0}
+  .node:nth-child(odd),.node:nth-child(even){align-self:stretch}
+}
+@container (min-width: 720px) {
+  .nodes{padding-left:0;padding-right:0}
+  .node{width:100%;max-width:none}
+}
+.node{padding-right:50px}

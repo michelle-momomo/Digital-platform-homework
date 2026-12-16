@@ -172,7 +172,7 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
         </div>
       )}
 
-      <div className="qwrap">
+      <div className={`qwrap ${phase === "learn" ? "learn-wrap" : ""}`}>
         {phase === "learn" ? (
           <>
             {level.learn?.coach && card === 0 && (
@@ -206,7 +206,7 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
           <span className="cta-hint">
             {onLastCard
               ? `${total} ${total === 1 ? "question" : "questions"} · ${Math.round(limit / 1000)}s for the 3rd star`
-              : "Tap Next to read on"}
+              : "Press Next to continue"}
           </span>
           {card > 0 && (
             <button type="button" className="btn" onClick={() => setCard(card - 1)}>
