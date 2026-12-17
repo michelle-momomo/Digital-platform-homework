@@ -51,7 +51,7 @@
   --font-label: "Silkscreen", ui-monospace, monospace;
 
   --fs-11: 11px;  /* label: tiny tags (Silkscreen) */
-  --fs-13: 13px;  /* label: section labels, lecture page tags (Silkscreen) */
+  --fs-13: 13px;  /* label: section labels (Silkscreen) */
   --fs-15: 15px;  /* small text: hints, explanations on mobile */
   --fs-17: 17px;  /* body, answer options */
   --fs-20: 20px;  /* question text (mobile) */

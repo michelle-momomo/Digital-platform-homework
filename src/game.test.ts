@@ -76,11 +76,9 @@ describe("imported content", () => {
         expect(choices.length, tag).toBeGreaterThanOrEqual(5);
         expect(choices.length, tag).toBeLessThanOrEqual(6);
         expect(level.steps.length - choices.length, tag).toBe(1);
-        for (const card of cards) expect(card.source, `${tag} card ${card.title}`).toBeTruthy();
         for (const step of choices) {
           expect(step.options, `${tag} ${step.prompt}`).toHaveLength(3);
           expect(step.options.map((o) => o.id)).toContain(step.answer);
-          expect(step.source, `${tag} ${step.prompt}`).toBeTruthy();
           expect(step.why, `${tag} ${step.prompt}`).toBeTruthy();
         }
       }
@@ -95,14 +93,26 @@ describe("imported content", () => {
     const blob = JSON.stringify(playable.map((r) => ({ intro: r.intro, levels: r.levels })));
     expect(blob).not.toMatch(/\b(he|she|his|her|him|hers)\b/i);
   });
-  it("gives every question a source and an explanation", () => {
+  it("gives every question an explanation", () => {
     for (const region of playable)
       for (const level of region.levels)
         for (const q of toQuestions(level, region.id)) {
-          expect(q.source, q.id).toBeTruthy();
           expect(q.why, q.id).toBeTruthy();
           expect(q.options.map((o) => o.id)).toContain(q.answer);
         }
+  });
+  it("carries no source anywhere in the shipped data", () => {
+    expect(JSON.stringify(playable)).not.toMatch(/"source/i);
+  });
+  it("gives every island one gist and exactly three numbers", () => {
+    for (const region of playable) {
+      expect(region.gist?.length, region.id).toBeGreaterThan(20);
+      expect(region.stats, region.id).toHaveLength(3);
+      for (const stat of region.stats ?? []) {
+        expect(stat.value, region.id).toBeTruthy();
+        expect(stat.label, region.id).toBeTruthy();
+      }
+    }
   });
   it("keeps the time limit at 12 s per question", () => {
     for (const region of playable)
@@ -156,7 +166,6 @@ describe("quiz", () => {
         for (const q of questions) {
           expect(q.options.map((o) => o.id)).toContain(q.answer);
           expect(new Set(q.options.map((o) => o.id)).size).toBe(q.options.length);
-          expect(q.source.length).toBeGreaterThan(0);
         }
       }
     }

@@ -102,12 +102,3 @@ export function Stars({ n, max = 3 }: { n: number; max?: number }) {
   );
 }
 
-/** Lecture page tag, e.g. "Lecture pp. 4, 7". */
-export function SourceTag({ source }: { source: string }) {
-  return (
-    <span className="tag">
-      <Icon name="page" />
-      {source}
-    </span>
-  );
-}

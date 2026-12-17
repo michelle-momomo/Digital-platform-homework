@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { defaultCharacter } from "./avatar";
 import type { Level, Region } from "./content";
-import { Icon, Pet, SourceTag } from "./pixel/Pixel";
+import { Icon, Pet } from "./pixel/Pixel";
 import { learnCards, toQuestions, whyFor, type Question } from "./quiz";
 import { useGame } from "./store";
 import type { LevelResult } from "./storage";
@@ -191,7 +191,6 @@ export function PlayView({ region, level, index, onExit, onSave, onNext }: PlayP
               {cards[card].tag && <span className={`ltag tag-${cards[card].tag!.toLowerCase().replace(/[^a-z]+/g, "-")}`}>{cards[card].tag}</span>}
               <h2>{cards[card].title}</h2>
               {cards[card].body && <p>{cards[card].body}</p>}
-              {cards[card].source && <small className="lsource">Source: {cards[card].source}</small>}
             </div>
             <div className="ldots" aria-hidden="true">
               {cards.map((_, i) => (
@@ -306,7 +305,6 @@ function QuestionView({
                   </div>
                   <p>{shown.why}</p>
                   <div className="row">
-                    <SourceTag source={shown.source} />
                     <button type="button" className="skip" onClick={onSkip}>
                       Next now
                     </button>

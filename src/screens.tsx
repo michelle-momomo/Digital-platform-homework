@@ -357,18 +357,31 @@ export function RegionPath({
               {region.when} · {region.who} · {total} / {region.levels.length * 3} STARS
             </p>
             {region.role && <p className="role">{region.role}</p>}
-            {region.intro && <p className="intro">{region.intro}</p>}
-            {region.glossary && region.glossary.length > 0 && (
+            {region.gist && <p className="gist">{region.gist}</p>}
+            {region.stats && region.stats.length > 0 && (
+              <div className="stats">
+                {region.stats.map((stat) => (
+                  <div className="stat" key={stat.label}>
+                    <b>{stat.value}</b>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {(region.intro || (region.glossary && region.glossary.length > 0)) && (
               <details className="words">
-                <summary>Words ({region.glossary.length})</summary>
-                <dl>
-                  {region.glossary.map((g) => (
-                    <div key={g.term}>
-                      <dt>{g.term}</dt>
-                      <dd>{g.meaning}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <summary>About this session{region.glossary && region.glossary.length > 0 ? ` and ${region.glossary.length} key words` : ""}</summary>
+                {region.intro && <p className="about">{region.intro}</p>}
+                {region.glossary && region.glossary.length > 0 && (
+                  <dl>
+                    {region.glossary.map((g) => (
+                      <div key={g.term}>
+                        <dt>{g.term}</dt>
+                        <dd>{g.meaning}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </details>
             )}
           </div>

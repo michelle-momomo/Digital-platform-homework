@@ -58,3 +58,8 @@ Fields are separated by ` | `. No field contains a `|` character.
 - `<Name> deck p. N` means the guest speaker's own slide deck, page N of the PDF in the knowledge base raw-materials folder.
 - `Source:` values are internal only and are never displayed on the site.
 - Nothing unverified is used as a fact.
+
+
+## Gist and Numbers
+
+After `Glossary:` each island has `Gist:` (two sentences) and `Numbers:` with three lines `- value | label`. They are shown on the island intro screen.

@@ -39,7 +39,7 @@ Each island is one client mission. The client is described in generic or fiction
 | Agentic AI (30 Oct, Nick Goh) | Hire an AI team | "You are a team of one this week. Set up six AI seats that hand work down a chain, but you approve before anything ships." | `agentic.md` |
 | LinkedIn (13 Nov, Cindy Leong) | Get found by AI | "A B2B software client says buyers ask ChatGPT before they ever call sales. Make sure the AI knows who we are." | `linkedin.md` |
 | Cape.io (20 Nov, Vitaliy Nechaev) | Scale the creative | "One beautiful key visual. Ten thousand versions due. Also, Pip wants to know: are you staying in Singapore after this?" | `capeio.md` |
-| TikTok (4 Dec, Anna) | Launch the snack | "A new snack brand wants to be seen, loved and bought, all in one app." | `tiktok.md` |
+| TikTok (4 Dec, Yinren Peh) | Launch the snack | "A new snack brand wants to be seen, loved and bought, all in one app." | `tiktok.md` |
 | M&C Saatchi Performance (4 Dec) | Win the pitch | "Pitch in one week. Everyone else will bring the same AI answer. Don't." | `mcsaatchi.md` |
 
 Inside a mission, each level is one task. Show the level title as the task name and the file's Coach line as Pip's message at the top of the level.

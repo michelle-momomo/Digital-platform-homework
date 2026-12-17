@@ -1,37 +1,42 @@
 # Vibe Coding (9 Oct) - LaunchLab (Yibo, Nirvan, Rishabh)
 Intro: LaunchLab, a team of three (Yibo, Nirvan and Rishabh), ran a hands-on workshop called "Claude Design, Claude Code, GitHub, and Vercel". Their big idea: you can take a website from idea to a live public link without writing code yourself, if you follow one clear path. You design the look first, let an AI coding tool build it, keep the code on GitHub, and let Vercel turn it into a live site. Part 3 showed what a simple site still cannot do on its own, and how a backend like Supabase adds logins and saved data.
 Glossary: Repository (repo) - the online folder on GitHub that keeps all project files and their history; Commit - a saved snapshot of your changes with a short note, kept on your computer only; Push - sending your saved commits up to GitHub so the online copy is up to date; Pull request (PR) - a request asking teammates to review your changes before they join the main project; Merge - approving a pull request and combining the changes into the main version; Deploy - turning code into a live website at a public link; Token - a temporary "this is you" sticker your browser shows so a site does not ask for your password on every click; Backend-as-a-service (BaaS) - a ready-made service that gives your site logins and a database, such as Supabase
+Gist: An idea becomes a live website in a chain: design it in Claude Design, build it with Claude Code, store it on GitHub, publish it with Vercel. A simple site forgets everyone and knows nothing live, which is where a backend such as Supabase comes in.
+Numbers:
+- 3 | files in a simple site: index.html, styles.css and script.js
+- 3 | jobs of GitHub: Store, Share and Collaborate
+- 1 | time you connect the repo to Vercel; after that, every push updates the site
 
 ## Level 1: Sketch, then ship
 Coach line: Before you build anything, decide how it should look. A clear design and a clear prompt save you hours later.
 ### [Idea] Design the front end first
-LaunchLab's first step is the look, not the code. Claude Design lets you build the visual shell of your site by describing how it should look, with no code at all. Only after the design is done do you move on to building.
+The first step is the look, not the code. Claude Design lets you build the visual shell of your site by describing how it should look, with no code at all. Only after the design is done do you move on to building.
 Source: LaunchLab deck p. 4
 ### [Myth vs fact] "Just ask for a website"
-Many people think a short request is enough, like "Create a website for my course". LaunchLab showed this as bad prompting: it gives the AI almost nothing to work with. Even "a modern website for my coding course with a homepage and lessons" is still too vague.
+Many people think a short request is enough, like "Create a website for my course". That is bad prompting: it gives the AI almost nothing to work with. Even "a modern website for my coding course with a homepage and lessons" is still too vague.
 Source: LaunchLab deck p. 5
 ### [How to] What a good prompt contains
-Their good example gave the AI a role (an expert educational web designer and full-stack developer) and a goal (a responsive site for a 15-lesson course). It named the target audience (high-school and early-college students with little or no coding experience), the core pages, key features such as mobile-first design, a design style, and the output they wanted.
+A good prompt gives the AI a role (an expert educational web designer and full-stack developer) and a goal (a responsive site for a 15-lesson course). It names the target audience (high-school and early-college students with little or no coding experience), the core pages, key features such as mobile-first design, a design style, and the output you expect.
 Source: LaunchLab deck p. 6
 ### [Idea] Hand the design over
-When the design is finished, open the Share menu and find "Handoff to Claude Code". That button sends the design straight into Claude Code, which turns it into a real, working site. LaunchLab's tip: find this button before you start, because it is easy to miss.
+When the design is finished, open the Share menu and find "Handoff to Claude Code". That button sends the design straight into Claude Code, which turns it into a real, working site. Tip: find this button before you start, because it is easy to miss.
 Source: LaunchLab deck p. 7
 ### [How to] The whole workflow
 Design: make the site look the way you want in Claude Design. Build: hand the design to Claude Code to build the actual files. Deploy: launch the site, for example on localhost or tiiny.host.
 Source: LaunchLab deck p. 12
 Remember: Design first, then build, then deploy, and give the AI a role, a goal, an audience and the pages you need.
 Questions:
-1. In LaunchLab's workflow, what comes first?
+1. In the workflow, what comes first?
    A) Designing the look in Claude Design B) Building the files in Claude Code C) Creating a GitHub repository
    Answer: A
-   Why: Their Part 1 starts with "Design Your Front End First" in Claude Design, before any building.
+   Why: Part 1 starts with "Design Your Front End First" in Claude Design, before any building.
    Source: LaunchLab deck pp. 4, 12
-2. Which prompt did LaunchLab show as bad prompting?
+2. Which prompt is bad prompting?
    A) A prompt that gives Claude a role, a clear goal and a specific target audience B) A prompt that lists the core pages, the key features and the visual style C) "Create a modern website for my coding course with a homepage and lessons."
    Answer: C
    Why: Even with "modern" and two page names, it counts as a bad prompt because it leaves out the role, audience, full page list, features and style.
    Source: LaunchLab deck p. 5
-3. In LaunchLab's good prompt, who was the target audience?
+3. In the good prompt, who was the target audience?
    A) Working developers who want to switch from VS Code to a new tool B) High-school and early-college students with little or no coding experience C) University lecturers who need simple pages for their course materials
    Answer: B
    Why: The example prompt named that audience so the AI could pitch the design and wording at the right level.
@@ -46,13 +51,13 @@ Questions:
    Answer: A
    Why: The workflow is design, then build in Claude Code, then deploy; a design alone is not yet working files.
    Source: LaunchLab deck p. 12
-6. Which item was on LaunchLab's list of key features in the good prompt?
+6. Which item was on the list of key features in the good prompt?
    A) A login page for every student B) A live weather widget C) Mobile-first design
    Answer: C
-   Why: Their key features were a clean student-friendly UI, clear call-to-action buttons, mobile-first design and easy navigation between lessons.
+   Why: The key features were a clean student-friendly UI, clear call-to-action buttons, mobile-first design and easy navigation between lessons.
    Source: LaunchLab deck p. 6
 Mini-game: order
-Prompt: Put LaunchLab's Part 1 workflow in order.
+Prompt: Put the Part 1 workflow in order.
 Order: Design in Claude Design > Hand off to Claude Code > Build the files > Deploy the site
 Why: Design the look, send it with the handoff button, let Claude Code build it, then launch it.
 Source: LaunchLab deck pp. 7, 12
@@ -60,7 +65,7 @@ Source: LaunchLab deck pp. 7, 12
 ## Level 2: Who does this job?
 Coach line: Each tool in the workshop does one job well. Know which job belongs to which tool and you will never feel lost.
 ### [Word] Claude Code
-LaunchLab described Claude Code as an agentic, terminal-based coding system. It goes beyond simple autocompletion: it reads whole codebases, runs shell commands, runs pipelines and debugs failures on its own. They showed things built with it, such as a Chrome extension and a competition finder for high-school students.
+Claude Code is an agentic, terminal-based coding system. It goes beyond simple autocompletion: it reads whole codebases, runs shell commands, runs pipelines and debugs failures on its own. Things built with it include a Chrome extension and a competition finder for high-school students.
 Source: LaunchLab deck pp. 8, 9, 10
 ### [Idea] What else Claude Code can do
 Routines: it can run repeated jobs, like "check this folder for errors every hour". Refactoring: it can tidy code, like "rename this variable everywhere it appears", without changing what the code does. Session context: it remembers the session: which commands ran, which errors happened, which files changed and what you were trying to fix.
@@ -86,12 +91,12 @@ Questions:
    Answer: C
    Why: Vercel reads the repo, builds the site and hosts it at a public link.
    Source: LaunchLab deck p. 19
-3. What makes Claude Code more than autocomplete, according to LaunchLab?
+3. What makes Claude Code more than autocomplete?
    A) It suggests the next lines of code as you type them, faster than before B) It reads whole codebases, runs commands and debugs failures C) It designs the layout and hosts the finished site for you
    Answer: B
-   Why: They called it an agentic, terminal-based system that reads entire codebases, runs shell commands and pipelines, and debugs.
+   Why: It is an agentic, terminal-based system that reads entire codebases, runs shell commands and pipelines, and debugs.
    Source: LaunchLab deck p. 8
-4. Your site needs accounts and saved user data. Which tool did LaunchLab suggest?
+4. Your site needs accounts and saved user data. Which tool is suggested?
    A) GitHub B) Supabase C) Vercel
    Answer: B
    Why: Supabase provides authentication, verification and a database for users.
@@ -119,10 +124,10 @@ Coach line: A simple website is just a few files. Open the right one and every c
 index.html holds the words and structure: every heading, button and paragraph people read. styles.css holds the look: colours, fonts, spacing, and how it changes on a phone versus a laptop. script.js holds the behaviour: what happens when someone clicks, types or hits submit.
 Source: LaunchLab deck p. 24
 ### [Story] The quiz in the room
-LaunchLab asked three questions: which file do you open to change the text on your main button, to make it orange, and to make it do something when clicked? Using the file descriptions, the answers are HTML, CSS, then JavaScript.
+Three questions: which file do you open to change the text on your main button, to make it orange, and to make it do something when clicked? Going by what each file does, the answers are HTML, CSS, then JavaScript.
 Source: LaunchLab deck p. 24
 ### [How to] Keep the files together
-For a simple host like tiiny.host, they gave a ready prompt for Claude Code: "Put all my website files into one folder and zip it, with index.html at the top level." index.html is the front door the host opens first.
+For a simple host like tiiny.host, there is a ready prompt for Claude Code: "Put all my website files into one folder and zip it, with index.html at the top level." index.html is the front door the host opens first.
 Source: LaunchLab deck p. 12; Class notes, 9 Oct
 ### [Idea] Why words help you
 A common question is whether a solo builder really needs these terms. The answer: yes, because one precise word, like push or pull request, lets you tell the AI exactly what to change, and you learn them by using them.
@@ -147,12 +152,12 @@ Questions:
 4. The site looks fine on a laptop but cramped on a phone. Which file handles that?
    A) script.js B) styles.css C) index.html
    Answer: B
-   Why: LaunchLab put "how it changes on a phone versus a laptop" under styles.css.
+   Why: "How it changes on a phone versus a laptop" belongs under styles.css.
    Source: LaunchLab deck p. 24
 5. Before uploading to tiiny.host, where should index.html sit?
    A) At the top level of the folder B) In its own separate zip C) Inside a folder called css
    Answer: A
-   Why: Their prompt asks for one zipped folder with index.html at the top level.
+   Why: The prompt asks for one zipped folder with index.html at the top level.
    Source: LaunchLab deck p. 12
 6. A student asks why a solo builder should learn words like push and pull request. What did the workshop answer?
    A) You only need them if you join a company B) The AI refuses to work without them C) Precise words let you tell the AI exactly what to do
@@ -198,10 +203,10 @@ Questions:
    Answer: B
    Why: A commit is a snapshot of your current changes along with a short note.
    Source: LaunchLab deck p. 15
-4. You made the repo and copied its URL. What did LaunchLab suggest next?
+4. You made the repo and copied its URL. What is the suggested next step?
    A) Upload each file by hand on the GitHub page B) Paste a prompt into Claude Code so it runs the git commands C) Connect the empty repo to Vercel straight away
    Answer: B
-   Why: Their prompt asks Claude Code to initialise a git repo, commit with a clear message and push to your repo URL.
+   Why: The prompt asks Claude Code to initialise a git repo, commit with a clear message and push to your repo URL.
    Source: LaunchLab deck p. 20
 5. How do you check that step 1 worked?
    A) Refresh your repo page and look for your files B) Wait for a confirmation email from GitHub C) Open the site's public link on Vercel
@@ -224,16 +229,16 @@ Prompt: True or false?
 ## Level 5: Make it live
 Coach line: Code on GitHub is not a website yet. One more connection and the world can see it.
 ### [Myth vs fact] "My repo is public, so my site is live"
-A public repo only means people can see the code. LaunchLab put it plainly: GitHub stores your code, but nothing there is a website yet. Vercel is what turns that code into a site.
+A public repo only means people can see the code. GitHub stores your code, but nothing there is a website yet. Vercel is what turns that code into a site.
 Source: LaunchLab deck p. 19
 ### [How to] Connect to Vercel
 Go to vercel.com and sign up with your GitHub account, so Vercel can see your repos. On the dashboard, click New Project, then Import Git Repository, and pick the repo you pushed. Vercel detects your setup; click Deploy, wait a few seconds, and you get a live public link.
 Source: LaunchLab deck p. 21
 ### [Idea] Never upload again
-After that one connection, every push to GitHub makes Vercel rebuild and update the live site in seconds. LaunchLab said: from now on, you never upload anything again.
+After that one connection, every push to GitHub makes Vercel rebuild and update the live site in seconds. From now on, you never upload anything again.
 Source: LaunchLab deck pp. 19, 21
 ### [Compare] tiiny.host and Vercel
-LaunchLab called Vercel similar to tiiny.host. The difference: with tiiny.host you upload your files again after each change; with Vercel connected to GitHub, a push updates the site for you.
+Vercel is similar to tiiny.host. The difference: with tiiny.host you upload your files again after each change; with Vercel connected to GitHub, a push updates the site for you.
 Source: LaunchLab deck p. 19; Class notes, 9 Oct
 ### [Idea] A preview for every pull request
 Every pull request gets its own preview link, so the team can see the change working before it is merged.
@@ -282,10 +287,10 @@ Coach line: Launch day means teamwork and real users. Review before you merge, a
 Push is a direct action: your commits go straight to the repo with no waiting and no approval, so use it when working solo or on your own branch. A pull request asks teammates to look first; they can comment, suggest edits, and approve or reject before anything is merged. Use it in a team or on someone else's project.
 Source: LaunchLab deck p. 18
 ### [Idea] Branches keep work apart
-The speaker showed a main branch, a friend's branch and their own. Each person changes their own branch and merges into main when ready, so nobody overwrites anyone else.
+A main branch, a friend's branch and your own branch: each person changes their own branch and merges into main when ready, so nobody overwrites anyone else.
 Source: Class notes, 9 Oct
 ### [Myth vs fact] "A website remembers its visitors"
-A simple site does not. LaunchLab named two limits: it forgets everyone (a Wordle clone has no idea who you were once you close the tab), and it knows only its own files, so it cannot show live things like the weather.
+A simple site does not. It has two limits: it forgets everyone (a Wordle clone has no idea who you were once you close the tab), and it knows only its own files, so it cannot show live things like the weather.
 Source: LaunchLab deck p. 26
 ### [How to] How logging in works
 Sign up adds a new row to a user table with your email and a scrambled version of your password. Log in checks that they match and gives your browser a token, a temporary sticker that says "this is you" and expires on its own. Log out throws the token away.
@@ -300,7 +305,7 @@ Questions:
    Answer: A
    Why: A pull request asks teammates to review, comment and approve before anything is merged.
    Source: LaunchLab deck p. 18
-2. When is a direct push the right choice, according to LaunchLab?
+2. When is a direct push the right choice?
    A) When contributing to someone else's project B) When you want teammates to review and approve first C) When working solo or on your own branch and you are confident
    Answer: C
    Why: Push has no review, so it suits solo work or your own branch.
@@ -308,7 +313,7 @@ Questions:
 3. You built a Wordle clone. Players complain it forgets their saved games. Why?
    A) The browser cache is set too short B) A plain site forgets everyone once the tab closes C) The game's JavaScript file is too large
    Answer: B
-   Why: LaunchLab's first limit: a simple site cannot keep track of users or saved games.
+   Why: The first limit: a simple site cannot keep track of users or saved games.
    Source: LaunchLab deck p. 26
 4. What does a site store when someone signs up?
    A) The email and the password in plain text B) A new row with the email and a scrambled version of the password C) Only the email, and the password is checked by Vercel

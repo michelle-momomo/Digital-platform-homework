@@ -37,3 +37,8 @@ Follow `docs/content/storyline.md` sections 5 and 6: every learn card is a colle
 ## Hard rule: never show where content comes from
 
 No screen, card, question, explanation, tooltip, share text, meta tag, footer or code comment on the site may say or hint that content comes from a recording, notes, transcript, slides, decks or any other source. `Source:` lines and the last field of match/sort/true-false items are internal records only: parse them if needed but never import them into UI strings, and drop the `source` fields from the data types. Do not add phrases such as "from class", "per the deck", "on the slide".
+
+
+## New: Gist and Numbers per island
+
+Each island file now has, right after `Glossary:`, a `Gist:` line (two sentences) and a `Numbers:` block of three lines `- value | label`. Parse them into the region data (`gist: string`, `stats: {value, label}[3]`) and show them on the island intro screen before the player picks a level: the gist as a short paragraph, the numbers as three big stat tiles. These are plain statements: no source, no speaker names. Add them to the content test (every island has one gist and exactly three numbers).

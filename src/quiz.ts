@@ -9,14 +9,13 @@ export type Question = {
   options: { id: string; label: string }[];
   answer: string;
   why: string;
-  source: string;
 };
 
 const arrow = " → ";
 
 /**
  * Turn a level's steps into plain multiple-choice questions.
- * Questions, answers, explanations and lecture pages come straight from content.ts.
+ * Questions, answers and explanations come straight from content.ts.
  */
 export function toQuestions(level: Level, regionId: string): Question[] {
   const out: Question[] = [];
@@ -24,7 +23,7 @@ export function toQuestions(level: Level, regionId: string): Question[] {
     const id = (x: string) => `${regionId}-${level.id}-${si}-${x}`;
     switch (step.kind) {
       case "choice":
-        out.push({ id: id("choice"), prompt: step.prompt, options: step.options, answer: step.answer, why: step.why, source: step.source });
+        out.push({ id: id("choice"), prompt: step.prompt, options: step.options, answer: step.answer, why: step.why });
         break;
       case "order": {
         const right = step.items.map((item) => item.label);
@@ -37,7 +36,7 @@ export function toQuestions(level: Level, regionId: string): Question[] {
           .filter((label) => (seen.has(label) ? false : (seen.add(label), true)))
           .slice(0, 3)
           .map((label, i) => ({ id: i === 0 ? "right" : `wrong${i}`, label }));
-        out.push({ id: id("order"), context: step.prompt, prompt: "Which order is right?", options, answer: "right", why: step.why, source: step.source });
+        out.push({ id: id("order"), context: step.prompt, prompt: "Which order is right?", options, answer: "right", why: step.why });
         break;
       }
       case "assign":
@@ -50,7 +49,6 @@ export function toQuestions(level: Level, regionId: string): Question[] {
             options: step.agents.map((agent) => ({ id: agent.id, label: agent.label })),
             answer: task.agent,
             why: task.why,
-            source: task.source,
           });
         }
         break;
@@ -66,7 +64,6 @@ export function toQuestions(level: Level, regionId: string): Question[] {
             ],
             answer: card.truth ? "true" : "false",
             why: card.why,
-            source: card.source,
           });
         }
         break;
@@ -82,7 +79,6 @@ export function toQuestions(level: Level, regionId: string): Question[] {
             ],
             answer: card.basket,
             why: card.why,
-            source: card.source,
           });
         }
         break;
@@ -95,7 +91,6 @@ export function toQuestions(level: Level, regionId: string): Question[] {
             options: step.pairs.map((p) => ({ id: p.id, label: p.right })),
             answer: pair.id,
             why: pair.why,
-            source: pair.source,
           });
         }
         break;
@@ -108,7 +103,6 @@ export function toQuestions(level: Level, regionId: string): Question[] {
             options: step.pairs.map((p) => ({ id: p.id, label: p.b })),
             answer: pair.id,
             why: pair.why,
-            source: pair.source,
           });
         }
         break;
@@ -121,7 +115,6 @@ export function toQuestions(level: Level, regionId: string): Question[] {
           options: step.replies.map((reply) => ({ id: reply.id, label: reply.text })),
           answer: right.id,
           why: right.why,
-          source: right.source,
         });
         break;
       }
@@ -137,7 +130,6 @@ export function toQuestions(level: Level, regionId: string): Question[] {
             ],
             answer: card.hold ? "hold" : "fold",
             why: card.why,
-            source: card.source,
           });
         }
         break;
@@ -150,8 +142,8 @@ export function toQuestions(level: Level, regionId: string): Question[] {
  * The explanation to show after a pick: only after a right pick.
  * A wrong pick shows no reason, so it never gives the answer away.
  */
-export function whyFor(question: Question, picked: string): { why: string; source: string } | null {
-  return picked === question.answer ? { why: question.why, source: question.source } : null;
+export function whyFor(question: Question, picked: string): { why: string } | null {
+  return picked === question.answer ? { why: question.why } : null;
 }
 
 /** 1★ for finishing, 2★ for at least 60% right on the first try, 3★ for all right on the first try. */
@@ -161,14 +153,14 @@ export function starsFor(firstTry: number, total: number): 1 | 2 | 3 {
   return 1;
 }
 
-export type LearnPoint = { text: string; source: string };
-export type LearnCard = { tag?: string; title: string; body?: string; source?: string; remember?: boolean };
+export type LearnPoint = { text: string };
+export type LearnCard = { tag?: string; title: string; body?: string; remember?: boolean };
 
 /** The cards shown one at a time before the quiz. */
 export function learnCards(level: Level, questions: Question[]): LearnCard[] {
   const l = level.learn;
   if (l?.cards?.length) {
-    const cards: LearnCard[] = l.cards.map((c) => ({ tag: c.tag, title: c.title, body: c.body, source: c.source }));
+    const cards: LearnCard[] = l.cards.map((c) => ({ tag: c.tag, title: c.title, body: c.body }));
     if (l.remember) cards.push({ title: "Remember this", body: l.remember, remember: true });
     return cards;
   }
@@ -177,16 +169,16 @@ export function learnCards(level: Level, questions: Question[]): LearnCard[] {
 
 /**
  * What to read before the quiz. Levels with a written learn card use it;
- * the others get the explanations of their own questions (lecture text, deduplicated).
+ * the others get the explanations of their own questions (deduplicated).
  */
 export function learnFor(level: Level, questions: Question[]): LearnPoint[] {
-  if (level.learn) return level.learn.points.map((text) => ({ text, source: level.learn!.source }));
+  if (level.learn) return level.learn.points.map((text) => ({ text }));
   const seen = new Set<string>();
   const points: LearnPoint[] = [];
   for (const q of questions) {
     if (seen.has(q.why)) continue;
     seen.add(q.why);
-    points.push({ text: q.why, source: q.source });
+    points.push({ text: q.why });
   }
   return points.slice(0, 4);
 }
