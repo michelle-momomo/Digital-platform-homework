@@ -6,7 +6,6 @@ export type OrderStep = {
   prompt: string;
   items: { id: string; label: string }[];
   why: string;
-  source: string;
 };
 export type ChoiceStep = {
   kind: "choice";
@@ -14,14 +13,12 @@ export type ChoiceStep = {
   options: { id: string; label: string }[];
   answer: string;
   why: string;
-  source: string;
 };
 export type SwipeCard = {
   id: string;
   text: string;
   truth: boolean;
   why: string;
-  source: string;
 };
 export type SwipeStep = {
   kind: "swipe";
@@ -30,36 +27,36 @@ export type SwipeStep = {
 export type MatchStep = {
   kind: "match";
   how: string;
-  pairs: { id: string; left: string; right: string; why: string; source: string }[];
+  pairs: { id: string; left: string; right: string; why: string}[];
 };
 export type MemoryStep = {
   kind: "memory";
   how: string;
-  pairs: { id: string; a: string; b: string; why: string; source: string }[];
+  pairs: { id: string; a: string; b: string; why: string}[];
 };
 export type SortStep = {
   kind: "sort";
   how: string;
   left: string;
   right: string;
-  cards: { id: string; text: string; basket: "left" | "right"; why: string; source: string }[];
+  cards: { id: string; text: string; basket: "left" | "right"; why: string}[];
 };
 export type ChatStep = {
   kind: "chat";
   how: string;
   says: string;
-  replies: { id: string; text: string; ok: boolean; why: string; source: string }[];
+  replies: { id: string; text: string; ok: boolean; why: string}[];
 };
 export type AssignStep = {
   kind: "assign";
   prompt: string;
   agents: { id: string; label: string; note: string }[];
-  tasks: { id: string; label: string; agent: string; why: string; source: string }[];
+  tasks: { id: string; label: string; agent: string; why: string}[];
 };
 export type PokerStep = {
   kind: "poker";
   prompt: string;
-  cards: { id: string; text: string; hold: boolean; why: string; source: string }[];
+  cards: { id: string; text: string; hold: boolean; why: string}[];
 };
 export type Step = OrderStep | ChoiceStep | AssignStep | PokerStep | SwipeStep | MatchStep | MemoryStep | SortStep | ChatStep;
 export type Level = {
@@ -69,11 +66,10 @@ export type Level = {
   learn?: {
     icon: string;
     points: string[];
-    source: string;
     /** A line from the guest speaker, shown above the cards. */
     coach?: string;
     /** Learn cards: a small tag, a headline, a few plain sentences and where it comes from. */
-    cards?: { tag?: string; title: string; body?: string; source?: string }[];
+    cards?: { tag?: string; title: string; body?: string }[];
     /** One sentence to remember, shown as the last card. */
     remember?: string;
   };
@@ -85,7 +81,7 @@ export type Region = {
   title: string;
   when: string;
   who: string;
-  /** Job titles as printed in the session decks, same format for every island: "Title, Company". */
+  /** Job title, same format for every island: "Title, Company". */
   role?: string;
   /** Name shown on the coach line when the talk had a team or two speakers. */
   voice?: string;
@@ -97,6 +93,9 @@ export type Region = {
   /** What the island is about, and the key words of the session. */
   intro?: string;
   glossary?: { term: string; meaning: string }[];
+  /** Two plain sentences, and three numbers shown as tiles on the island screen. */
+  gist?: string;
+  stats?: { value: string; label: string }[];
   levels: Level[];
   locked?: boolean;
 };
@@ -112,7 +111,7 @@ export const regions: Region[] = [
     title: "Vibe Coding",
     when: "9 Oct",
     who: "Yibo, Nirvan and Rishabh",
-    role: "Workshop team, LaunchLab", // the deck gives first names only, no job titles
+    role: "Workshop team, LaunchLab",
     voice: "LaunchLab",
     color: "#B7E4C7",
     x: 20,
@@ -121,6 +120,8 @@ export const regions: Region[] = [
     flavor: (n) => `Launch pad ${n}/6`,
     intro: generated.vibe.intro,
     glossary: generated.vibe.glossary,
+    gist: generated.vibe.gist,
+    stats: generated.vibe.stats,
     levels: buildLevels("vibe"),
   },
   {
@@ -128,7 +129,7 @@ export const regions: Region[] = [
     title: "Agentic AI",
     when: "30 Oct",
     who: "Nick Goh",
-    role: "CMO, Yellow Pages Singapore", // Nick Goh deck p. 2
+    role: "CMO, Yellow Pages Singapore",
     color: "#D9C7F0",
     x: 50,
     y: 30,
@@ -136,6 +137,8 @@ export const regions: Region[] = [
     flavor: (n) => `Chain ${n}/6`,
     intro: generated.agentic.intro,
     glossary: generated.agentic.glossary,
+    gist: generated.agentic.gist,
+    stats: generated.agentic.stats,
     levels: buildLevels("agentic"),
   },
   {
@@ -143,7 +146,7 @@ export const regions: Region[] = [
     title: "LinkedIn",
     when: "13 Nov",
     who: "Cindy Leong",
-    role: "Head of Scaled Agency Growth, APAC, LinkedIn", // Session 5 deck p. 2
+    role: "Head of Scaled Agency Growth, APAC, LinkedIn",
     color: "#C5E4F7",
     x: 80,
     y: 64,
@@ -152,6 +155,8 @@ export const regions: Region[] = [
       n >= 6 ? "Top Voice" : n >= 3 ? "Industry Expert" : n >= 1 ? "Active" : "Newbie",
     intro: generated.linkedin.intro,
     glossary: generated.linkedin.glossary,
+    gist: generated.linkedin.gist,
+    stats: generated.linkedin.stats,
     levels: buildLevels("linkedin"),
   },
   {
@@ -159,7 +164,7 @@ export const regions: Region[] = [
     title: "Cape.io",
     when: "20 Nov",
     who: "Vitaliy Nechaev",
-    role: "Head of ASEAN, Cape.io", // Cape.io deck p. 1
+    role: "Head of ASEAN, Cape.io",
     color: "#FFCDB2",
     x: 18,
     y: 14,
@@ -167,6 +172,8 @@ export const regions: Region[] = [
     flavor: (n) => `Campaigns shipped ${n}/6`,
     intro: generated.capeio.intro,
     glossary: generated.capeio.glossary,
+    gist: generated.capeio.gist,
+    stats: generated.capeio.stats,
     levels: buildLevels("capeio"),
   },
   {
@@ -182,6 +189,8 @@ export const regions: Region[] = [
     flavor: (n) => `Videos posted ${n}/6`,
     intro: generated.tiktok.intro,
     glossary: generated.tiktok.glossary,
+    gist: generated.tiktok.gist,
+    stats: generated.tiktok.stats,
     levels: buildLevels("tiktok"),
   },
   {
@@ -198,6 +207,8 @@ export const regions: Region[] = [
     flavor: (n) => `Pitches won ${n}/6`,
     intro: generated.mcsaatchi.intro,
     glossary: generated.mcsaatchi.glossary,
+    gist: generated.mcsaatchi.gist,
+    stats: generated.mcsaatchi.stats,
     levels: buildLevels("mcsaatchi"),
   },
   {

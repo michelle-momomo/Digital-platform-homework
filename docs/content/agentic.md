@@ -1,23 +1,28 @@
 # Agentic AI (30 Oct) - Nick Goh, CEO, INSPIRO Consulting; CMO, Yellow Pages Singapore
 Intro: Nick Goh runs INSPIRO Consulting and is CMO of Yellow Pages Singapore, after agency leadership at Lowe & Partners and Euro RSCG (now Havas). Nick's session, "Building an AI Marketing Team: a lite agentic workflow with Claude", showed how one marketer can set up six "seats" that hand work down a chain, from a raw email brief to scored key visuals. The big idea: AI can draft, research and produce at every step, but a person approves the brief before production and judges the final work. Nick's live demo used a fictional luxury handbag called Terra, invented for teaching.
 Glossary: AI agent - an AI set up to do one specific task, with its own tools, context and instructions; Agentic workflow - several AI steps chained so one step's output becomes the next step's input; Brief - the document that states a campaign's goal, audience, budget and timing; Skill - a saved set of steps that tells the AI how to do a task, called up with a slash; Project knowledge base - the shared files every conversation in a Claude Project can read; Big Idea - the single creative stance that all messages and visuals follow; Messaging hierarchy - the order of messages from Big Idea to core promise to supporting messages to platform copy; Human-in-the-loop - a person checks and approves at key points instead of letting AI run alone
+Gist: A marketing team can be a chain of AI chats, each with one job, passing work down the line with a human approving in the middle. The Brief Validator reviews in a fresh chat, so it sees the draft with fresh eyes.
+Numbers:
+- 6 | steps in the handoff chain
+- 2 | teams: planning and production
+- 1 | human approval before anything goes to production
 
 ## Level 1: Hire the Brief Writer
 Coach line: Every campaign starts with a brief. Your first hire is the AI that turns a messy email into a clean draft.
 ### [Story] Why this matters now
-Nick opened with news headlines Nick had collected: companies cutting jobs as investment shifts toward AI, and WPP planning to fold Ogilvy, VML and AKQA into a single creative banner. Nick said agencies are changing their workforce because of AI.
+News headlines set the scene: companies cutting jobs as investment shifts toward AI, and WPP planning to fold Ogilvy, VML and AKQA into a single creative banner. Agencies are changing their workforce because of AI.
 Source: Nick Goh deck p. 3; Class notes, 30 Oct
 ### [Idea] Six seats, one chain
-Nick's team has two halves. The planning team is the Brief Writer, the Brief Validator and the Strategist. The production team is the Designer or Art Director, the Copywriter and the Reviewer. Seat one is the Brief Writer. On Nick's handoff chain, You approve at step four and the Designer and Copywriter share one step. The media buyer is not one of Nick's seats.
+The team has two halves. The planning team is the Brief Writer, the Brief Validator and the Strategist. The production team is the Designer or Art Director, the Copywriter and the Reviewer. Seat one is the Brief Writer. In the handoff chain, You approve at step four and the Designer and Copywriter share one step. The media buyer is not one of the seats.
 Source: Nick Goh deck pp. 4, 5, 6; Class notes, 30 Oct
 ### [How to] What the Brief Writer does
 It drafts the brief from the Project's context. It needs the goal, the audience, the budget and the timing. Its output is a draft brief, not a final one.
 Source: Nick Goh deck p. 4
 ### [Story] The 6:48 PM email trigger
-Nick scheduled Nick's Marketing Brief Builder to run daily at 6:48 PM. It searched Nick's Gmail for the latest email labelled "Marketing Brief", ran the skill on it, and saved a draft that ended with 11 open questions. Anything the email did not state was marked "[to confirm]" rather than invented.
+In the demo, a Marketing Brief Builder was scheduled to run daily at 6:48 PM. It searched a Gmail inbox for the latest email labelled "Marketing Brief", ran the skill on it, and saved a draft that ended with 11 open questions. Anything the email did not state was marked "[to confirm]" rather than invented.
 Source: Nick Goh deck pp. 12, 15
 ### [Myth vs fact] "The AI always picks the right email"
-The same Gmail thread held an older 28 Oct email with a different brief. In Nick's example, the AI pointed this out and said it did not use it. That is the habit you want: the source is named, so a person can check the draft came from the right email.
+The same Gmail thread held an older 28 Oct email with a different brief. In the example, the AI pointed this out and said it did not use it. That is the habit you want: the source is named, so a person can check the draft came from the right email.
 Source: Nick Goh deck p. 15
 Remember: The Brief Writer drafts from the goal, audience, budget and timing, and flags what it does not know.
 Questions:
@@ -31,7 +36,7 @@ Questions:
    Answer: C
    Why: It lists goal, audience, budget and timing; objective, audience, message and metric is the Validator's checklist.
    Source: Nick Goh deck p. 4
-3. How did Nick's Brief Builder get the brief without Nick pasting it in?
+3. How did the Brief Builder get the brief without anyone pasting it in?
    A) The client uploaded each new brief into the Claude Project B) A daily schedule searched Gmail for the latest "Marketing Brief" email C) It drafted the brief from past campaigns in the knowledge base
    Answer: B
    Why: The skill was scheduled daily at 6:48 PM and read the latest email labelled "Marketing Brief".
@@ -46,15 +51,15 @@ Questions:
    Answer: B
    Why: The run noted the earlier email had a different brief and said it did not use it, so a person can check the source.
    Source: Nick Goh deck p. 15
-6. Which seat is NOT on Nick's chain?
+6. Which seat is NOT on the chain?
    A) Brief Validator B) Copywriter C) The media buyer
    Answer: C
-   Why: Nick's chain is Brief Writer, Validator, Strategist, You, Designer plus Copywriter, and Reviewer. The media buyer is not part of Nick's chain.
+   Why: The chain is Brief Writer, Validator, Strategist, You, Designer plus Copywriter, and Reviewer. The media buyer is not part of the chain.
    Source: Nick Goh deck pp. 4, 5, 6; Class notes, 30 Oct
 Mini-game: true-false
 Prompt: True or false?
 - The Brief Writer drafts the brief. | True | It is seat one and drafts from the Project context. | Nick Goh deck pp. 4, 6
-- The media buyer is a seat in Nick's handoff. | False | The buyer is not part of Nick's chain. | Nick Goh deck pp. 4, 6; Class notes, 30 Oct
+- The media buyer is a seat in the handoff. | False | The buyer is not part of the chain. | Nick Goh deck pp. 4, 6; Class notes, 30 Oct
 - The Brief Writer's output is the final, approved brief. | False | Its output is a draft brief that the Validator then checks. | Nick Goh deck p. 4
 - Unknown details are marked "[to confirm]". | True | The draft flagged gaps instead of inventing them. | Nick Goh deck p. 15
 - The brief needs the goal, audience, budget and timing. | True | Those are the inputs the Brief Writer needs. | Nick Goh deck p. 4
@@ -71,7 +76,7 @@ Source: Nick Goh deck p. 4
 In the demo, the Validator's review became a "Revised Marketing Brief". It kept proposed numbers marked as proposals, gave each metric a definition, a data source and an empty baseline slot, invented no baselines or budget figures, and listed the decisions still open.
 Source: Nick Goh deck p. 17
 ### [Idea] A tactful messenger
-Nick said showing the Validator's comments to a boss can reduce the friction of personally questioning someone's brief. But the person still owns the approval.
+Showing the Validator's comments to a boss can reduce the friction of personally questioning someone's brief. But the person still owns the approval.
 Source: Class notes, 30 Oct
 ### [Myth vs fact] "The Validator's guesses are facts"
 When the Validator fills a gap, that is a proposal, not a client confirmation. A person still approves.
@@ -81,7 +86,7 @@ Questions:
 1. Why does the Brief Validator work in a new chat?
    A) Fresh eyes judge the draft without defending it B) A new chat runs faster and costs less C) The old chat has already used up its memory
    Answer: A
-   Why: Nick's chain describes the Validator as "new chat, fresh eyes", so it reviews like an outsider.
+   Why: The chain describes the Validator as "new chat, fresh eyes", so it reviews like an outsider.
    Source: Nick Goh deck pp. 4, 6
 2. Which checklist does the Validator use?
    A) Goal, audience, budget, timing B) Visuals, copy, hashtags, alt text C) Objective, audience, message, metric
@@ -98,7 +103,7 @@ Questions:
    Answer: B
    Why: Gaps the Validator fills are suggestions; approval responsibility stays with a person.
    Source: Class notes, 30 Oct
-5. What benefit of the Validator did Nick mention for working with a boss?
+5. What benefit of the Validator helps when working with a boss?
    A) It softens the friction of challenging a brief B) It can sign off the brief in the boss's place C) It keeps weak briefs from reaching the boss
    Answer: A
    Why: Sharing the Validator's output can soften the friction of personally challenging a brief.
@@ -122,10 +127,10 @@ Source: Nick Goh deck pp. 19, 20
 For the fictional Terra bag, the proposed stance (still "for discussion") was "Nothing to Explain": a bag so well made you never have to justify it. "The Art of Renewal" set how it looks, and "Made to Be Kept" was the proof pillar for weeks 7 to 12.
 Source: Nick Goh deck p. 24
 ### [How to] CRAFT a reusable prompt
-Nick's prompt framework: Concept (the background), Role (who the AI is), Activity (what to do), Format (how the output looks) and Test (a pre-mortem: imagine how it could fail).
+The prompt framework: Concept (the background), Role (who the AI is), Activity (what to do), Format (how the output looks) and Test (a pre-mortem: imagine how it could fail).
 Source: Class notes, 30 Oct
 ### [Myth vs fact] "The data shows it, so it caused it"
-Nick pointed out that a pattern in data does not prove a causal link. You still need to reason about the business context.
+A pattern in data does not prove a causal link. You still need to reason about the business context.
 Source: Class notes, 30 Oct
 Remember: Validated brief in, research and one Big Idea out.
 Questions:
@@ -152,7 +157,7 @@ Questions:
 5. The research shows LV posts lean heavily on travel content. Can you say travel content caused low engagement?
    A) Yes, the data covers 90 days, so it proves it B) No, a pattern alone does not prove a causal link C) Yes, if the gap is large enough
    Answer: B
-   Why: Nick stressed that correlation in data does not by itself show causation.
+   Why: Correlation in data does not by itself show causation.
    Source: Class notes, 30 Oct
 6. Which tool supplied the social data in the research step?
    A) SOMIN B) Higgsfield C) Gmail
@@ -174,13 +179,13 @@ Source: Nick Goh deck p. 6
 Each approved output goes back into the Project's context, so the next seat reads it. Brief, revised brief, research, messaging and visuals cascade down one after another.
 Source: Class notes, 30 Oct
 ### [Idea] Name the file you mean
-A student worried the AI might read the wrong file. Nick's advice: name it, like "refer to the ABC Word doc in the knowledge base", and upload it into the chat if the AI says it cannot access it.
+A common worry is that the AI might read the wrong file. The advice: name it, like "refer to the ABC Word doc in the knowledge base", and upload it into the chat if the AI says it cannot access it.
 Source: Class notes, 30 Oct
 ### [Myth vs fact] "Tell the agent to wait, and it will"
 One report described an agent that kept going even after being told to stop for approval at each step. No reliable fix was offered, so do not count on a prompt alone to make it wait.
 Source: Class notes, 30 Oct
 ### [Idea] Why the human stays
-A student asked if AI could make a whole Big Idea with no people. Nick said a human is still needed in the loop, just as a creative director sends options back for changes.
+A student asked if AI could make a whole Big Idea with no people. A human is still needed in the loop, just as a creative director sends options back for changes.
 Source: Class notes, 30 Oct
 Remember: AI can draft. You approve, then save it so the next seat can use it.
 Questions:
@@ -194,23 +199,23 @@ Questions:
    Answer: A
    Why: In the cascading workflow, each approved output goes into context for the next seat.
    Source: Class notes, 30 Oct
-3. You worry Claude will read an old version of the brief. What did Nick suggest?
+3. You worry Claude will read an old version of the brief. What is the advice?
    A) Delete every older version from the Project B) Start a new Project for each new brief C) Name the exact file, and upload it if needed
    Answer: C
-   Why: Nick advised naming the file explicitly and uploading it to the chat if needed.
+   Why: Name the file explicitly and upload it to the chat if needed.
    Source: Class notes, 30 Oct
 4. You told an agent to wait for your approval, but it ran ahead. What does the discussion suggest?
    A) Repeat the instruction until it obeys B) Do not count on a prompt alone to make it wait C) Use a longer prompt and it will stop
    Answer: B
    Why: Agents were reported skipping approval, and no reliable fix was given.
    Source: Class notes, 30 Oct
-5. Can AI generate a whole Big Idea with no human involved, in Nick's view?
+5. Can AI generate a whole Big Idea with no human involved?
    A) Yes, once the brief has been validated B) No, a human still judges brand and message fit C) Yes, if the Reviewer scores it highly
    Answer: B
-   Why: Nick agreed that, for now, a human must stay in the loop like a creative director.
+   Why: That, for now, a human must stay in the loop like a creative director.
    Source: Class notes, 30 Oct
 Mini-game: sort
-Prompt: Who does it in Nick's chain?
+Prompt: Who does it in the chain?
 Baskets: AI does it / You do it
 - Draft the brief | AI does it | AI can draft. You decide. | Nick Goh deck p. 6
 - Approve the brief | You do it | Seat four is you. | Nick Goh deck p. 6
@@ -285,7 +290,7 @@ Source: Nick Goh deck pp. 48, 49
 A new image of a hand on the bag's clasp scored 6.7/10. It was praised as an invitation to see the bag, with excellent craft details.
 Source: Nick Goh deck pp. 50, 51
 ### [Myth vs fact] "A high score means people will buy"
-Nick's point: a score depends on the criteria you give the AI. It shows fit with the brief, not proof that consumers like or buy the product.
+The point: a score depends on the criteria you give the AI. It shows fit with the brief, not proof that consumers like or buy the product.
 Source: Class notes, 30 Oct
 ### [Idea] The full chain
 Brief Writer drafts, Validator checks in a fresh chat, Strategist shapes the Big Idea, you approve and save, Designer and Copywriter make the work, and the Reviewer checks brand voice.
