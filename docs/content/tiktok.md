@@ -1,16 +1,16 @@
 # TikTok (4 Dec) - Yinren Peh, Global Accounts, TikTok
-Intro: Yinren Peh works with TikTok's global accounts, big multinational advertisers such as L'Oréal, Unilever and P&G. Yinren's session walked through how one app can now cover the whole marketing funnel: people discover a brand, grow to love it and buy it without leaving TikTok. Yinren explained how to mix brand and creator content, which ad products do which job, how TikTok Shop and live selling work, and where AI helps or hurts. In the Q&A Yinren stressed that AI and data speed things up, but the insight and the judgement still come from people.
+Intro: Yinren Peh works with TikTok's global accounts: big multinational advertisers such as L'Oréal, Unilever and P&G. Yinren showed how one app can now cover the whole marketing funnel: people discover a brand, grow to love it and buy it without leaving TikTok. Yinren also explained how to mix brand and creator content, which ad products do which job, how TikTok Shop and live selling work, and where AI helps or hurts. Yinren stressed that AI and data speed things up, but insight and judgement still come from people.
 Glossary: Full funnel - the whole path from awareness (be seen) to consideration (be loved) to purchase (be bought); Creator content - videos made by creators in their own style, as opposed to the brand's official content; UGC - user-generated content, videos made by ordinary users; Hero SKU - the one star product a brand puts most of its effort behind; Live selling - selling in a live stream, with hosts showing products and deals in real time; Affiliate - a creator who sells products for an agreed commission; Incrementality - sales that would not have happened without the campaign; AI slop - mass-made, careless AI content that adds no value
-Gist: TikTok wants to cover the whole funnel in one app: people are seen, loved and bought without leaving. Mix creator and brand content, pick the ad product for the job, and treat AI as a starting point, not the insight.
+Gist: TikTok wants to cover the whole funnel in one app: people discover, love and buy a brand without leaving. Mix creator and brand content, pick the ad product for the job, and treat AI as a starting point, not the insight.
 Numbers:
-- 70/30 | creator to brand content, a rule of thumb
+- 70/30 | creator content to brand content, a rule of thumb
 - 3 | funnel stages in one app: seen, loved, bought
 - 83,000 | participations in the Prime Video Dubbing Factory
 
 ## Level 1: One seamless funnel
 Coach line: Your first client is a new snack brand. Before you plan anything, learn how TikTok thinks about the whole funnel.
 ### [Idea] One app, the whole funnel
-Brands used to build the brand on one platform and sell on another. TikTok covers the top (be seen), the middle (be loved) and the bottom (be bought) in one flow, and because it all happens in one place, the platform sees what people watch and buy and can find similar people.
+Brands used to build the brand on one platform and sell on another. TikTok covers the top (be seen), the middle (be loved) and the bottom (be bought) in one flow, and because it all happens in one place, the platform sees what people watch and buy, and it can find similar people.
 Source: Class notes, 4 Dec
 ### [Idea] Inspire creativity, bring joy
 TikTok's mission is to inspire creativity and bring joy, and it guides the features the team builds. Years ago the app was music, dance and lip-sync; now there are communities for parents, beauty, home cleaning, tech and finance.
@@ -19,15 +19,15 @@ Source: Class notes, 4 Dec
 Cleaning products used to look like a boring category. On TikTok they work through ASMR, the satisfying "after" shot and life hacks.
 Source: Class notes, 4 Dec
 ### [Idea] Bigger world, not a bubble
-When your feed gets too similar, the system tries to burst the bubble and show what similar people enjoy. The line: make your world bigger and bigger, rather than more and more narrow.
+When your feed gets too similar, the system tries to burst the bubble and show what similar people enjoy. The idea: make your world bigger and bigger, not narrower and narrower.
 Source: Class notes, 4 Dec
 ### [Number] Why feelings matter
-A quoted figure says 82% of consumers say a connection with a brand drives loyalty. The sentence was incomplete and no sample or country was given, so treat it as a quoted number, not a study you can reuse.
+A quoted figure says 82% of consumers say a connection with a brand drives loyalty. The quote was incomplete, and no sample or country was given, so treat it as a quoted number, not a study you can reuse.
 Source: Class notes, 4 Dec
 ### [Myth vs fact] "TikTok is only for Gen Z"
-Some managers still think of a Gen Z dance app. Young adults and older people use it too, often with real buying power, and older viewers watch things like AI tips, sport and explainers.
+Some managers still see it as a Gen Z dance app. Young adults and older people use it too, often with real buying power, and older viewers watch things like AI tips, sport and explainers.
 Source: Class notes, 4 Dec
-Remember: TikTok can be seen, loved and bought, all in one app.
+Remember: On TikTok, people can see, love and buy a brand, all in one app.
 Questions:
 1. What can TikTok do across the funnel?
    A) Build the brand, build brand love and drive sales B) Build awareness only, then hand over to search C) Drive quick sales with discounts, not brand
@@ -57,14 +57,14 @@ Questions:
 6. A manager says TikTok only reaches teenagers. How should you respond?
    A) True, so brands for older buyers should skip it B) True, but parents can be reached through their kids C) Young adults and older people use it too, some with strong buying power
    Answer: C
-   Why: The platform is not only young people; older users watch AI tips, sport and explainers.
+   Why: The platform is not only for young people; older users watch AI tips, sport and explainers.
    Source: Class notes, 4 Dec
 Mini-game: true-false
 Prompt: True or false?
 - TikTok covers being seen, loved and bought in one app. | True | That is the full funnel. | Class notes, 4 Dec
 - Years ago TikTok was mostly music, dance and lip-sync. | True | Communities have grown far beyond that since. | Class notes, 4 Dec
 - Cleaning products cannot work on TikTok. | False | ASMR and satisfying results make cleaning content work. | Class notes, 4 Dec
-- A quoted figure says 82% of consumers say a connection with a brand drives loyalty. | True | It is a quoted number; the sentence was incomplete and no sample or country was given. | Class notes, 4 Dec
+- A quoted figure says 82% of consumers say a connection with a brand drives loyalty. | True | It is a quoted number; the quote was incomplete and no sample or country was given. | Class notes, 4 Dec
 - The system aims to keep your feed as narrow as possible. | False | The aim is to make your world bigger, not narrower. | Class notes, 4 Dec
 
 ## Level 2: The 70 / 30 mix
@@ -76,17 +76,17 @@ Source: Class notes, 4 Dec
 Research with brands such as Unilever found a mix of about 70/30, and it can flip depending on the goal. If either kind drops below 30%, it may stop working as well. It is a rule of thumb, not a formula.
 Source: Class notes, 4 Dec
 ### [How to] Which way to lean
-Lean on creators when you want people to consider and try the product. Lean on brand content to introduce a product for the first time, or to use an established brand's credibility.
+Lean on creators when you want people to consider and try the product. Lean on brand content to introduce a product for the first time, or to draw on an established brand's credibility.
 Source: Class notes, 4 Dec
 ### [Myth vs fact] "Follow the playbook and you'll win"
-Some say every brand now copies the same TikTok formula of hook, call to action and logo, so all ads look alike. The basics still hold, vertical video and a strong first few seconds, but said trend choice and the link to the brand's values must be personal.
+Some say every brand now copies the same TikTok formula of hook, call to action and logo, so all ads look alike. The basics still hold: vertical video and a strong first few seconds. But the trend choice and the link to the brand's values must be tailored to the brand.
 Source: Class notes, 4 Dec
 ### [Story] Creators create demand
 Creator marketing is changing how brands go to market, not just adding a campaign. Pocky worked with creators on different recipes and desserts, creating new occasions to eat the snack.
 Source: Class notes, 4 Dec
 Remember: About 70/30, and keep both kinds above 30%.
 Questions:
-1. What mix of brand and creator content was mentioned?
+1. What mix of brand and creator content is a good rule of thumb?
    A) About 70/30, either way round B) Always 50/50, so neither side wins C) All creator content, since ads are skipped
    Answer: A
    Why: Research found about 70/30, and it can flip depending on the goal.
@@ -106,7 +106,7 @@ Questions:
    Answer: B
    Why: To introduce a product for the first time, brand content can lead.
    Source: Class notes, 4 Dec
-5. Every brand copies the same hook-CTA-logo formula. What stays as the basics?
+5. Every brand copies the same hook-CTA-logo formula. What still counts as a basic?
    A) Vertical video and a strong opening B) A famous face in the very first frame C) A discount code in every caption
    Answer: A
    Why: Vertical format and an early hook still matter; the trend choice and brand fit must be tailored.
@@ -127,7 +127,7 @@ Baskets: Creator content / Brand content
 ## Level 3: Who does what
 Coach line: Time to pick your cast. Not every creator is the same, so match the person to the job.
 ### [Compare] Celebrities and community creators
-Celebrities bring reach and mass appeal, a volume-driving mechanism, but must match the language and community. Community creators feel like "people like me"; fans watched them grow and want to know they really like the product, not just the money.
+Celebrities bring reach and mass appeal, which drives volume, but they must fit the language and community. Community creators feel like "people like me". Fans watched them grow and want to know they really like the product, not just the money.
 Source: Class notes, 4 Dec
 ### [Idea] Big creators act like small brands
 Big, established creators may help design packaging, products or flavours. They protect their own community, so they dislike rigid briefs.
@@ -136,7 +136,7 @@ Source: Class notes, 4 Dec
 Creators with a few thousand followers may need more detail: brand colours, required lines and a review before posting.
 Source: Class notes, 4 Dec
 ### [Compare] Impact creators and affiliates
-In Southeast Asia, the business separates impact creators, who have influence but sell less directly, from affiliates, who sell for a commission agreed with the brand. Brands publish an open or closed plan; creators try the product and link to the shop through the yellow basket under the video.
+In Southeast Asia, creators fall into two types: impact creators, who have influence but sell less directly, and affiliates, who sell for a commission agreed with the brand. Brands publish an open or closed plan; creators try the product and link to the shop through the yellow basket under the video.
 Source: Class notes, 4 Dec
 Remember: Stars give reach. Big creators co-create. Small creators need a clear brief.
 Questions:
@@ -156,9 +156,9 @@ Questions:
    Why: Big creators act like small brands and can co-create products.
    Source: Class notes, 4 Dec
 4. Why do fans trust community creators?
-   A) They have the biggest audiences B) They feel like people like me C) They are not paid by brands
+   A) They have the biggest audiences B) They feel like "people like me" C) They are not paid by brands
    Answer: B
-   Why: Fans see them as people like them, and watched them grow.
+   Why: Fans see them as people like themselves, and they watched them grow.
    Source: Class notes, 4 Dec
 5. A creator sells your snack and earns a share of each sale. In Southeast Asia terms, what is that?
    A) An affiliate B) An impact creator C) A celebrity
@@ -174,7 +174,7 @@ Mini-game: match
 Prompt: Match the creator to the job.
 - Celebrity = Reach and mass appeal | A volume-driving mechanism. | Class notes, 4 Dec
 - Big established creator = Co-creates packaging or flavours | They act like small brands. | Class notes, 4 Dec
-- Smaller creator = Follows a clearer, detailed brief | Brand colours, required lines and review. | Class notes, 4 Dec
+- Smaller creator = Follows a clearer, detailed brief | Brand colours, required lines and a review. | Class notes, 4 Dec
 - Affiliate = Sells for an agreed commission | Commissions are set per brand. | Class notes, 4 Dec
 
 ## Level 4: Ad products
@@ -189,19 +189,19 @@ Source: Class notes, 4 Dec
 In a Branded Mission, the brand sends one brief to many creators, picks the best videos and pays to spread them. A Branded Effect is a fun, branded filter people can play with.
 Source: Class notes, 4 Dec
 ### [Story] The Dubbing Factory
-For Prime Video in France, people used Duet to dub film clips themselves, like karaoke, and the winner got a real dubbing job. There were 83,000 participations, and the value was building it from the ground up on a native TikTok feature, Duet.
+For Prime Video in France, people used Duet to dub film clips themselves, like karaoke, and the winner got a real dubbing job. There were 83,000 participations. Its strength was that it was built from the ground up on Duet, a native TikTok feature.
 Source: Class notes, 4 Dec
 ### [Idea] Pick by the job to be done
 Different brands have different goals, so the mix of products and the timing should change. Many lessons came from consumer goods and are now spreading to apps and gaming.
 Source: Class notes, 4 Dec
-Remember: TopView is first. Pulse sits beside a topic. Mission is many creators. Effect is a filter.
+Remember: TopView is first. Pulse sits beside a topic. Mission means many creators. Effect means a filter.
 Questions:
 1. Which ad is the first one you see when you open the app?
    A) TopView B) Pulse C) Branded Effect
    Answer: A
    Why: TopView is the first thing people see when they open the app.
    Source: Class notes, 4 Dec
-2. Uber Eats chose football content during the World Cup. Which product?
+2. Uber Eats chose football content during the World Cup. Which product did it use?
    A) TopView B) Branded Mission C) Pulse
    Answer: C
    Why: Pulse places your content beside the categories you choose.
@@ -229,7 +229,7 @@ Questions:
 Mini-game: match
 Prompt: Match the ad product to what it does.
 - TopView = First ad when the app opens | Premium placement for special moments. | Class notes, 4 Dec
-- Top Feed = First ad after some natural videos | Also premium, slightly later in the session. | Class notes, 4 Dec
+- Top Feed = First ad after some natural videos | Also premium, but shown slightly later. | Class notes, 4 Dec
 - Pulse = Content beside chosen categories | Uber Eats beside World Cup football. | Class notes, 4 Dec
 - Branded Mission = One brief to many creators | The brand picks and boosts the best videos. | Class notes, 4 Dec
 - Branded Effect = A fun branded filter | People play with it and share. | Class notes, 4 Dec
@@ -246,15 +246,15 @@ Source: Class notes, 4 Dec
 Put your effort behind one star product, a Hero SKU, to build focused demand and shop traffic. Hits usually last about 3 to 6 months, so keep new flavours and products coming. Then bundle and cross-sell around it; a Hero SKU that keeps growing becomes a super hero SKU. Launch new items before big sale dates such as Cyber Monday to get feedback fast, keep what works and delist what does not.
 Source: Class notes, 4 Dec
 ### [Myth vs fact] "Sell the cheapest big pack"
-A 48-pack of cola might sell, but delivery is costly and it can take sales from small local shops and supermarkets. Better: exclusive items, new occasions and trending flavours.
+A 48-pack of cola might sell, but delivery is costly and it can take sales from small local shops and supermarkets. A better path: exclusive items, new occasions and trending flavours.
 Source: Class notes, 4 Dec
 ### [Idea] Measure the real lift
 TikTok Shop can bring new buyers, but repeat purchases often happen in other channels. Brands share data so third-party researchers such as Nielsen can separate each platform's impact.
 Source: Class notes, 4 Dec
-Remember: One hero product, fresh news every few months, and measure sales across all channels.
+Remember: One hero product, new products every few months, and measure sales across all channels.
 Questions:
 1. Why is buying inside the app easy?
-   A) It is very frictionless in the same app B) Prices are lower than in other shops C) Delivery is always free in the app
+   A) It is frictionless inside the same app B) Prices are lower than in other shops C) Delivery is always free in the app
    Answer: A
    Why: Buying in the same app is very frictionless compared with leaving for another site.
    Source: Class notes, 4 Dec
@@ -273,7 +273,7 @@ Questions:
    Answer: B
    Why: Watch out for delivery costs and for taking sales from mom-and-pop stores.
    Source: Class notes, 4 Dec
-5. A new flavour flops after a big sale day. What is the suggestion?
+5. A new flavour flops after a big sale day. What is the best move?
    A) Delist it quickly and try something new B) Keep pushing it until the next sale day C) Cut the price to clear the stock
    Answer: A
    Why: Launch before peaks for fast feedback, keep the winners and delist the rest.
@@ -301,7 +301,7 @@ Source: Class notes, 4 Dec
 Creators are asked to label AI content. A new video is first shown to a small sample, then spreads based on how people react. Low-effort AI content does badly; fun, high-effort AI content can do well.
 Source: Class notes, 4 Dec
 ### [Myth vs fact] "AI can replace the insight"
-AI can create test material fast and run synthetic focus groups. But the insight still has to be human: people choose the truly different idea and approve the brand.
+AI can create test material fast and run synthetic focus groups. But the insight still has to be human: people choose the truly different idea and approve the final work for the brand.
 Source: Class notes, 4 Dec
 ### [Story] Brand limits
 Some skincare brands would never generate AI skin, because skin results tie directly to trust. AI backgrounds and suitable product images can be fine.
@@ -329,7 +329,7 @@ Questions:
 4. Which kind of AI content does badly?
    A) Fun, high-effort AI content B) Low-effort AI content C) Labelled content
    Answer: B
-   Why: Low-effort AI content performs badly because people do not respond.
+   Why: Low-effort AI content performs badly because people do not respond to it.
    Source: Class notes, 4 Dec
 5. A brand wants AI to come up with the consumer insight on its own. What is the right view?
    A) The insight still has to be human; AI speeds up execution B) Fine, AI reads more data than any planner C) Let creators find the insight instead
