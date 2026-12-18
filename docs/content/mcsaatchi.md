@@ -16,7 +16,7 @@ Source: Class notes, 4 Dec
 Even models that claim to be different can head in the same direction, because they learn from the same existing data and human preferences. Lots of AI content online starts to look alike.
 Source: Class notes, 4 Dec
 ### [Word] AI slop
-Mass-made, look-alike content with no original idea or real value. Similar is not always low quality, and not all AI content is slop.
+Mass-made, look-alike content with no original idea or real value. Content can look alike without being low quality, and not all AI content is slop.
 Source: Class notes, 4 Dec
 ### [Story] The toy experiment
 A study had people invent a toy, with and without ChatGPT. Without AI, 100 people came up with 100 different ideas; with ChatGPT, only about six stood out. No source was given for the study, so treat the numbers as a claim. The worry is less about each person and more about the whole group thinking alike.
@@ -42,7 +42,7 @@ Questions:
    Why: AI slop is mass-made content without originality or real value.
    Source: Class notes, 4 Dec
 4. In the toy study, how did the two groups compare?
-   A) About the same number of distinct ideas in both groups of people B) About 100 ideas without AI, only about six with ChatGPT C) More distinct ideas with ChatGPT than without it, since it adds variety
+   A) About the same number of distinct ideas in both groups B) About 100 ideas without AI, only about six with ChatGPT C) More distinct ideas with ChatGPT than without it, since it adds variety
    Answer: B
    Why: 100 people gave 100 different ideas without AI, while the ChatGPT group had only about six that stood out. No source was given, so these are claimed numbers.
    Source: Class notes, 4 Dec
@@ -60,7 +60,7 @@ Mini-game: true-false
 Prompt: True or false?
 - Many models picked 7 as a number from 1 to 10. | True | That was the demo result. | Class notes, 4 Dec
 - All AI content is slop. | False | Slop is look-alike content with no original idea; not all AI content is slop. | Class notes, 4 Dec
-- In the reported toy study, AI made the group's ideas more varied. | False | With AI, the group's ideas looked more alike. | Class notes, 4 Dec
+- In the toy study, AI made the group's ideas more varied. | False | With AI, the group's ideas looked more alike. | Class notes, 4 Dec
 - The demo was a controlled lab experiment. | False | It was a quick demo, not a lab test. | Class notes, 4 Dec
 
 ## Level 2: The hiring story
@@ -72,10 +72,10 @@ Source: Class notes, 4 Dec
 Of the seven finalists, four gave the same or similar answers, and two used almost the same pitch.
 Source: Class notes, 4 Dec
 ### [Story] Who got the job
-The person with a different, bold point of view, who was ready to take a risk.
+The job went to the person with a different, bold point of view, who was ready to take a risk.
 Source: Class notes, 4 Dec
 ### [Myth vs fact] "I'm the only one using AI"
-Do not assume you are the only candidate polishing a CV or case with ChatGPT. Others may get the same answer from the same tool, in a job interview or an agency pitch.
+Do not assume you are the only candidate polishing a CV or case with ChatGPT. Others use ChatGPT too and may get the same answer, in a job interview or an agency pitch.
 Source: Class notes, 4 Dec
 ### [How to] Use AI without copying it
 Do not take the first answer. Brainstorm first, question the output, improve it and build your own point of view. Do not be different just to be different.
@@ -100,7 +100,7 @@ Questions:
 4. What was the candidates' task?
    A) A new Grab brand campaign B) A relaunch plan for GrabMart C) A hiring plan for Jakarta
    Answer: B
-   Why: They made a relaunch strategy for GrabMart, Grab's grocery delivery.
+   Why: They had to make a relaunch plan for GrabMart, Grab's grocery delivery.
    Source: Class notes, 4 Dec
 5. Your team is preparing an agency pitch with ChatGPT. What is the risk?
    A) Rivals may get the same answer from the same tool B) ChatGPT may refuse to help with pitch work C) Clients may reject any pitch made with AI
@@ -130,7 +130,7 @@ Source: Class notes, 4 Dec
 Google Search is becoming more intelligent, more personalised and more agentic, meaning it helps get tasks done. AI can introduce a brand to someone, or make them drop it from their list after one answer.
 Source: Class notes, 4 Dec
 ### [Compare] Rides and food
-Key point: for a ride, you open Uber and type where you are going; there is little to decide. For food, AI can help choose between burgers and sushi. Use AI where people face real choices, like food, beauty or fashion.
+For a ride, you open Uber and type where you are going, so there is little to decide. For food, AI can help choose between burgers and sushi. Use AI where people face real choices, like food, beauty or fashion.
 Source: Class notes, 4 Dec
 ### [Idea] Ads that read intent
 ChatGPT ads reach people based on the conversation and what they want right now, and TikTok search ads help people discover products.
@@ -142,10 +142,10 @@ Questions:
    Answer: A
    Why: AI Mode is the chat-style search. Overviews sit above normal results.
    Source: Class notes, 4 Dec
-2. Google Search is becoming more intelligent, more personalized and more...?
+2. Google Search is becoming more intelligent, more personalised and more...?
    A) Social B) Local C) Agentic
    Answer: C
-   Why: The three shifts are intelligent, personalized and agentic.
+   Why: The three shifts are intelligent, personalised and agentic.
    Source: Class notes, 4 Dec
 3. Where would AI help most, in the example?
    A) Typing a ride destination B) Choosing what food to order C) Paying for the ride
@@ -155,7 +155,7 @@ Questions:
 4. What can an AI answer do to a brand?
    A) Only change its paid ad prices B) Add it or drop it from a shopper's list C) Only affect brands that buy AI ads
    Answer: B
-   Why: AI can help people discover brands and also lead them to exclude one.
+   Why: AI can help people discover brands and also lead them to drop one.
    Source: Class notes, 4 Dec
 5. A beauty brand and a taxi app both ask whether to invest in AI search. Which benefits more?
    A) The beauty brand, where shoppers compare many options B) The taxi app, which has more daily users C) Both the same, since AI search is everywhere
@@ -187,7 +187,7 @@ Source: Class notes, 4 Dec
 Plan content with GEO in mind from the start, not as an afterthought. Cover your own site and relevant industry sites.
 Source: Class notes, 4 Dec
 ### [Idea] Where to write
-LinkedIn blogs and text captions matter because AI can read text. Beyond the school's own site and relevant industry sites, Reddit is called one of the top three drivers of GEO visibility, so have relevant content there. No ranking data was shown.
+LinkedIn blogs and text captions matter because AI can read text. Beyond the school's own site and relevant industry sites, Reddit is called one of the top three drivers of GEO visibility, so it is worth having relevant content there. No ranking data was shown.
 Source: Class notes, 4 Dec
 ### [Myth vs fact] "GEO is just more ad spend"
 The case gave a paid media budget, but the answer is organic GEO: content and website work, not more ad spend.
@@ -212,24 +212,24 @@ Questions:
 4. What monthly paid media budget did the case give?
    A) $5,000 B) $50,000 C) $500,000
    Answer: B
-   Why: The case was a $50,000 monthly paid media budget, mostly on Google Search and Meta.
+   Why: The case gave $50,000 a month in paid media, mostly on Google Search and Meta.
    Source: Class notes, 4 Dec
 5. What does "GEO-first" mean?
    A) Plan content for AI visibility from the start B) Run GEO only after a campaign ends C) Spend the whole budget on GEO ads
    Answer: A
-   Why: Take a GEO-first content strategy rather than an afterthought.
+   Why: A GEO-first strategy plans content for AI from the start, not as an afterthought.
    Source: Class notes, 4 Dec
 6. Besides Reddit, where should a school build relevant content for GEO?
    A) Only in paid search and social ads B) In TV and radio spots for reach C) On its own site and relevant industry sites
    Answer: C
-   Why: The brand's own site and highly relevant industry sites, plus Reddit.
+   Why: Build content on the school's own site and relevant industry sites, as well as Reddit.
    Source: Class notes, 4 Dec
 Mini-game: true-false
 Prompt: True or false?
 - GEO is mostly about buying more search ads. | False | Much of GEO is organic content and website work. | Class notes, 4 Dec
 - LinkedIn blogs and text captions can help AI find you. | True | AI can read text. | Class notes, 4 Dec
 - Reddit was recommended as a place to build GEO visibility. | True | Reddit is called one of the top three drivers of GEO visibility, so it is worth having relevant content there. No ranking data was shown. | Class notes, 4 Dec
-- GEO should be added only after content is published. | False | GEO should come first, from the start. | Class notes, 4 Dec
+- GEO should be added only after content is published. | False | GEO should be planned from the start. | Class notes, 4 Dec
 
 ## Level 5: Real or AI creators
 Coach line: Your pitch needs influencers. Real people or AI? Let's see what Grab found.
@@ -243,7 +243,7 @@ Source: Class notes, 4 Dec
 Grab also tried AI micro-dramas, placing the brand inside relevant story scenes. People hooked on a storyline pay attention, and Southeast Asian marketers under-invest in this format.
 Source: Class notes, 4 Dec
 ### [Story] The Grab Mall case
-Imagine you run influencer marketing for Grab Mall, launched about three months earlier inside the Grab app against Shopee and Lazada, with a $50,000 influencer budget. One asset was a flat 20% discount; the other explained what Grab Mall is. Which creators fit which asset? There is no single right answer: match it to the objective with a clear point of view.
+Imagine you run influencer marketing for Grab Mall, launched about three months earlier inside the Grab app, competing with Shopee and Lazada, with a $50,000 influencer budget. One asset was a flat 20% discount; the other explained what Grab Mall is. Which creators fit which asset? There is no single right answer: match it to the objective with a clear point of view.
 Source: Class notes, 4 Dec
 ### [Number] Humans vs AI influencers
 Real video creators can out-engage AI influencers by up to 15 times. That is a quoted best-case figure, not an average, and no definition of engagement was given.
@@ -266,7 +266,7 @@ Questions:
 3. Where did Grab place the brand in its AI micro-dramas?
    A) In a banner before the story B) Inside relevant story scenes C) In a logo shown after the credits
    Answer: B
-   Why: The brand was placed in relevant scenes, as contextual placement.
+   Why: The brand was placed inside relevant scenes, which is contextual placement.
    Source: Class notes, 4 Dec
 4. What do AI influencers offer a brand, and what do they not solve?
    A) Trust, but not scale B) Scale, but not trust C) Lower cost, but not reach
@@ -281,7 +281,7 @@ Questions:
 6. How do real creators compare with AI influencers on engagement?
    A) They perform about the same on every measure B) AI influencers win by about five times C) Real creators win by up to 15 times
    Answer: C
-   Why: A quoted best-case figure of up to 15 times for real video creators. It is not an average.
+   Why: It is a quoted best-case figure of up to 15 times for real video creators, not an average.
    Source: Class notes, 4 Dec
 Mini-game: match
 Prompt: Match each idea to the Grab lesson.
@@ -293,7 +293,7 @@ Prompt: Match each idea to the Grab lesson.
 ## Level 6: Creative is the targeting
 Coach line: Final round. You will run the campaign, and today the creative does the targeting.
 ### [Compare] Old way, new way
-Before: insight, then targeting, then creative. Now creative is the new targeting, because the platform matches your ad to people. Behind every CPM there is still a creative that has to convince someone.
+Before, the order was insight, then targeting, then creative. Now creative is the new targeting, because the platform matches your ad to people. Behind every CPM there is still a creative that has to convince someone.
 Source: Class notes, 4 Dec
 ### [Idea] Broad targeting
 Instead of hand-picking age, gender and city, platforms like Meta, TikTok and Google find the audience for you. Platform AI is not new: Google had Universal App Campaigns in 2015, and Meta Advantage+ arrived around 2022.
@@ -302,7 +302,7 @@ Source: Class notes, 4 Dec
 One or two similar ads get tired fast. Do not ask designers for a million sizes and colours, because AI can do that. Humans should create different core ideas, themes, hooks and formats.
 Source: Class notes, 4 Dec
 ### [Story] Grab's 6-second rule
-Grab's team set its own bar: hold attention for at least the first 6 seconds before it counts as a view for them, putting the pressure on the creative.
+Grab's team set its own bar: a view counts only if it holds attention for at least the first 6 seconds. This puts the pressure on the creative.
 Source: Class notes, 4 Dec
 ### [Idea] Humans stay in control
 People control the inputs and what gets published. Use AI in moderation, move fast, and never just take the first answer.
@@ -332,7 +332,7 @@ Questions:
 5. How long did Grab's team want to hold attention before counting a view?
    A) At least 6 seconds B) 1 second C) 3 seconds
    Answer: A
-   Why: Grab set its own bar at the first 6 seconds, which puts the pressure on the creative.
+   Why: Grab's own bar was holding attention for the first 6 seconds, which puts the pressure on the creative.
    Source: Class notes, 4 Dec
 6. Is AI in ad platforms brand new?
    A) Yes, it started with generative AI B) Yes, it started this year C) No, Google had Universal App Campaigns in 2015

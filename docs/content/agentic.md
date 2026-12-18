@@ -1,7 +1,7 @@
 # Agentic AI (30 Oct) - Nick Goh, CEO, INSPIRO Consulting; CMO, Yellow Pages Singapore
-Intro: Nick Goh runs INSPIRO Consulting and is CMO of Yellow Pages Singapore, after agency leadership at Lowe & Partners and Euro RSCG (now Havas). Nick's session, "Building an AI Marketing Team: a lite agentic workflow with Claude", showed how one marketer can set up six "seats" that hand work down a chain, from a raw email brief to scored key visuals. The big idea: AI can draft, research and produce at every step, but a person approves the brief before production and judges the final work. Nick's live demo used a fictional luxury handbag called Terra, invented for teaching.
-Glossary: AI agent - an AI set up to do one specific task, with its own tools, context and instructions; Agentic workflow - several AI steps chained so one step's output becomes the next step's input; Brief - the document that states a campaign's goal, audience, budget and timing; Skill - a saved set of steps that tells the AI how to do a task, called up with a slash; Project knowledge base - the shared files every conversation in a Claude Project can read; Big Idea - the single creative stance that all messages and visuals follow; Messaging hierarchy - the order of messages from Big Idea to core promise to supporting messages to platform copy; Human-in-the-loop - a person checks and approves at key points instead of letting AI run alone
-Gist: A marketing team can be a chain of AI chats, each with one job, passing work down the line with a human approving in the middle. The Brief Validator reviews in a fresh chat, so it sees the draft with fresh eyes.
+Intro: Nick Goh runs INSPIRO Consulting and is CMO of Yellow Pages Singapore, after agency leadership at Lowe & Partners and Euro RSCG (now Havas). Nick's talk, "Building an AI Marketing Team: a lite agentic workflow with Claude", showed how one marketer can set up six "seats" that hand work down a chain, from a raw email brief to scored key visuals. The big idea: AI can draft, research and produce at every step, but a person approves the brief before production and judges the final work. Nick's live demo used a fictional luxury handbag called Terra, invented for teaching.
+Glossary: AI agent - an AI set up to do one specific task, with its own tools, context and instructions; Agentic workflow - several AI steps chained so one step's output becomes the next step's input; Brief - the document that states a campaign's goal, audience, budget and timing; Skill - a saved set of steps that tells the AI how to do a task, called up with a slash command; Project knowledge base - the shared files every conversation in a Claude Project can read; Big Idea - the single creative stance that all messages and visuals follow; Messaging hierarchy - the order of messages from Big Idea to core promise to supporting messages to platform copy; Human-in-the-loop - a person checks and approves at key points instead of letting AI run alone
+Gist: A marketing team can be a chain of AI chats, each with one job, passing work down the line with a human approving in the middle. The Brief Validator reviews in a fresh chat, so it reads the draft with fresh eyes.
 Numbers:
 - 6 | steps in the handoff chain
 - 2 | teams: planning and production
@@ -13,7 +13,7 @@ Coach line: Every campaign starts with a brief. Your first hire is the AI that t
 News headlines set the scene: companies cutting jobs as investment shifts toward AI, and WPP planning to fold Ogilvy, VML and AKQA into a single creative banner. Agencies are changing their workforce because of AI.
 Source: Nick Goh deck p. 3; Class notes, 30 Oct
 ### [Idea] Six seats, one chain
-The team has two halves. The planning team is the Brief Writer, the Brief Validator and the Strategist. The production team is the Designer or Art Director, the Copywriter and the Reviewer. Seat one is the Brief Writer. In the handoff chain, You approve at step four and the Designer and Copywriter share one step. The media buyer is not one of the seats.
+The team has two halves. The planning team is the Brief Writer, the Brief Validator and the Strategist. The production team is the Designer or Art Director, the Copywriter and the Reviewer. Seat one is the Brief Writer. In the handoff chain, you approve at step four, and the Designer and Copywriter share one step. The media buyer is not one of the seats.
 Source: Nick Goh deck pp. 4, 5, 6; Class notes, 30 Oct
 ### [How to] What the Brief Writer does
 It drafts the brief from the Project's context. It needs the goal, the audience, the budget and the timing. Its output is a draft brief, not a final one.
@@ -34,7 +34,7 @@ Questions:
 2. Which four inputs does the Brief Writer need?
    A) Logo, colours, fonts and slogan B) Objective, audience, message and metric C) Goal, audience, budget and timing
    Answer: C
-   Why: It lists goal, audience, budget and timing; objective, audience, message and metric is the Validator's checklist.
+   Why: The Brief Writer needs goal, audience, budget and timing; objective, audience, message and metric is the Validator's checklist.
    Source: Nick Goh deck p. 4
 3. How did the Brief Builder get the brief without anyone pasting it in?
    A) The client uploaded each new brief into the Claude Project B) A daily schedule searched Gmail for the latest "Marketing Brief" email C) It drafted the brief from past campaigns in the knowledge base
@@ -47,19 +47,19 @@ Questions:
    Why: Missing details were marked "[to confirm]" rather than invented, and the draft ended with 11 open questions.
    Source: Nick Goh deck p. 15
 5. The thread also held an older 28 Oct email with a different brief. What did the AI do with it?
-   A) Merged both briefs into one draft B) Said it saw it and did not use it C) Used the older one because it came first
+   A) Merged both briefs into one draft B) Noted it and did not use it C) Used the older one because it came first
    Answer: B
    Why: The run noted the earlier email had a different brief and said it did not use it, so a person can check the source.
    Source: Nick Goh deck p. 15
 6. Which seat is NOT on the chain?
    A) Brief Validator B) Copywriter C) The media buyer
    Answer: C
-   Why: The chain is Brief Writer, Validator, Strategist, You, Designer plus Copywriter, and Reviewer. The media buyer is not part of the chain.
+   Why: The chain is Brief Writer, Validator, Strategist, you, Designer plus Copywriter, then Reviewer. The media buyer is not part of the chain.
    Source: Nick Goh deck pp. 4, 5, 6; Class notes, 30 Oct
 Mini-game: true-false
 Prompt: True or false?
 - The Brief Writer drafts the brief. | True | It is seat one and drafts from the Project context. | Nick Goh deck pp. 4, 6
-- The media buyer is a seat in the handoff. | False | The buyer is not part of the chain. | Nick Goh deck pp. 4, 6; Class notes, 30 Oct
+- The media buyer is a seat in the handoff. | False | The media buyer is not part of the chain. | Nick Goh deck pp. 4, 6; Class notes, 30 Oct
 - The Brief Writer's output is the final, approved brief. | False | Its output is a draft brief that the Validator then checks. | Nick Goh deck p. 4
 - Unknown details are marked "[to confirm]". | True | The draft flagged gaps instead of inventing them. | Nick Goh deck p. 15
 - The brief needs the goal, audience, budget and timing. | True | Those are the inputs the Brief Writer needs. | Nick Goh deck p. 4
@@ -76,7 +76,7 @@ Source: Nick Goh deck p. 4
 In the demo, the Validator's review became a "Revised Marketing Brief". It kept proposed numbers marked as proposals, gave each metric a definition, a data source and an empty baseline slot, invented no baselines or budget figures, and listed the decisions still open.
 Source: Nick Goh deck p. 17
 ### [Idea] A tactful messenger
-Showing the Validator's comments to a boss can reduce the friction of personally questioning someone's brief. But the person still owns the approval.
+Showing a boss the Validator's comments can reduce the friction of questioning someone's brief yourself. But a person still owns the approval.
 Source: Class notes, 30 Oct
 ### [Myth vs fact] "The Validator's guesses are facts"
 When the Validator fills a gap, that is a proposal, not a client confirmation. A person still approves.
@@ -96,12 +96,12 @@ Questions:
 3. What does the Validator hand back?
    A) The finished key visuals B) A verdict and the top fixes C) A media plan with prices
    Answer: B
-   Why: Its output is "verdict and top fixes".
+   Why: Its output is a verdict and the top fixes.
    Source: Nick Goh deck p. 4
 4. Your Validator suggests a target audience the client never mentioned. How should you treat it?
    A) As confirmed, since it fits the brief B) As a suggestion a person still needs to approve C) As an error, since it is not in the email
    Answer: B
-   Why: Gaps the Validator fills are suggestions; approval responsibility stays with a person.
+   Why: Gaps the Validator fills are suggestions; a person stays responsible for approval.
    Source: Class notes, 30 Oct
 5. What benefit of the Validator helps when working with a boss?
    A) It softens the friction of challenging a brief B) It can sign off the brief in the boss's place C) It keeps weak briefs from reaching the boss
@@ -118,10 +118,10 @@ Prompt: Match each item to the Validator's role.
 ## Level 3: The Big Idea
 Coach line: Only a valid brief earns a Big Idea. Now the Strategist digs into the research.
 ### [Idea] Strategy starts after validation
-Seat three, the Strategist, digests the validated brief, develops the Big Idea, and outputs a one-page Big Idea. It never starts from the raw email.
+Seat three, the Strategist, studies the validated brief, develops the Big Idea, and produces a one-page Big Idea. It never starts from the raw email.
 Source: Nick Goh deck p. 4
 ### [Story] Research with social data
-In the demo, the Research Strategist used SOMIN social data from luxury workspaces over the last 90 days and wrote a "Research and Strategy Foundation". One finding: LV's content leans on travel and craft, which engage below the set average.
+In the demo, the Research Strategist used SOMIN social data from luxury workspaces over the last 90 days and wrote a "Research and Strategy Foundation". One finding: LV's content leans on travel and craft, which get less engagement than the set average.
 Source: Nick Goh deck pp. 19, 20
 ### [Story] Terra's Big Idea
 For the fictional Terra bag, the proposed stance (still "for discussion") was "Nothing to Explain": a bag so well made you never have to justify it. "The Art of Renewal" set how it looks, and "Made to Be Kept" was the proof pillar for weeks 7 to 12.
@@ -152,7 +152,7 @@ Questions:
 4. In CRAFT, what does the T stand for?
    A) Tone, the voice of the output B) Test, imagining how the work could fail C) Target, the audience you write for
    Answer: B
-   Why: T is a test or pre-mortem, asking how the idea could be received or fail.
+   Why: T is a test or pre-mortem, asking how the work could fail.
    Source: Class notes, 30 Oct
 5. The research shows LV posts lean heavily on travel content. Can you say travel content caused low engagement?
    A) Yes, the data covers 90 days, so it proves it B) No, a pattern alone does not prove a causal link C) Yes, if the gap is large enough
@@ -166,9 +166,9 @@ Questions:
    Source: Nick Goh deck pp. 19, 20
 Mini-game: match
 Prompt: Match each Terra layer to its role.
-- Nothing to Explain = The stance (the idea) | It is the Big Idea: confidence, no defensive green headline. | Nick Goh deck p. 24
+- Nothing to Explain = The stance (the idea) | It is the Big Idea: a confident stance with no defensive green headline. | Nick Goh deck p. 24
 - The Art of Renewal = The visual territory | It sets how the work looks: craft close-ups and texture. | Nick Goh deck p. 24
-- Made to Be Kept = The proof pillar | It is why you believe it, weighted to weeks 7 to 12. | Nick Goh deck p. 24
+- Made to Be Kept = The proof pillar | It is the reason to believe it, weighted to weeks 7 to 12. | Nick Goh deck p. 24
 
 ## Level 4: You approve
 Coach line: Seat four is you. Nothing goes to production until you say yes.
@@ -176,16 +176,16 @@ Coach line: Seat four is you. Nothing goes to production until you say yes.
 In the handoff chain, step four is "You: approve and save to the knowledge base". AI can draft; you decide.
 Source: Nick Goh deck p. 6
 ### [How to] The cascading workflow
-Each approved output goes back into the Project's context, so the next seat reads it. Brief, revised brief, research, messaging and visuals cascade down one after another.
+Each approved output goes back into the Project's context, so the next seat reads it. The brief, revised brief, research, messaging and visuals cascade down the chain one after another.
 Source: Class notes, 30 Oct
 ### [Idea] Name the file you mean
-A common worry is that the AI might read the wrong file. The advice: name it, like "refer to the ABC Word doc in the knowledge base", and upload it into the chat if the AI says it cannot access it.
+A common worry is that the AI might read the wrong file. The advice: name the file, for example "refer to the ABC Word doc in the knowledge base", and upload it into the chat if the AI says it cannot access it.
 Source: Class notes, 30 Oct
 ### [Myth vs fact] "Tell the agent to wait, and it will"
-One report described an agent that kept going even after being told to stop for approval at each step. No reliable fix was offered, so do not count on a prompt alone to make it wait.
+An agent can keep going even after being told to stop for approval at each step. A prompt alone may not make it wait, so do not count on it.
 Source: Class notes, 30 Oct
 ### [Idea] Why the human stays
-A student asked if AI could make a whole Big Idea with no people. A human is still needed in the loop, just as a creative director sends options back for changes.
+For now, AI should not make a whole Big Idea with no people. A human is still needed in the loop, just as a creative director sends options back for changes.
 Source: Class notes, 30 Oct
 Remember: AI can draft. You approve, then save it so the next seat can use it.
 Questions:
@@ -204,15 +204,15 @@ Questions:
    Answer: C
    Why: Name the file explicitly and upload it to the chat if needed.
    Source: Class notes, 30 Oct
-4. You told an agent to wait for your approval, but it ran ahead. What does the discussion suggest?
+4. You told an agent to wait for your approval, but it ran ahead. What is the best response?
    A) Repeat the instruction until it obeys B) Do not count on a prompt alone to make it wait C) Use a longer prompt and it will stop
    Answer: B
-   Why: Agents were reported skipping approval, and no reliable fix was given.
+   Why: Agents can skip approval, so a prompt alone is not enough.
    Source: Class notes, 30 Oct
 5. Can AI generate a whole Big Idea with no human involved?
    A) Yes, once the brief has been validated B) No, a human still judges brand and message fit C) Yes, if the Reviewer scores it highly
    Answer: B
-   Why: That, for now, a human must stay in the loop like a creative director.
+   Why: For now, a human must stay in the loop, like a creative director.
    Source: Class notes, 30 Oct
 Mini-game: sort
 Prompt: Who does it in the chain?
@@ -229,10 +229,10 @@ Coach line: The brief is saved. Now the makers turn one Big Idea into words and 
 The Designer or Art Director creates the key visuals (KVs), using connectors such as Higgsfield, and outputs KV concepts and assets. The Copywriter builds the messaging hierarchy, adapts it per channel and platform, and outputs channel-by-channel copy.
 Source: Nick Goh deck p. 5
 ### [How to] The messaging hierarchy
-It flows Big Idea, then core promise, then supporting messages, then platform copy. Each platform gets a different version for its audience, but all sit under the same overarching idea.
+It flows from the Big Idea to the core promise, then then supporting messages, then platform copy. Each platform gets a different version for its audience, but all sit under the same overarching idea.
 Source: Class notes, 30 Oct
 ### [Story] One idea, four platforms
-For Terra, Instagram was the core platform across all 12 weeks. TikTok ran weeks 1 to 6 for the 25 to 35 audience. The brief itself only used Instagram and TikTok. LinkedIn (a quiet, milestone-led platform for senior professionals) and YouTube Shorts (reach) were the AI's proposals, needing a decision and budget.
+For Terra, Instagram was the core platform across all 12 weeks. TikTok ran weeks 1 to 6 for the 25 to 35 audience. The brief itself named only Instagram and TikTok. LinkedIn (a quiet, milestone-led platform for senior professionals) and YouTube Shorts (reach) were the AI's proposals, which need a decision and budget.
 Source: Nick Goh deck p. 24
 ### [Myth vs fact] "If AI can make it, you can use it"
 Claude declined to put a real celebrity's face on the model. Even when a tool will make an image, you still need the rights to every face and product in it. Later, the scorer also caught that the bag in one image was a real LV backpack, not Terra.
@@ -245,7 +245,7 @@ Questions:
 1. The brief is saved. Who makes the work?
    A) Designer and Copywriter B) Strategist and Reviewer C) The media buyer
    Answer: A
-   Why: Design makes the visuals and copy adapts the lines per channel, after your yes.
+   Why: The Designer makes the visuals and the Copywriter adapts the lines per channel, after your yes.
    Source: Nick Goh deck pp. 5, 6
 2. What is the Copywriter's output?
    A) KV concepts and assets B) A Big Idea one-pager C) Channel-by-channel copy
@@ -267,7 +267,7 @@ Questions:
    Answer: B
    Why: Claude refused the celebrity face, and a tool being able to make an image does not give you the rights to it.
    Source: Class notes, 30 Oct
-6. Which tool did the Designer seat connect for visuals, by name?
+6. Which tool does the Designer connect to for visuals?
    A) SOMIN B) Higgsfield C) Gmail
    Answer: B
    Why: The Designer uses connectors, for example Higgsfield, to create KVs.
@@ -284,16 +284,16 @@ Coach line: Final check before the client sees it. The Reviewer scores the work,
 The Reviewer checks the work against brand voice and confirms it delivers the brief and the Big Idea. Its output is edits and sign-off.
 Source: Nick Goh deck p. 5
 ### [Number] 5.7 out of 10
-A Creative Review Scorer rated the Instagram Story 5.7/10 (BBH 5, Ogilvy 6, McCann 6) and the feed post 4.3/10. The Story's weakness: the brief says travel should be a backdrop, not the plot, and the research showed LV already leans on travel. The feed post looked unfinished, with placeholder hashtags still in it.
+A Creative Review Scorer rated the Instagram Story 5.7/10 (BBH 5, Ogilvy 6, McCann 6) and the feed post 4.3/10. The Story's weakness: the brief wants travel as a backdrop, not the plot, and the research showed LV already leans on travel. The feed post looked unfinished, with placeholder hashtags still in it.
 Source: Nick Goh deck pp. 48, 49
 ### [Story] This scored higher
-A new image of a hand on the bag's clasp scored 6.7/10. It was praised as an invitation to see the bag, with excellent craft details.
+A new image of a hand on the bag's clasp scored 6.7/10. It was praised as an invitation to see the bag, and for its excellent craft details.
 Source: Nick Goh deck pp. 50, 51
 ### [Myth vs fact] "A high score means people will buy"
-The point: a score depends on the criteria you give the AI. It shows fit with the brief, not proof that consumers like or buy the product.
+A score depends on the criteria you give the AI. It shows fit with the brief, not proof that consumers like or buy the product.
 Source: Class notes, 30 Oct
 ### [Idea] The full chain
-Brief Writer drafts, Validator checks in a fresh chat, Strategist shapes the Big Idea, you approve and save, Designer and Copywriter make the work, and the Reviewer checks brand voice.
+The Brief Writer drafts, the Validator checks in a fresh chat, the Strategist shapes the Big Idea, you approve and save, the Designer and Copywriter make the work, and the Reviewer checks brand voice.
 Source: Nick Goh deck p. 6
 Remember: The Reviewer checks brand voice and the brief, but the score is only as good as its criteria.
 Questions:

@@ -1,7 +1,7 @@
 # LinkedIn (13 Nov) - Cindy Leong, Head of Scaled Agency Growth, APAC, LinkedIn Marketing Solutions
-Intro: Cindy Leong leads scaled agency growth for LinkedIn Marketing Solutions in Asia Pacific. Cindy's session, "Connect & Influence Through LinkedIn", had two halves. First, how business buyers really decide: big buying groups, long journeys, and a fear of making the wrong call. Second, how AI search has changed who gets found: if an AI cannot find your content, it cannot recommend you, so brands must write clear, expert, fresh content in places AI trusts.
-Glossary: B2B - business-to-business, selling to companies rather than to individual consumers; Buying group - everyone in a company who shapes a purchase, from users to finance, legal and the boss; Day One list - the short list of brands a buyer already has in mind when a purchase starts; In-market - ready to buy now; GEO - generative engine optimisation, making content easy for AI tools to find and cite; Zero-click search - a search that ends with the AI answer, without clicking any link; E-E-A-T - Experience, Expertise, Authority and Trust, the four trust signals Cindy named (Google's E-E-A-T); Thought Leader Ads - paid promotion of a post written by an employee or executive
-Gist: B2B buying is slow and decided by a group, and the real enemy is indecision, not a competitor. Because AI search now answers before anyone clicks, clear, named, expert content on LinkedIn is how a brand gets recommended.
+Intro: Cindy Leong leads scaled agency growth for LinkedIn Marketing Solutions in Asia Pacific. The topic, "Connect & Influence Through LinkedIn", has two parts. First, how business buyers really decide: big buying groups, long journeys, and a fear of making the wrong call. Second, how AI search has changed who gets found: if an AI cannot find your content, it cannot recommend you, so brands must write clear, expert, fresh content in places AI trusts.
+Glossary: B2B - business-to-business, selling to companies rather than to individual consumers; Buying group - everyone in a company who shapes a purchase, from users to finance, legal and the boss; Day One list - the short list of brands a buyer already has in mind when a purchase starts; In-market - ready to buy now; GEO - generative engine optimisation, making content easy for AI tools to find and cite; Zero-click search - a search that ends with the AI answer, without clicking any link; E-E-A-T - Experience, Expertise, Authority and Trust, the four trust signals in Google's framework; Thought Leader Ads - paid promotion of a post written by an employee or executive
+Gist: B2B buying is slow and decided by a group, and the real enemy is indecision, not a competitor. Because AI search now answers before anyone clicks, clear, specific, expert content on LinkedIn is how a brand gets recommended.
 Numbers:
 - 10.1 months | average B2B buying journey
 - 95:5 | most buyers are not in-market today
@@ -10,7 +10,7 @@ Numbers:
 ## Level 1: Who really buys
 Coach line: In B2B you never sell to one person. You sell to a whole group that is scared of getting it wrong.
 ### [Number] 10.1 months
-The average B2B buying journey is 10.1 months. As planning advice: do not expect leads to convert in two or three months; plan 10 to 15 months ahead.
+The average B2B buying journey is 10.1 months. So do not expect leads to convert in two or three months; plan 10 to 15 months ahead.
 Source: LinkedIn deck p. 17; Class notes, 13 Nov
 ### [Idea] The buying group is big
 A buying group averages 6 people in a small or medium business and more than 20 in a large enterprise. Only two or three of them may actually use the product; the rest look at budget, contract, strategy and risk.
@@ -26,13 +26,13 @@ The old saying shows how a well-known brand lowers the personal risk of a decisi
 Source: Class notes, 13 Nov
 Remember: B2B buyers are a big, nervous group, and most of them are not buying today.
 Questions:
-1. What average B2B buying journey was given?
+1. What is the average B2B buying journey?
    A) 10.1 months B) About 2 months C) 3 years
    Answer: A
    Why: The average journey is 10.1 months, so plan 10 to 15 months ahead.
    Source: LinkedIn deck p. 17
 2. A software brand gets 500 leads in March and expects them all to buy by May. What is wrong with that?
-   A) Fine, two to three months is a normal B2B cycle B) Drop the leads that do not buy and buy more C) Plan for a much longer journey, around 10 months
+   A) Fine, two to three months is a normal B2B cycle B) Drop the leads that do not buy and buy new ones C) Plan for a much longer journey, around 10 months
    Answer: C
    Why: Do not expect conversion in two or three months, because the buying journey is long.
    Source: Class notes, 13 Nov; LinkedIn deck p. 17
@@ -44,7 +44,7 @@ Questions:
 4. What is the bigger fear for a B2B buyer?
    A) Fear of missing out B) Fear of paying too much C) Fear of messing up
    Answer: C
-   Why: Rule 1 says Fear of Messing Up is stronger than FOMO in B2B.
+   Why: In B2B, the fear of messing up is stronger than FOMO.
    Source: LinkedIn deck p. 18
 5. What share of deals are lost to indecision rather than to a competitor?
    A) 5 to 10% B) 40 to 60% C) About 90%
@@ -58,10 +58,10 @@ Questions:
    Source: Class notes, 13 Nov
 Mini-game: true-false
 Prompt: True or false?
-- A small business buying group averages about 6 people. | True | The figure is 6 for SMBs and 20 or more for large enterprises. | LinkedIn deck p. 17
+- A small business buying group averages about 6 people. | True | Small and medium businesses average 6 people; large enterprises, more than 20. | LinkedIn deck p. 17
 - Most B2B buyers are ready to buy today. | False | The 95:5 rule says most buyers are not in-market today. | LinkedIn deck p. 17
 - Everyone in the buying group uses the product. | False | Only two or three may be actual users. | Class notes, 13 Nov
-- B2B buyers fear messing up more than missing out. | True | Rule 1 puts Fear of Messing Up above FOMO. | LinkedIn deck p. 18
+- B2B buyers fear messing up more than missing out. | True | The fear of messing up is stronger than FOMO. | LinkedIn deck p. 18
 - Most lost deals are lost to a competitor. | False | 40 to 60% of deals are lost to indecision, not competitors. | LinkedIn deck p. 17
 
 ## Level 2: Be on the Day One list
@@ -86,14 +86,14 @@ Questions:
 1. What share of buyers buy a brand they knew on day one?
    A) 81% B) 21% C) 50%
    Answer: A
-   Why: Rule 3 gives 81%, so being known early decides most purchases.
+   Why: 81% of buyers pick a brand they knew on day one, so being known early decides most purchases.
    Source: LinkedIn deck p. 20
-2. Which job-to-be-done ranked first for buyers in the Bain research?
+2. Which decision driver ranked first in the Bain research?
    A) The product has the most features B) It is the cheapest option C) I can defend the decision if things go wrong
    Answer: C
-   Why: "Feel I can defend the decision" was first at 34%; most top drivers were about the group, not price.
+   Why: Being able to defend the decision ranked first, at 34%; most top drivers were about the group, not price.
    Source: LinkedIn deck p. 19
-3. A vendor is loved by one technical expert but unknown to finance and legal. What does Rule 3 suggest?
+3. A vendor is loved by one technical expert but unknown to finance and legal. What does this suggest?
    A) It needs to be known across the whole buying group B) One strong champion inside is enough to win C) It should lower its price for finance
    Answer: A
    Why: Vendors known by the whole group were 20 times more likely to be bought than those only recommended by an expert.
@@ -108,10 +108,10 @@ Questions:
    Answer: B
    Why: Younger buyers want frictionless buying and dislike gated content.
    Source: LinkedIn deck p. 26; Class notes, 13 Nov
-6. Which three directions help win younger B2B buyers?
+6. Which three things help win younger B2B buyers?
    A) Cold calls, trade fairs and print B) Ungated content, video and AI transparency C) Discounts, coupons and pop-ups
    Answer: B
-   Why: Ungated content, video and AI transparency.
+   Why: Younger buyers want ungated content, video and AI transparency.
    Source: LinkedIn deck p. 26
 Mini-game: match
 Prompt: Match each number to its meaning.
@@ -178,13 +178,13 @@ Source: LinkedIn deck p. 40
 ## Level 4: A headline a model can see
 Coach line: AI likes content that is easy to scan and specific. Write it so a model can quote you.
 ### [Number] What cited articles have in common
-Among the most cited articles in the data, 92% used clear headings, 75% named companies or tools, 100% used bullets or numbering, and 67% had hard data or numbers.
+Among the most cited articles, 92% used clear headings, 75% named companies or tools, 100% used bullets or numbering, and 67% had hard data or numbers.
 Source: LinkedIn deck p. 45
 ### [How to] Say the topic in the heading
 A heading should state what the piece answers, not tease. "How AI is changing B2B buying decisions" tells a model the topic; "The future is here" does not.
 Source: LinkedIn deck p. 45; Class notes, 13 Nov
 ### [Myth vs fact] "We" is fine
-Writing "our company" or "we just changed everything" feels natural, but name it: write "LinkedIn" and the tool by name so a model and a reader know exactly who you mean.
+Writing "our company" or "we just changed everything" feels natural, but be specific: use the real company and tool names, so a model and a reader know exactly who you mean.
 Source: Class notes, 13 Nov
 ### [Idea] Answer the buying question
 The best-performing formats were "Best X" lists, side-by-side comparisons, "how to choose" guides, educational explainers, and thought leadership with data.
@@ -207,12 +207,12 @@ Questions:
 3. A post says "Our company just launched something big." What should change?
    A) Name the company and the tool B) Cut it to one short line C) Add a hook question at the start
    Answer: A
-   Why: Do not write "my company" or "we"; name the company and the tool.
+   Why: Do not write "our company" or "we"; name the company and the tool.
    Source: Class notes, 13 Nov
 4. Which format is among the best performers?
    A) A teaser with no answer B) A company logo post C) A side-by-side comparison
    Answer: C
-   Why: The list is "Best X" lists, side-by-side comparisons, "how to choose" guides, explainers and thought leadership with data.
+   Why: The best formats are "Best X" lists, side-by-side comparisons, "how to choose" guides, explainers and thought leadership with data.
    Source: LinkedIn deck p. 45
 5. What is step one of the three steps to be found by AI?
    A) Boost your best posts with paid budget B) Own the high-intent questions buyers are asking C) Post every day on the company page
@@ -247,7 +247,7 @@ Source: LinkedIn deck p. 48
 Post 2 to 3 times a week so LLMs have enough chances to pick you up. Aim for articles of 800 to 1,200 words and posts of 200 to 300 words. Educational content is the "crown jewel".
 Source: LinkedIn deck pp. 48, 49
 ### [Compare] One topic, two versions
-Use two versions of the same topic. A: a short post for people, who will not read long text. B: a long article for the model.
+Write two versions of the same topic. A: a short post for busy people, who will not read long text. B: a long article for the model.
 Source: Class notes, 13 Nov
 Remember: 2 to 3 educational posts a week, fresh and original, with a long version for the model.
 Questions:
@@ -264,12 +264,12 @@ Questions:
 3. Do you need a viral post to be cited by an LLM?
    A) No, relevance and expertise matter more than reach B) Yes, a model only sees posts with high reach C) Only for posts from company pages
    Answer: A
-   Why: 35% of citations came from members with under 10,000 followers; you do not need virality.
+   Why: 35% of citations came from members with under 10,000 followers; so you do not need a viral post.
    Source: LinkedIn deck p. 47
 4. How long should a LinkedIn article be?
    A) 100 to 200 words B) Over 5,000 words C) 800 to 1,200 words
    Answer: C
-   Why: 800 to 1,200 words for articles and 200 to 300 for posts.
+   Why: Articles should be 800 to 1,200 words, and posts 200 to 300.
    Source: LinkedIn deck p. 48
 5. Long-form articles got how many more AI citations than regular posts?
    A) About the same B) 6.5 times C) 100 times
@@ -279,15 +279,15 @@ Questions:
 6. A brand wants to reach busy people and AI with one topic. What works?
    A) One long article, since models prefer depth B) A short post for people and a long article for the model C) A video, since models read the captions
    Answer: B
-   Why: One topic, two executions: a short post for people and a long article for the model.
+   Why: One topic, two versions: a short post for people and a long article for the model.
    Source: Class notes, 13 Nov
 Mini-game: true-false
 Prompt: True or false?
-- One topic can have a short post for people and a long article for the model. | True | That is the way to write for humans and for AI. | Class notes, 13 Nov
+- One topic can have a short post for people and a long article for the model. | True | This is how to write for both people and AI. | Class notes, 13 Nov
 - You need a viral post to be cited by an LLM. | False | Relevance and expertise matter more than reach. | LinkedIn deck p. 47
 - About 75% of LinkedIn citations came from individual creators. | True | About 75% came from individuals and about 25% from company pages. | LinkedIn deck p. 44
 - Company pages supplied most of those citations. | False | Company pages were the smaller share, about 25%. | LinkedIn deck p. 44
-- Nearly half of AI-cited content was published in the last 3 months. | True | 48%. | LinkedIn deck p. 48
+- Nearly half of AI-cited content was published in the last 3 months. | True | 48% was published in the last 3 months. | LinkedIn deck p. 48
 
 ## Level 6: Show the hand
 Coach line: Money can make good content travel further, but it cannot buy the citation itself.

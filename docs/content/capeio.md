@@ -13,25 +13,25 @@ Coach line: The rules of the game change every decade. Move fast while you are e
 Market rules change about every 10 years. Your twenties are for exploring, while by your mid-thirties people look at your results.
 Source: Cape.io deck p. 13; Class notes, 20 Nov
 ### [Number] 5 years, 5 jobs, 5x salary
-A bio section reads: 5 years = 5 jobs = 5x salary, with the Microsoft and Xerox logos beside it. Moving often, early, can grow your value quickly.
+A bio section reads: 5 years = 5 jobs = 5x salary, with the Microsoft and Xerox logos beside it. Changing jobs often and early can grow your value quickly.
 Source: Cape.io deck pp. 6, 13
 ### [Story] Do not chase the crowd
 Around 2024, everyone was talking about generative AI content, and that space became very crowded. The iceberg picture put AI memes above the water and data below: the bigger opportunity was under the surface.
 Source: Cape.io deck p. 10; Class notes, 20 Nov
 ### [Myth vs fact] "A big company makes you safe"
-Many students think a famous employer is the safest path. In a company of 100,000 people, 10,000 can be "just statistics", and long-time staff can become like zoo tigers that forget how to hunt. It is a warning about relying only on a brand, not a claim about every employee.
+Many people think a famous employer is the safest path. In a company of 100,000 people, 10,000 can be "just statistics", and long-time staff can become like zoo tigers that forget how to hunt. It is a warning about relying only on a brand, not a claim about every employee.
 Source: Class notes, 20 Nov
 Remember: The rules change every decade, so explore early and keep your own skills sharp.
 Questions:
 1. How often do market rules change?
    A) About every 10 years B) Every year C) They never really change
    Answer: A
-   Why: New Market Rules Every 10 Years.
+   Why: The line is: new market rules every 10 years.
    Source: Cape.io deck p. 13
-2. In the story, 5 years and 5 jobs led to what?
+2. What did 5 years and 5 jobs lead to?
    A) 5 promotions in one company B) 5 new countries C) 5x the salary
    Answer: C
-   Why: The line is: 5 years = 5 jobs = 5x times salary.
+   Why: The line is: 5 years = 5 jobs = 5x salary.
    Source: Cape.io deck pp. 6, 13
 3. In the iceberg picture, what sits under the water?
    A) Data B) AI memes C) Ad budgets
@@ -43,14 +43,14 @@ Questions:
    Answer: C
    Why: Staff who depend on a big brand's processes may forget how to find business on their own.
    Source: Class notes, 20 Nov
-5. A friend wants to start an AI image-generator company in 2026 because "everyone is doing it". What would be the advice?
+5. A friend wants to start an AI image-generator company in 2026 because "everyone is doing it". What is the advice?
    A) Join the crowd, because it proves there is demand B) Look under the surface, for example the data behind content C) Wait until the big players have picked a winner
    Answer: B
    Why: AI content was very crowded, so the focus moved to data, the need underneath.
    Source: Class notes, 20 Nov; Cape.io deck p. 10
 Mini-game: true-false
 Prompt: True or false?
-- Market rules change about every 10 years. | True | The line: New Market Rules Every 10 Years. | Cape.io deck p. 13
+- Market rules change about every 10 years. | True | The rule: new market rules every 10 years. | Cape.io deck p. 13
 - 5 years in one job gave 5x salary. | False | It was 5 years and 5 different jobs. | Cape.io deck p. 6
 - AI memes sit under the water on the iceberg. | False | AI memes are the tip; data is under the water. | Cape.io deck p. 10
 - Generative AI content became very competitive. | True | Around 2024 it was a very competitive market. | Class notes, 20 Nov
@@ -61,10 +61,10 @@ Coach line: You are studying in Singapore for a reason. Here is an honest view o
 When you are young, you need to be in Asia, with photos of Kuala Lumpur and a seaside development as examples. Singapore compares with other regional hubs on cost of living and opportunity.
 Source: Cape.io deck pp. 15, 16; Class notes, 20 Nov
 ### [Number] 7,010 to 11,014 SGD a month
-The "What's your chances to stay in Singapore?" table shows salaries by age. In the 10-point column the figure rises with age: 6,500 SGD at 23 or under, 7,010 SGD at 25, 7,264 SGD at 26. At age 25 the 20-point column is 11,014 SGD a month. It is a points table, not a promise of a visa.
+The "What's your chances to stay in Singapore?" table shows salaries by age. In the 10-point column the figure rises with age: 6,500 SGD at 23 or under, 7,010 SGD at 25, 7,264 SGD at 26. At age 25 the 20-point column shows 11,014 SGD a month. It is a points table, not a promise of a visa.
 Source: Cape.io deck p. 14
 ### [Story] Coffee, dinners and flights
-The question is simple: how many coffee meetings, how many dinners, how many flights? Regional sales in Asia is built on meeting people again and again.
+The question is simple: how many coffee meetings, how many dinners, how many flights? Regional sales in Asia are built on meeting people again and again.
 Source: Cape.io deck p. 11; Class notes, 20 Nov
 ### [Idea] Your network follows you
 Your network is the only asset that follows you from job to job. A strong network and regional experience give you more options when you change jobs.
@@ -74,7 +74,7 @@ Questions:
 1. Where do young people need to be?
    A) In their home country B) In Asia C) At a head office in Europe
    Answer: B
-   Why: When you are Young, you Need to be in Asia.
+   Why: When you are young, you need to be in Asia.
    Source: Cape.io deck pp. 15, 16
 2. The Singapore table gives what monthly salary range for a 25-year-old?
    A) 7,010 to 11,014 SGD B) 3,000 to 4,500 SGD C) 20,000 to 25,000 SGD
@@ -89,17 +89,17 @@ Questions:
 4. Which asset follows you from job to job?
    A) Your network B) Your job title C) Your company's tools
    Answer: A
-   Why: Your Network is the only Asset That Follows you from job to Job.
+   Why: Your network is the only asset that follows you from job to job.
    Source: Cape.io deck p. 19
 5. What did the "coffee meetings, dinners, flights" question point to?
-   A) Regional sales is now mostly done online B) Travel costs eat most of a startup's budget C) Regional sales is built on meeting people again and again
+   A) Regional sales is now mostly done online B) Travel costs eat most of a startup's budget C) Regional sales are built on meeting people again and again
    Answer: C
-   Why: The questions count how much face time regional sales takes.
+   Why: The question asks how much face time regional sales takes.
    Source: Cape.io deck p. 11
 Mini-game: match
 Prompt: Match each line to its message.
 - Young? Be in Asia = When you are young, you need to be in Asia | The two Asia examples were Kuala Lumpur and a seaside city. | Cape.io deck pp. 15, 16
-- 7,010 to 11,014 SGD = The age-25 row of the Singapore salary table | 10 points and 20 points per month. | Cape.io deck p. 14
+- 7,010 to 11,014 SGD = The age-25 row of the Singapore salary table | The 10-point and 20-point columns, per month. | Cape.io deck p. 14
 - Coffee, dinners, flights = How much face time regional sales takes | The question asks how many of each. | Cape.io deck p. 11
 - The group photo = Your network follows you from job to job | It is the only asset you take with you. | Cape.io deck p. 19
 
@@ -122,12 +122,12 @@ Questions:
 1. In the example business timeline, how long from first contact to cash in the bank?
    A) About 1 month B) About 12 months C) About 3 months
    Answer: B
-   Why: First contact in June 2027, and the 100,000$ arrives in June 2028.
+   Why: First contact was in June 2027, and the 100,000$ arrived in June 2028.
    Source: Cape.io deck p. 17
 2. And from sending the invoice to getting paid?
    A) The same week B) About 3 months C) About a year
    Answer: B
-   Why: Invoice in March 2028, cash in June 2028.
+   Why: The invoice came in March 2028 and the cash in June 2028.
    Source: Cape.io deck p. 17
 3. Your startup just received a 100,000$ purchase order. Can you hire three people with it today?
    A) Not yet: a PO is not cash in the bank B) Yes, a signed PO means the money is secured C) Yes, if the client is a large, famous brand
@@ -142,7 +142,7 @@ Questions:
 5. You have a side-project idea while working at a company. What is the advice?
    A) Build your network, look for a first paid customer, and mind your contract and work laptop B) Quit now and build it full time, because early movers win C) Build it quietly at work first, using the company's tools and time
    Answer: A
-   Why: Spend 6 to 12 months building your network and finding a first paying customer, with care over contracts and work devices.
+   Why: Spend 6 to 12 months building your network and finding a first paying customer, while minding contracts and work devices.
    Source: Class notes, 20 Nov
 Mini-game: order
 Prompt: Put the example business timeline in order.
@@ -159,22 +159,22 @@ Source: Cape.io deck p. 18
 One growth line reads "1 - 20 - 100 customers!", next to the Mediacorp and ZEISS logos and a poster for the film Happyland360.
 Source: Cape.io deck p. 9
 ### [Idea] Niche AI wins
-AI companies are moving into specific industry niches instead of general content creation. Demos like ad compliance checks are examples of this.
+AI companies are moving into specific industry niches instead of general content creation. Ad compliance checks are one example.
 Source: Class notes, 20 Nov
 ### [Story] A $20,000 workstation
-An early business sold high-end hardware: a 20,000$ workstation, next to a picture labelled "Dengue Vaccine". It started out selling workstations and server hardware to companies.
+An early business sold high-end hardware, such as a 20,000$ workstation, shown next to a picture labelled "Dengue Vaccine". It started out selling workstations and server hardware to companies.
 Source: Cape.io deck p. 8; Class notes, 20 Nov
 Remember: Go where competition is thin. Niche beats crowded.
 Questions:
 1. Where should you go?
    A) Where the crowd already is B) Wherever the biggest brands are C) Where competition is thin
    Answer: C
-   Why: Go Where Competition is Thin, Not Where the Crowd Already Is.
+   Why: Go where competition is thin, not where the crowd already is.
    Source: Cape.io deck p. 18
 2. What did "1 - 20 - 100" count?
    A) Employees B) Customers C) Countries
    Answer: B
-   Why: "1 - 20 - 100 customers!".
+   Why: The line reads "1 - 20 - 100 customers!"
    Source: Cape.io deck p. 9
 3. Which direction are AI companies taking?
    A) Back to general content for everyone B) Into specific industry niches C) Out of B2B entirely
@@ -186,7 +186,7 @@ Questions:
    Answer: A
    Why: A focused niche with thin competition fits the "go where it is thin" rule.
    Source: Cape.io deck p. 18; Class notes, 20 Nov
-5. Which kind of AI business is crowded around 2024?
+5. Which kind of AI business was crowded around 2024?
    A) Industry-specific compliance tools B) Generative AI content, such as memes and images C) AI data tools for one industry
    Answer: B
    Why: Around 2024 everyone was talking about generative AI content, and that space became very crowded.
@@ -202,7 +202,7 @@ Baskets: The crowd / Thin competition
 ## Level 5: More than the key visual
 Coach line: Your agency made a beautiful key visual. Now 10,000 versions are due by Friday.
 ### [Idea] The iceberg
-On Cape.io's iceberg, the key visual is the only part above the water. Below sit plan your campaign, create interactive templates, hyper-personalise your offer, publish all campaigns (Meta, TikTok, Google, X) and monitor and improve key metrics.
+On Cape.io's iceberg, the key visual is the only part above the water. Below the water are these steps: plan your campaign, create interactive templates, hyper-personalise your offer, publish all campaigns (Meta, TikTok, Google, X), and monitor and improve key metrics.
 Source: Cape.io deck p. 22
 ### [Idea] Scale is the hard part
 One edit to one image is easy. Keeping thousands of assets consistent and correct is not, and that is where the business value is. Change a theme once and it can apply to every banner.
@@ -211,7 +211,7 @@ Source: Class notes, 20 Nov
 Cape.io claims automation cuts manual work in ad production by 70% and improves ad performance by 30% through stronger creative focus. These are Cape.io's own figures; no source was given.
 Source: Cape.io deck p. 23
 ### [Idea] Ad rules by country
-The same ad may break rules in another market. In the demo the system flagged what needed changing for markets like the UK, France and Italy, but it did not change it by itself.
+The same ad may break rules in another market. In the demo the system flagged what needed changing for markets like the UK, France and Italy, but it did not make the changes itself.
 Source: Class notes, 20 Nov
 Remember: The key visual is the tip. Planning, versions, publishing and checks are the iceberg.
 Questions:
@@ -223,17 +223,17 @@ Questions:
 2. Cape.io claims automation cuts what by 70%?
    A) Media spend B) The size of the design team C) Manual work in ad production
    Answer: C
-   Why: -70% manual work in ad production. It is Cape.io's own claim; no source was given.
+   Why: The claim is -70% manual work in ad production. It is Cape.io's own figure; no source was given.
    Source: Cape.io deck p. 23
 3. And what goes up by 30%?
    A) Ad budget B) Ad performance C) Number of ad formats
    Answer: B
-   Why: +30% in ad performance, from a stronger creative focus. Also Cape.io's own claim.
+   Why: The claim is +30% ad performance, from a stronger creative focus. This is also Cape.io's own figure.
    Source: Cape.io deck p. 23
 4. In the compliance demo, what did the system do when a version broke another market's rules?
    A) Fixed it automatically for each market B) Flagged what needed to change, without changing it C) Blocked the ad from running anywhere
    Answer: B
-   Why: It only flags what needs to be changed; it does not change it itself.
+   Why: It only flags what needs to change; it does not make the change itself.
    Source: Class notes, 20 Nov
 5. A brand asks why it needs software if its designer can edit one banner in a minute. What is the answer?
    A) The value is keeping thousands of versions consistent at scale B) The software makes a better single image than a designer C) Software is cheaper than hiring one designer
@@ -246,7 +246,7 @@ Questions:
    Why: The monitor step lists A/B tests, impressions, clicks, CTR and engagement.
    Source: Cape.io deck p. 22
 Mini-game: order
-Prompt: Put the steps under the iceberg in the order.
+Prompt: Put the steps under the iceberg in order.
 Order: Plan your campaign > Create interactive templates > Hyper-personalise your offer > Publish all campaigns > Monitor and improve
 Why: After the key visual, the campaign is planned, templated, personalised, published and then improved.
 Source: Cape.io deck p. 22
@@ -275,7 +275,7 @@ Questions:
    Answer: A
    Why: With feed-powered creative, the ad picks up the new price on its own.
    Source: Cape.io deck p. 26
-2. Day 12: stock falls to the set floor. What happens?
+2. Day 12: stock falls to the preset minimum. What happens?
    A) The ad keeps running until stock reaches zero B) The ad is deleted and must be rebuilt C) The ad pauses, then comes back after restock
    Answer: C
    Why: When stock reaches the preset minimum the ad pauses, and it resumes once stock is back.
@@ -298,7 +298,7 @@ Questions:
 6. For the Cape.io Internship 2027, what are you asked to send?
    A) A full CV and a cover letter B) A short video pitch about yourself C) A one-page ASEAN go-to-market plan
    Answer: C
-   Why: The closing message: Drop me your GTM vision. One page on ASEAN GTM.
+   Why: The closing message is "Drop me your GTM vision": one page on ASEAN GTM.
    Source: Cape.io deck p. 30
 Mini-game: sort
 Prompt: Which kind of version is this?

@@ -1,11 +1,11 @@
 # Vibe Coding (9 Oct) - LaunchLab (Yibo, Nirvan, Rishabh)
-Intro: LaunchLab, a team of three (Yibo, Nirvan and Rishabh), ran a hands-on workshop called "Claude Design, Claude Code, GitHub, and Vercel". Their big idea: you can take a website from idea to a live public link without writing code yourself, if you follow one clear path. You design the look first, let an AI coding tool build it, keep the code on GitHub, and let Vercel turn it into a live site. Part 3 showed what a simple site still cannot do on its own, and how a backend like Supabase adds logins and saved data.
+Intro: LaunchLab, a team of three (Yibo, Nirvan and Rishabh), teaches a hands-on path: Claude Design, Claude Code, GitHub and Vercel. Their big idea: you can take a website from idea to a live public link without writing code yourself, if you follow one clear path. You design the look first, let an AI coding tool build it, keep the code on GitHub, and let Vercel turn it into a live site. It also showed what a simple site cannot do on its own, and how a backend like Supabase adds logins and saved data.
 Glossary: Repository (repo) - the online folder on GitHub that keeps all project files and their history; Commit - a saved snapshot of your changes with a short note, kept on your computer only; Push - sending your saved commits up to GitHub so the online copy is up to date; Pull request (PR) - a request asking teammates to review your changes before they join the main project; Merge - approving a pull request and combining the changes into the main version; Deploy - turning code into a live website at a public link; Token - a temporary "this is you" sticker your browser shows so a site does not ask for your password on every click; Backend-as-a-service (BaaS) - a ready-made service that gives your site logins and a database, such as Supabase
-Gist: An idea becomes a live website in a chain: design it in Claude Design, build it with Claude Code, store it on GitHub, publish it with Vercel. A simple site forgets everyone and knows nothing live, which is where a backend such as Supabase comes in.
+Gist: An idea becomes a live website in a chain: design it in Claude Design, build it with Claude Code, store it on GitHub, publish it with Vercel. A simple site forgets everyone and cannot show live data, which is where a backend such as Supabase comes in.
 Numbers:
 - 3 | files in a simple site: index.html, styles.css and script.js
 - 3 | jobs of GitHub: Store, Share and Collaborate
-- 1 | time you connect the repo to Vercel; after that, every push updates the site
+- 1 | one-time setup: connect the repo to Vercel; after that, every push updates the site
 
 ## Level 1: Sketch, then ship
 Coach line: Before you build anything, decide how it should look. A clear design and a clear prompt save you hours later.
@@ -29,12 +29,12 @@ Questions:
 1. In the workflow, what comes first?
    A) Designing the look in Claude Design B) Building the files in Claude Code C) Creating a GitHub repository
    Answer: A
-   Why: Part 1 starts with "Design Your Front End First" in Claude Design, before any building.
+   Why: The workflow starts with "Design Your Front End First" in Claude Design, before any building.
    Source: LaunchLab deck pp. 4, 12
 2. Which prompt is bad prompting?
    A) A prompt that gives Claude a role, a clear goal and a specific target audience B) A prompt that lists the core pages, the key features and the visual style C) "Create a modern website for my coding course with a homepage and lessons."
    Answer: C
-   Why: Even with "modern" and two page names, it counts as a bad prompt because it leaves out the role, audience, full page list, features and style.
+   Why: Even with "modern" and two page names, it is still a bad prompt, because it leaves out the role, audience, full page list, features and style.
    Source: LaunchLab deck p. 5
 3. In the good prompt, who was the target audience?
    A) Working developers who want to switch from VS Code to a new tool B) High-school and early-college students with little or no coding experience C) University lecturers who need simple pages for their course materials
@@ -46,7 +46,7 @@ Questions:
    Answer: B
    Why: The Share menu's "Handoff to Claude Code" option is the bridge that sends the finished design into Claude Code.
    Source: LaunchLab deck p. 7
-5. A classmate says: "My site's design is done. Next I should launch it." What step is missing?
+5. Someone says: "My site's design is done. Next I should launch it." What step is missing?
    A) Building the real files in Claude Code B) Writing a longer, more detailed design prompt C) Making the GitHub repo public first
    Answer: A
    Why: The workflow is design, then build in Claude Code, then deploy; a design alone is not yet working files.
@@ -57,24 +57,24 @@ Questions:
    Why: The key features were a clean student-friendly UI, clear call-to-action buttons, mobile-first design and easy navigation between lessons.
    Source: LaunchLab deck p. 6
 Mini-game: order
-Prompt: Put the Part 1 workflow in order.
+Prompt: Put the workflow in order.
 Order: Design in Claude Design > Hand off to Claude Code > Build the files > Deploy the site
 Why: Design the look, send it with the handoff button, let Claude Code build it, then launch it.
 Source: LaunchLab deck pp. 7, 12
 
 ## Level 2: Who does this job?
-Coach line: Each tool in the workshop does one job well. Know which job belongs to which tool and you will never feel lost.
+Coach line: Each tool on this path does one job well. Know which job belongs to which tool and you will never feel lost.
 ### [Word] Claude Code
-Claude Code is an agentic, terminal-based coding system. It goes beyond simple autocompletion: it reads whole codebases, runs shell commands, runs pipelines and debugs failures on its own. Things built with it include a Chrome extension and a competition finder for high-school students.
+Claude Code is an agentic, terminal-based coding system. It goes beyond simple autocompletion: it reads whole codebases, runs shell commands, runs pipelines and debugs failures on its own. Examples built with it include a Chrome extension and a competition finder for high-school students.
 Source: LaunchLab deck pp. 8, 9, 10
 ### [Idea] What else Claude Code can do
-Routines: it can run repeated jobs, like "check this folder for errors every hour". Refactoring: it can tidy code, like "rename this variable everywhere it appears", without changing what the code does. Session context: it remembers the session: which commands ran, which errors happened, which files changed and what you were trying to fix.
+Routines: it can run repeated jobs, like "check this folder for errors every hour". Refactoring: it can tidy code, like "rename this variable everywhere it appears", without changing what the code does. Session context: it remembers what has happened so far: which commands ran, which errors happened, which files changed and what you were trying to fix.
 Source: LaunchLab deck p. 11
 ### [Word] GitHub
 GitHub does three things. Store: it keeps all project files and their history in one place, called the repository. Share: you can make work public so anyone can see and learn from it. Collaborate: teammates can work together without overwriting each other's code.
 Source: LaunchLab deck p. 14
 ### [Compare] GitHub and Vercel
-GitHub stores your code: every file, every version, shared with your team, but nothing there is a website yet. Vercel turns that code into one: it reads the repo, builds the site and hosts it at a public link.
+GitHub stores your code, with every file and version, shared with your team. But nothing there is a website yet. Vercel turns that code into one: it reads the repo, builds the site and hosts it at a public link.
 Source: LaunchLab deck p. 19
 ### [Word] Supabase
 Supabase is an open-source backend-as-a-service platform. It gives your site sign-up, login, verification and a database for users, and it connects closely with GitHub, Vercel and Lovable.
@@ -94,9 +94,9 @@ Questions:
 3. What makes Claude Code more than autocomplete?
    A) It suggests the next lines of code as you type them, faster than before B) It reads whole codebases, runs commands and debugs failures C) It designs the layout and hosts the finished site for you
    Answer: B
-   Why: It is an agentic, terminal-based system that reads entire codebases, runs shell commands and pipelines, and debugs.
+   Why: It is an agentic, terminal-based system that reads entire codebases, runs shell commands and pipelines, and debugs failures.
    Source: LaunchLab deck p. 8
-4. Your site needs accounts and saved user data. Which tool is suggested?
+4. Your site needs accounts and saved user data. Which tool should you use?
    A) GitHub B) Supabase C) Vercel
    Answer: B
    Why: Supabase provides authentication, verification and a database for users.
@@ -123,14 +123,14 @@ Coach line: A simple website is just a few files. Open the right one and every c
 ### [Compare] Three files, three jobs
 index.html holds the words and structure: every heading, button and paragraph people read. styles.css holds the look: colours, fonts, spacing, and how it changes on a phone versus a laptop. script.js holds the behaviour: what happens when someone clicks, types or hits submit.
 Source: LaunchLab deck p. 24
-### [Story] The quiz in the room
-Three questions: which file do you open to change the text on your main button, to make it orange, and to make it do something when clicked? Going by what each file does, the answers are HTML, CSS, then JavaScript.
+### [Story] A quick quiz
+Three questions: which file do you open to change the text on your main button, to make it orange, and to make it do something when clicked? The answers are HTML, CSS and JavaScript, in that order.
 Source: LaunchLab deck p. 24
 ### [How to] Keep the files together
-For a simple host like tiiny.host, there is a ready prompt for Claude Code: "Put all my website files into one folder and zip it, with index.html at the top level." index.html is the front door the host opens first.
+For a simple host like tiiny.host, use this ready prompt for Claude Code: "Put all my website files into one folder and zip it, with index.html at the top level." index.html is the front door the host opens first.
 Source: LaunchLab deck p. 12; Class notes, 9 Oct
 ### [Idea] Why words help you
-A common question is whether a solo builder really needs these terms. The answer: yes, because one precise word, like push or pull request, lets you tell the AI exactly what to change, and you learn them by using them.
+Does a solo builder really need these terms? Yes. One precise word, like push or pull request, lets you tell the AI exactly what to change, and you learn the words by using them.
 Source: Class notes, 9 Oct
 Remember: Words in HTML, looks in CSS, behaviour in JavaScript.
 Questions:
@@ -152,14 +152,14 @@ Questions:
 4. The site looks fine on a laptop but cramped on a phone. Which file handles that?
    A) script.js B) styles.css C) index.html
    Answer: B
-   Why: "How it changes on a phone versus a laptop" belongs under styles.css.
+   Why: How the site changes on a phone versus a laptop is part of the look, so it belongs in styles.css.
    Source: LaunchLab deck p. 24
 5. Before uploading to tiiny.host, where should index.html sit?
    A) At the top level of the folder B) In its own separate zip C) Inside a folder called css
    Answer: A
    Why: The prompt asks for one zipped folder with index.html at the top level.
    Source: LaunchLab deck p. 12
-6. A student asks why a solo builder should learn words like push and pull request. What did the workshop answer?
+6. A solo builder asks why they should learn words like push and pull request. What is the best answer?
    A) You only need them if you join a company B) The AI refuses to work without them C) Precise words let you tell the AI exactly what to do
    Answer: C
    Why: One precise term tells the AI the exact action you want, and you pick the words up by using them.
@@ -178,10 +178,10 @@ Coach line: Saving your work and sharing your work are two different steps. Many
 Fork makes your own copy of someone else's repo on your GitHub account, so you can change it without touching the original. Clone copies a repo from GitHub down onto your computer so you can edit the files locally.
 Source: LaunchLab deck p. 15
 ### [Myth vs fact] "I committed, so it's on GitHub"
-It is easy to believe a commit uploads your work. A commit saves a snapshot of your changes, with a short note, locally and NOT on GitHub. Only a push sends those commits up so the online copy is up to date.
+It is easy to believe a commit uploads your work. A commit saves a snapshot of your changes, with a short note, on your computer only, NOT on GitHub. Only a push sends those commits up so the online copy is up to date.
 Source: LaunchLab deck p. 15
 ### [How to] Get your code into GitHub
-First, sign in to github.com, click the green New repository button, name it, keep it public and create it. Second, copy the repo's URL and paste a prompt into Claude Code: push this project to GitHub, initialise a git repo, commit everything with a clear message, and push it to your repo URL. Third, refresh your repo page: your files should be there.
+First, sign in to github.com, click the green New repository button, name it, keep it public and create it. Second, copy the repo's URL and paste a prompt into Claude Code. The prompt should say: push this project to GitHub, initialise a git repo, commit everything with a clear message, and push it to your repo URL. Third, refresh your repo page: your files should be there.
 Source: LaunchLab deck p. 20
 ### [Compare] Using Lovable instead
 With Lovable you skip all of this. Open your project, go to Settings, GitHub, Connect. Lovable creates the repo, pushes your code and keeps it in sync from then on.
@@ -211,7 +211,7 @@ Questions:
 5. How do you check that step 1 worked?
    A) Refresh your repo page and look for your files B) Wait for a confirmation email from GitHub C) Open the site's public link on Vercel
    Answer: A
-   Why: If the files appear on the repo page, that is your first commit and push.
+   Why: If the files appear on the repo page, your first commit and push worked.
    Source: LaunchLab deck p. 20
 6. You built your site in Lovable. How do you get it onto GitHub?
    A) Run the same Claude Code push prompt from your laptop B) Download a zip and drag the files into GitHub C) Settings, GitHub, Connect, and Lovable keeps it in sync
@@ -224,7 +224,7 @@ Prompt: True or false?
 - Push sends your saved commits up to GitHub. | True | Push keeps the online copy up to date. | LaunchLab deck p. 15
 - Cloning copies a repo onto your computer. | True | Clone brings the files down so you can edit them locally. | LaunchLab deck p. 15
 - A fork changes the original project. | False | A fork is your own copy, so the original is not affected. | LaunchLab deck p. 15
-- Lovable can push your code to GitHub for you. | True | After Settings, GitHub, Connect, Lovable pushes and syncs automatically. | LaunchLab deck p. 20
+- Lovable can push your code to GitHub for you. | True | After you go to Settings, GitHub, Connect, Lovable pushes and syncs your code automatically. | LaunchLab deck p. 20
 
 ## Level 5: Make it live
 Coach line: Code on GitHub is not a website yet. One more connection and the world can see it.
@@ -238,7 +238,7 @@ Source: LaunchLab deck p. 21
 After that one connection, every push to GitHub makes Vercel rebuild and update the live site in seconds. From now on, you never upload anything again.
 Source: LaunchLab deck pp. 19, 21
 ### [Compare] tiiny.host and Vercel
-Vercel is similar to tiiny.host. The difference: with tiiny.host you upload your files again after each change; with Vercel connected to GitHub, a push updates the site for you.
+Vercel is similar to tiiny.host, with one difference. With tiiny.host you upload your files again after each change; with Vercel connected to GitHub, a push updates the site for you.
 Source: LaunchLab deck p. 19; Class notes, 9 Oct
 ### [Idea] A preview for every pull request
 Every pull request gets its own preview link, so the team can see the change working before it is merged.
@@ -258,14 +258,14 @@ Questions:
 3. After connecting a repo to Vercel, what happens when you push new code?
    A) You must click Deploy again by hand each time B) Vercel rebuilds and updates the live site in seconds C) Nothing changes until you upload a new zip file
    Answer: B
-   Why: Vercel watches the repo, grabs every push and updates the site with no manual uploading.
+   Why: Vercel watches the repo, picks up every push and updates the site without manual uploading.
    Source: LaunchLab deck pp. 19, 21
 4. Your teammate opens a pull request. What does Vercel give the team?
    A) An automatic merge into main B) A preview link for that pull request C) A copy of the repo
    Answer: B
    Why: Every pull request gets its own preview link so the team can check the change before merging.
    Source: LaunchLab deck p. 19
-5. What is the difference the workshop drew between tiiny.host and Vercel?
+5. What is the difference between tiiny.host and Vercel?
    A) With tiiny.host you upload again after changes; Vercel updates from GitHub B) tiiny.host updates from GitHub; with Vercel you upload a zip after each change C) Both update by themselves, but only Vercel gives a free link
    Answer: A
    Why: With Vercel connected to the repo, each push updates the site instead of a manual re-upload.
@@ -296,7 +296,7 @@ Source: LaunchLab deck p. 26
 Sign up adds a new row to a user table with your email and a scrambled version of your password. Log in checks that they match and gives your browser a token, a temporary sticker that says "this is you" and expires on its own. Log out throws the token away.
 Source: LaunchLab deck p. 27
 ### [Word] Supabase
-An open-source backend-as-a-service that gives your site authentication, verification and a user database. All three login actions are simply your site asking another computer and getting an answer: an API call.
+An open-source backend-as-a-service that gives your site authentication, verification and a user database. Sign up, log in and log out are all just your site asking another computer for an answer: an API call.
 Source: LaunchLab deck p. 28
 Remember: Pull request before merge, and Supabase so your site remembers people.
 Questions:
@@ -325,10 +325,10 @@ Questions:
    Answer: A
    Why: The token is a temporary sticker that says who you are, shown on every request until it expires or you log out.
    Source: LaunchLab deck p. 27
-6. Students need accounts and progress that follow them to another device. What fits?
+6. Your users need accounts and progress that follows them to another device. What fits?
    A) A login button styled in CSS B) Saving progress only in this browser C) Auth and a database, such as Supabase
    Answer: C
-   Why: Auth identifies the student and a database keeps progress for the next device.
+   Why: Auth identifies the user and a database keeps progress for the next device.
    Source: LaunchLab deck pp. 26, 27, 28
 Mini-game: sort
 Prompt: Push or pull request?
